@@ -23,8 +23,8 @@ on the current major line. Older versions receive no backports.
 
 **Please do not file public GitHub issues for security problems.**
 
-Send the report privately to <sebastian.rousseau@gmail.com> with the
-subject prefix `[SECURITY] skeletonic-stylus` and include:
+Send the report privately through [GitHub private vulnerability reporting](https://github.com/sebastienrousseau/skeletonic-stylus/security/advisories/new)
+and include:
 
 - A clear description of the issue and its impact.
 - Steps to reproduce, or a minimal proof-of-concept.
