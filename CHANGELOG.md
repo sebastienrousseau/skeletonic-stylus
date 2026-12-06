@@ -12,6 +12,9 @@ project adheres to
 
 **Security**
 
+- **minimatch 11.0.9 and glob 14.0.6** (GHSA-cf2h-pxjq-68xw,
+  GHSA-qxr8-q827-836c). The pnpm overrides now floor minimatch at 11.0.7
+  and glob at 14.0.6, so no affected version can resolve.
 - **minimatch 11.0.4 and glob 14.0.3 across the dev toolchain**
   (GHSA-g3hv-75wg-m249, GHSA-3g3m-2fjr-6pw4). Neither advisory has a fix
   below those majors. stylint 2.0.0 pinned glob 7.0.4, which cannot run on
