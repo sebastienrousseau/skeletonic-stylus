@@ -10,4 +10,4 @@
 # Node 20/22/24 matrix, and pinning a version here would override that matrix.
 
 [tools]
-"cargo:ssg" = "0.0.63"
+"cargo:ssg" = "0.0.77"
