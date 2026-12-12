@@ -17,10 +17,11 @@ overrides:
   lodash@<4.18.0: ">=4.18.0 <5.0.0"
   # GHSA-g3hv-75wg-m249 is fixed only in minimatch 11.0.1, with no backport
   # to older majors, GHSA-cf2h-pxjq-68xw covers 11.0.0 to 11.0.6 and
-  # GHSA-c859-jr93-m5j4 covers up to 11.0.7. Every
+  # GHSA-c859-jr93-m5j4 covers up to 11.0.7 and GHSA-3924-r96c-gp9w
+  # covers 11.0.6 to 11.0.9. Every
   # consumer here uses the Minimatch class or the named minimatch export,
   # which 11 keeps.
-  minimatch: "^11.0.8"
+  minimatch: "^11.0.10"
   # GHSA-3g3m-2fjr-6pw4 covers glob 9 to 14.0.1 and GHSA-qxr8-q827-836c
   # covers 13.0.5 to 14.0.5. stylint pinned glob 7.0.4,
   # which cannot run on minimatch 11 (GLOBSTAR is a Symbol there), so
@@ -37,6 +38,6 @@ overrides:
 packageExtensions:
   stylint@2.0.0:
     dependencies:
-      minimatch: "^11.0.8"
+      minimatch: "^11.0.10"
 patchedDependencies:
   stylint@2.0.0: patches/stylint@2.0.0.patch

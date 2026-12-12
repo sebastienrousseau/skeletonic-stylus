@@ -1,5 +1,5 @@
 /**
- * Skeletonic Stylus Library v3.0.0
+ * Skeletonic Stylus Library v3.0.1
  * https://skeletonic.com
  *
  * Copyright (c) 2023 - 2026 Skeletonic CSS. All rights reserved
@@ -7,9 +7,13 @@
  **/
 
 /* @group Container (2026 Core) */
+// One rule: a second .container rule in media-queries.styl set the
+// margin and width that applied, and Stylus evaluated min(100%, 84rem)
+// itself, emitting a fixed 84rem width.
 .container
-  margin-inline: auto
+  margin: 0 auto
+  max-width: 84rem
   padding-inline: var(--gr-fsb)
-  width: min(100%, 84rem)
+  width: 96%
 
 /* @end */

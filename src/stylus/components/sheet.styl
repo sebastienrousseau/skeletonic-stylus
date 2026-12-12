@@ -30,7 +30,7 @@ dialog.sheet,
   left: auto
   bottom: 0
   border-left: 1px solid var(--cl-grey-200)
-  box-shadow: -5px 0 25px rgba(0, 0, 0, .1)
+  box-shadow: -5px 0 25px unquote('rgb(0 0 0 / 10%)')
 
   @starting-style
     opacity: 0
@@ -60,7 +60,7 @@ dialog.sheet,
     border-top: 1px solid var(--cl-grey-200)
     border-left: none
     border-radius: 1rem 1rem 0 0
-    box-shadow: 0 -5px 25px rgba(0, 0, 0, .1)
+    box-shadow: 0 -5px 25px unquote('rgb(0 0 0 / 10%)')
 
     @starting-style
       opacity: 0
@@ -85,7 +85,7 @@ dialog.sheet,
       transform: translateY(-100%)
 
   &::backdrop
-    background: rgba(0, 0, 0, .5)
+    background: unquote('rgb(0 0 0 / 50%)')
     backdrop-filter: blur(4px)
     opacity: 1
     transition: opacity var(--duration-slow) ease, display var(--duration-slow) allow-discrete

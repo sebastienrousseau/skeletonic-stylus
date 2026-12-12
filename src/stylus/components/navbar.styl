@@ -1,5 +1,5 @@
 /**
- * Skeletonic Stylus Library v3.0.0
+ * Skeletonic Stylus Library v3.0.1
  * https://skeletonic.com
  *
  * Copyright (c) 2023 - 2026 Skeletonic CSS. All rights reserved
@@ -27,7 +27,7 @@
 
 @keyframes navbar-scroll
   to
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, .1)
+    box-shadow: 0 4px 20px -2px unquote('rgb(0 0 0 / 10%)')
     // `color-mix(in oklch, ...)` is not parseable by Stylus, which is why this
     // was wrapped in `@css { }` — but that wrapper emitted a second, stray copy
     // at the top level, and a declaration where a selector is expected makes the
