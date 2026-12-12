@@ -24,9 +24,8 @@ code:not(.primary):not(.secondary):not(.tertiary):not(.success):not(.info):not(.
   box-shadow: none
   color: inherit
   display: inline
-  overflow-wrap: break-word
+  overflow-wrap: anywhere
   padding: .125rem .375rem
-  word-break: break-word
 
 // Preformatted blocks
 pre
@@ -52,9 +51,9 @@ code.info,
 code.warning,
 code.error
   direction: ltr
+  overflow-wrap: break-word
   page-break-inside: avoid
   text-align: left
-  word-wrap: break-word
 
 // Status variants (Block-level callouts)
 code

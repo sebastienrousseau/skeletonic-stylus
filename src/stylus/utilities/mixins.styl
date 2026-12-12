@@ -41,11 +41,10 @@ focus-ring($color = var(--focus-ring-color), $offset = 2px, $width = 2px)
 
 // sr-only()
 // Visually hides content while keeping it accessible to screen readers.
-// The classic "clip" pattern, kept for legacy compatibility, plus the
-// modern clip-path inset(50%) for browsers that have dropped clip.
+// clip-path inset(50%) clips it to nothing; every browser in
+// .browserslistrc supports it, so the deprecated clip is not needed.
 sr-only()
   border: 0
-  clip: rect(0 0 0 0)
   clip-path: inset(50%)
   height: 1px
   margin: -1px

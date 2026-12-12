@@ -8,11 +8,11 @@
 
 /* @group Base */
 html
-  -webkit-text-size-adjust: 100%
   display: block
   font-family: sans-serif
   font-size: 100%
-  text-rendering: optimizeLegibility
+  text-rendering: optimizelegibility
+  text-size-adjust: 100%
   // Written as a plain declaration. Inside an `@css { }` block Stylus emitted it
   // twice: once correctly inside `html`, and once as a stray declaration at the
   // top level. A declaration where a selector is expected puts the parser into
@@ -32,7 +32,7 @@ body
   font-size: var(--gr-fsb)
   font-weight: 400
   line-height: 1.5
-  word-wrap: break-word
+  overflow-wrap: break-word
 
 // 2026 Core Accessibility: Global Focus Management
 // Ensuring interactive elements have a clear :focus-visible style.
@@ -117,7 +117,7 @@ ul,
 var,
 video
   box-sizing: border-box
-  word-break: break-word
+  overflow-wrap: anywhere
 
 b,
 strong
@@ -150,7 +150,7 @@ sub
 // Hides content visually while keeping it available for screen readers.
 .visually-hidden
   border: 0
-  clip: rect(0 0 0 0)
+  clip-path: inset(50%)
   height: 1px
   margin: -1px
   overflow: hidden

@@ -47,6 +47,52 @@
 :root
   color-scheme: light dark
 
+  // Colours
+  --cl-primary: light-dark(oklch(40% .2 250deg), oklch(70% .16 250deg))
+  --cl-secondary: light-dark(oklch(38% .15 200deg), oklch(65% .12 200deg))
+  --cl-success: light-dark(oklch(70% .2 140deg), oklch(75% .15 140deg))
+  --cl-info: light-dark(oklch(85% .15 100deg), oklch(88% .12 100deg))
+  --cl-warning: light-dark(oklch(80% .15 80deg), oklch(82% .12 80deg))
+  --cl-danger: light-dark(oklch(45% .25 20deg), oklch(65% .20 20deg))
+  --cl-tertiary: light-dark(oklch(38% .13 160deg), oklch(65% .11 160deg))
+  --font: 'Open Sans', sans-serif
+
+  /* Background tints. Concrete light-dark() pairs (no relative-color
+     syntax) so older Chromium / pa11y / WAVE can resolve them — the
+     fallback to `transparent` was making `.alert-warning` and
+     `.alert-danger` register 1.21:1 contrast in WCAG audits.
+     Each tint pairs a near-white tint of the brand hue with a near-
+     black tint at the same hue + chroma for dark mode. */
+  --bg-primary: light-dark(oklch(96% .03 250deg), oklch(18% .04 250deg))
+  --bg-tertiary: light-dark(oklch(96% .03 160deg), oklch(18% .04 160deg))
+  --bg-disable: var(--cl-grey-200)
+  --bg-secondary: light-dark(oklch(96% .03 200deg), oklch(18% .04 200deg))
+  --bg-success: light-dark(oklch(96% .03 140deg), oklch(18% .04 140deg))
+  --bg-info: light-dark(oklch(96% .04 100deg), oklch(18% .04 100deg))
+  --bg-warning: light-dark(oklch(96% .04 80deg), oklch(18% .04 80deg))
+  --bg-danger: light-dark(oklch(96% .03 20deg), oklch(18% .04 20deg))
+
+  --cl-grey-100: light-dark(oklch(98% .01 250deg), oklch(15% .01 250deg))
+  --cl-grey-200: light-dark(oklch(92% .01 250deg), oklch(22% .01 250deg))
+  --cl-grey-300: light-dark(oklch(84% .01 250deg), oklch(32% .01 250deg))
+  --cl-grey-400: light-dark(oklch(70% .01 250deg), oklch(45% .01 250deg))
+  --cl-grey-500: light-dark(oklch(50% .01 250deg), oklch(60% .01 250deg))
+  // 600-1000 continue the ramp. Components referenced these long before they
+  // existed: `button:link`, `button:active`, `button:disabled`, every `hr`
+  // variant and `code.tertiary` all resolved to an undefined custom property,
+  // which makes the whole declaration invalid at computed-value time — so those
+  // backgrounds and borders were simply absent.
+  --cl-grey-600: light-dark(oklch(38% .01 250deg), oklch(70% .01 250deg))
+  --cl-grey-700: light-dark(oklch(30% .01 250deg), oklch(78% .01 250deg))
+  --cl-grey-800: light-dark(oklch(24% .01 250deg), oklch(85% .01 250deg))
+  --cl-grey-900: light-dark(oklch(18% .01 250deg), oklch(91% .01 250deg))
+  --cl-grey-1000: light-dark(oklch(12% .01 250deg), oklch(96% .01 250deg))
+  --cl-border: var(--cl-grey-300)
+  --cl-input: var(--cl-grey-300)
+  --cl-ring: var(--cl-primary)
+  --cl-muted: var(--cl-grey-100)
+  --cl-muted-foreground: var(--cl-grey-500)
+
   // Golden ratio constants
   --gr: 1.62
 
@@ -78,15 +124,15 @@
   /* The system UI stack. Matches the host platform's own interface font, which
    * is what makes an interface read as native rather than as a web page.
    * 'Open Sans' remains available through the optional fonts module. */
-  --font-system: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
+  --font-system: -apple-system, system-ui, 'SF Pro Text', 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif
 
   /* Elevation. Shadows had accreted to ten near-identical values; these four
    * steps replace them. Deliberately shallow — a heavy drop shadow is the
    * quickest way to make an interface look dated. */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05)
-  --shadow-md: 0 1px 3px rgba(0, 0, 0, .1), 0 1px 2px rgba(0, 0, 0, .06)
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1)
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, .1), 0 8px 10px -6px rgba(0, 0, 0, .1)
+  --shadow-sm: 0 1px 2px unquote('rgb(0 0 0 / 5%)')
+  --shadow-md: 0 1px 3px unquote('rgb(0 0 0 / 10%)'), 0 1px 2px unquote('rgb(0 0 0 / 6%)')
+  --shadow-lg: 0 10px 15px -3px unquote('rgb(0 0 0 / 10%)'), 0 4px 6px -4px unquote('rgb(0 0 0 / 10%)')
+  --shadow-xl: 0 20px 25px -5px unquote('rgb(0 0 0 / 10%)'), 0 8px 10px -6px unquote('rgb(0 0 0 / 10%)')
 
   /* Motion. Eight durations were in use, and `.15s` and `150ms` were the same
    * value written two ways across 51 declarations. */
@@ -119,11 +165,11 @@
   --gr-lh-h6: $gr-lh-h6
 
   // 2026 Color System: light-dark() integration
-  --cl-white: oklch(1 0 0)
-  --cl-black: oklch(0 0 0)
-  --background-color: light-dark(oklch(1 0 0), oklch(.05 .01 250))
-  --foreground-color: light-dark(oklch(.11 .01 250), oklch(.95 .01 250))
-  --cl-surface: light-dark(oklch(.98 .01 250), oklch(.12 .02 250))
+  --cl-white: oklch(100% 0 0deg)
+  --cl-black: oklch(0% 0 0deg)
+  --background-color: light-dark(oklch(100% 0 0deg), oklch(5% .01 250deg))
+  --foreground-color: light-dark(oklch(11% .01 250deg), oklch(95% .01 250deg))
+  --cl-surface: light-dark(oklch(98% .01 250deg), oklch(12% .02 250deg))
 
   // Body link colour — light-dark() so the link adapts to colour-
   // scheme. #0056b3 against white is 6.0 : 1; #66b2ff against the

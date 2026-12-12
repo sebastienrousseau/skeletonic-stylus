@@ -12,6 +12,9 @@ project adheres to
 
 **Security**
 
+- **minimatch 11.0.10** (GHSA-3924-r96c-gp9w, which covers 11.0.6 to
+  11.0.9). The pnpm override and the stylint package extension now floor
+  minimatch at 11.0.10; the lockfile resolves 11.0.12.
 - **minimatch 11.0.9 and glob 14.0.6** (GHSA-cf2h-pxjq-68xw,
   GHSA-c859-jr93-m5j4, GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g). The pnpm
   overrides now floor minimatch at 11.0.8 and glob at 14.0.6, so no
@@ -24,6 +27,39 @@ project adheres to
 
 **Fixed**
 
+- **The stylesheet passes Stylelint's standard rules where Stylus allows.**
+  Findings on `skeletonic.css` drop from 197 to 52, and every page renders
+  as before: across all 55 showcase pages at 400 and 1280 px in light and
+  dark, every element keeps its computed style, position and size, hover
+  states included.
+  - OKLCH colours give lightness as a percentage and hue in degrees
+    (`oklch(40% 0.2 250deg)`), the 56 tokens in `colors.styl` and
+    `variables.styl`.
+  - Literal `rgba()` colours are written `rgb(0 0 0 / 5%)`, wrapped in
+    `unquote()` because Stylus otherwise compiles that form to `#000`,
+    dropping the alpha.
+  - Deprecated properties are replaced by their standard equivalents:
+    `word-wrap` by `overflow-wrap`, `word-break: break-word` by
+    `overflow-wrap: anywhere` (its definition in CSS Text 3), and
+    `clip: rect(0 0 0 0)` by `clip-path: inset(50%)` in the visually
+    hidden helpers. `text-size-adjust` is written unprefixed and
+    Autoprefixer adds the prefixes the browserslist needs.
+  - The font stack names `system-ui` instead of `BlinkMacSystemFont`, its
+    older alias in Chrome; Firefox, which ignored the alias, now uses the
+    system font too. Font names and `optimizelegibility` are lower case.
+  - One `:root` rule and one base `.container` rule instead of two each.
+    The first `.container` rule also asked for `width: min(100%, 84rem)`,
+    which Stylus evaluated itself into a fixed `84rem`; the second rule's
+    `width: 96%` overrode it, so the merged rule keeps the values that
+    applied.
+- **What still differs from the standard rules, and why.** Media queries
+  stay in `min-width` form: Stylus 0.64 cannot parse range syntax. Hex
+  colours stay long, as this repository's own `.stylelintrc.json` requires.
+  `grid-template-rows: masonry` is the masonry grid's opt-in for browsers
+  that implement it. The vendor prefixes are Autoprefixer's, and the
+  blank-line rules concern the formatting of generated output.
+- **ssg 0.0.77.** `mise.toml` pinned 0.0.63; the showcase now builds with
+  the current release, as the CI workflows install from that file.
 - **The CDN check could fail URLs it never requested.** The publish workflow
   polled four CDN URLs against one shared five-minute deadline, so a slow first
   URL consumed the whole budget and the remaining three were reported as timed
