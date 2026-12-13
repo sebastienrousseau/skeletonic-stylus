@@ -15,6 +15,7 @@
 name: Skeletonic Stylus Release
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [ main ]
   push:
@@ -40,6 +41,9 @@ jobs:
     steps:
       - name: Check out repo
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Install pnpm
       # `standalone` installs @pnpm/exe, which bundles its own Node. Recent
@@ -57,6 +61,18 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: "pnpm"
+
+      - name: Verify release version
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            git cat-file -e "$GITHUB_REF_NAME^{tag}"
+            test "$(git for-each-ref --format='%(subject)' "$GITHUB_REF")" = "skeletonic-stylus $GITHUB_REF_NAME"
+            git -c gpg.ssh.allowedSignersFile="$PWD/.github/release-signers" verify-tag "$GITHUB_REF_NAME"
+            node scripts/verify-release-tag.mjs "$GITHUB_REF_NAME" > release-plan.json
+          else
+            node scripts/verify-release-tag.mjs > release-plan.json
+          fi
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -81,12 +97,20 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Verify package publishing
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        run: |
+          pnpm run verify
+          npm publish ./*.tgz --access public --tag latest --dry-run
+
       - name: Upload package artifact
         if: matrix.node-version == 22
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7
         with:
           name: skeletonic-stylus-package
-          path: '*.tgz'
+          path: |
+            *.tgz
+            release-plan.json
           if-no-files-found: error
           retention-days: 7
 
@@ -114,6 +138,11 @@ jobs:
       contents: write
       id-token: write
     steps:
+      - name: Check out release tools
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6
+        with:
+          persist-credentials: false
+
       - name: Use Node.js
         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e  # v6
         with:
@@ -134,7 +163,7 @@ jobs:
       - name: Extract tarball for publish
         run: |
           mkdir -p dist
-          tar -xzf *.tgz --strip-components=1 -C dist
+          tar -xzf ./*.tgz --strip-components=1 -C dist
 
       # No NODE_AUTH_TOKEN — npm CLI exchanges the GitHub OIDC token
       # for a short-lived publish credential via Trusted Publishing.
@@ -144,52 +173,64 @@ jobs:
       #     repo:      skeletonic-stylus
       #     workflow:  npm-publish.yml
       - name: Publish to npm via Trusted Publishing (OIDC)
-        run: npm publish ./dist --access public --provenance
+        run: |
+          if ! npm publish ./*.tgz --access public --provenance --tag latest; then
+            version=$(jq -r .version release-plan.json)
+            integrity="sha512-$(openssl dgst -sha512 -binary ./*.tgz | openssl base64 -A)"
+            npm view "@sebastienrousseau/skeletonic-stylus@$version" dist.integrity --json |
+              jq -e --arg integrity "$integrity" '. == $integrity'
+          fi
 
       - name: Verify CDN availability (jsDelivr + unpkg)
-        # Polls both CDNs until they serve a 200 for the just-published
-        # version. Catches the rare case where npm publish succeeds but the
-        # package doesn't propagate to the CDN. Inlined so the publish job
-        # doesn't need a repo checkout — `dist/package.json` from the
-        # artefact has the name and version we need.
-        #
-        # Each URL gets its own budget. A single shared deadline meant a slow
-        # first URL consumed the whole allowance and the remaining three were
-        # reported as timed out without a single request being sent — which is
-        # how v3.0.0 failed this step while all four URLs were in fact live.
+        env:
+          CDN_TIMEOUT_MS: "600000"
         run: |
-          node -e '
-          const { name, version } = require("./dist/package.json");
-          const urls = [
-            `https://unpkg.com/${name}@${version}/css/core/skeletonic.min.css`,
-            `https://unpkg.com/${name}@${version}/css/core/skeletonic-ui.min.css`,
-            `https://cdn.jsdelivr.net/npm/${name}@${version}/css/core/skeletonic.min.css`,
-            `https://cdn.jsdelivr.net/npm/${name}@${version}/css/core/skeletonic-ui.min.css`,
-          ];
-          (async () => {
-            const PER_URL_MS = 10 * 60 * 1000;
-            const failures = [];
-            for (const url of urls) {
-              const deadline = Date.now() + PER_URL_MS;
-              let ok = false;
-              while (Date.now() < deadline) {
-                try {
-                  const r = await fetch(url, { method: "HEAD" });
-                  if (r.ok) { console.log(`✓ ${r.status} ${url}`); ok = true; break; }
-                } catch {}
-                await new Promise(r => setTimeout(r, 5000));
-              }
-              if (!ok) { console.error(`✗ timeout after ${PER_URL_MS / 60000}m ${url}`); failures.push(url); }
-            }
-            if (failures.length) process.exit(1);
-            console.log("All CDN URLs are live.");
-          })();
-          '
+          PKG_VERSION="$(jq -r .version release-plan.json)"
+          export PKG_VERSION
+          node scripts/verify-cdn.mjs
 
-      - name: Create GitHub release
-        uses: softprops/action-gh-release@b4309332981a82ec1c5618f44dd2e27cc8bfbfda  # v3
-        with:
-          draft: true
-          prerelease: false
-          generate_release_notes: true
-          files: '*.tgz'
+      - name: Publish and verify the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export GH_REPO="$GITHUB_REPOSITORY"
+          tag=$(jq -r .tag release-plan.json)
+          version=$(jq -r .version release-plan.json)
+          previous=$(jq -r .previous release-plan.json)
+          title="skeletonic-stylus $version"
+          gh api --method POST "repos/$GH_REPO/releases/generate-notes" \
+            -f tag_name="$tag" -f previous_tag_name="$previous" --jq .body > generated-notes.md
+          cp dist/sbom.json skeletonic-stylus-sbom.cdx.json
+          sha256sum ./*.tgz skeletonic-stylus-sbom.cdx.json | sed 's|  ./|  |' > SHA256SUMS
+          {
+            printf '## Highlights ⭐️\n\n'
+            jq -r '.highlights[]' release-plan.json
+            printf '\n'
+            if ! grep -q "^## What's Changed" generated-notes.md; then
+              printf "## What's Changed\n\n"
+            fi
+            sed -e '/^\*\*Full Changelog\*\*:/d' -e 's/—/ - /g' generated-notes.md
+            printf '\n## Checksums\n\nSHA-256 of every asset attached to this release:\n\n```text\n'
+            cat SHA256SUMS
+            printf '```\n\n**Full Changelog**: https://github.com/%s/compare/%s...%s\n' \
+              "$GH_REPO" "$previous" "$tag"
+          } > release-notes.md
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --draft --verify-tag --title "$title" \
+              --notes-file release-notes.md ./*.tgz skeletonic-stylus-sbom.cdx.json
+          fi
+
+          verify_release() {
+            gh release view "$tag" --json name,body,assets,isDraft |
+              jq -e --arg title "$title" --rawfile notes release-notes.md \
+                --arg tarball "sebastienrousseau-skeletonic-stylus-$version.tgz" \
+                --argjson draft "$1" \
+                '.name == $title and (.body | rtrimstr("\n")) == ($notes | rtrimstr("\n")) and
+                 .isDraft == $draft and
+                 ([.assets[].name] | sort) == ([$tarball, "skeletonic-stylus-sbom.cdx.json"] | sort)'
+          }
+          if [[ "$(gh release view "$tag" --json isDraft --jq .isDraft)" == true ]]; then
+            verify_release true
+            gh release edit "$tag" --draft=false --latest
+          fi
+          verify_release false

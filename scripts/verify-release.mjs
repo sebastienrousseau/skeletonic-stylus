@@ -156,8 +156,9 @@ console.log("\n\x1b[1mverify-release\x1b[0m — pre-release gate\n");
   } else {
     record("tarball produced", true, tgz);
     const fileList = sh(`tar -tzf "${tgz}"`)?.trim().split("\n") || [];
-    const need = ["package/package.json", "package/css/core/skeletonic.min.css", "package/stylus/skeletonic.styl", "package/sbom.json", "package/README.md"];
+    const need = ["package/package.json", "package/css/core/skeletonic.min.css", "package/stylus/skeletonic.styl", "package/sbom.json", "package/README.md", "package/LICENSE-APACHE", "package/LICENSE-MIT"];
     record("tarball contains required files", need.every(n => fileList.includes(n)), `${fileList.length} entries`);
+    record("tarball excludes the generated showcase", !fileList.includes("package/index.html"));
   }
 }
 

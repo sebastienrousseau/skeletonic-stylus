@@ -41,6 +41,23 @@
 
 ---
 
+## Ecosystem
+
+| Repository | Owns | Public output |
+| --- | --- | --- |
+| [skeletonic-stylus][library-source] | Stylus source, compiled CSS, CLI, generated component reference and release verification | [npm package][npm-package], [component reference][component-reference] |
+| [skeletonic.github.io][website-source] | Project website, installation guides, examples, translations and Cloudflare deployment | [skeletonic.com][project-site] |
+
+Contributors can find build and release commands in [DEVELOPMENT.md](DEVELOPMENT.md).
+
+[library-source]: https://github.com/sebastienrousseau/skeletonic-stylus
+[npm-package]: https://www.npmjs.com/package/@sebastienrousseau/skeletonic-stylus
+[component-reference]: https://docs.skeletonic.com/
+[website-source]: https://github.com/sebastienrousseau/skeletonic.github.io
+[project-site]: https://skeletonic.com/
+
+---
+
 **⚡ High-Performance Core**
 
 Skeletonic Stylus is a modular CSS engine built on 2026 native features. Take

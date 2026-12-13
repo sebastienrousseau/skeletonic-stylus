@@ -7,7 +7,7 @@
 # CI installs it from this file via jdx/mise-action.
 #
 # Node is deliberately absent: .github/workflows/npm-publish.yml builds across a
-# Node 20/22/24 matrix, and pinning a version here would override that matrix.
+# Node 22/24 matrix, and pinning a version here would override that matrix.
 
 [tools]
 "cargo:ssg" = "0.0.77"
