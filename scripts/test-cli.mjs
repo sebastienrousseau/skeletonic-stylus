@@ -7,7 +7,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, existsSync, readFileSync } from "node:fs";
+import { mkdtempSync, rmSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,9 +19,13 @@ const pkg = JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8"));
 
 function runCli(args, options = {}) {
   try {
-    const stdout = execFileSync(process.execPath, [cliPath, ...args], {
+    const preload = options.preload
+      ? ["--import", `data:text/javascript,${encodeURIComponent(options.preload)}`]
+      : [];
+    const stdout = execFileSync(process.execPath, [...preload, cliPath, ...args], {
       cwd: options.cwd || repoRoot,
       encoding: "utf8",
+      input: options.input,
       env: { ...process.env, ...(options.env || {}) },
       stdio: ["pipe", "pipe", "pipe"],
     });
@@ -110,4 +114,93 @@ test("CLI: add with no argument fails with helpful error", () => {
   const { status, stderr } = runCli(["add"]);
   assert.equal(status, 1);
   assert.match(stderr, /requires a component name/);
+});
+
+test("CLI: an unknown command prints usage and exits with an error", () => {
+  const { status, stdout, stderr } = runCli(["unknown"]);
+  assert.equal(status, 1);
+  assert.match(stdout, /Usage:/);
+  assert.match(stderr, /Unknown command: unknown/);
+});
+
+test("CLI: init respects an interactive response and existing files", (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "skeletonic-test-interactive-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const preload = "process.stdin.isTTY = true;";
+
+  const declined = runCli(["init"], { cwd, input: "no\n", preload });
+  assert.equal(declined.status, 0);
+  assert.match(declined.stdout, /cancelled/);
+  assert.equal(existsSync(join(cwd, "styles")), false);
+
+  const index = join(cwd, "index.html");
+  writeFileSync(index, "existing HTML");
+  const accepted = runCli(["init"], { cwd, input: "\n", preload });
+  assert.equal(accepted.status, 0);
+  assert.match(accepted.stdout, /1 file created/);
+  assert.equal(readFileSync(index, "utf8"), "existing HTML");
+  assert.ok(existsSync(join(cwd, "styles", "index.styl")));
+
+  const repeated = runCli(["init"], { cwd, input: "yes\n", preload });
+  assert.equal(repeated.status, 0);
+  assert.match(repeated.stdout, /0 files created/);
+});
+
+test("CLI: add leaves an existing component intact", (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "skeletonic-test-existing-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+
+  assert.equal(runCli(["add", "card"], { cwd }).status, 0);
+  const component = join(cwd, "styles", "components", "card.styl");
+  writeFileSync(component, "edited component");
+
+  const attempt = runCli(["add", "card"], { cwd });
+  assert.equal(attempt.status, 1);
+  assert.match(attempt.stderr, /Refusing to overwrite/);
+  assert.equal(readFileSync(component, "utf8"), "edited component");
+});
+
+test("CLI: list and add handle an absent component directory", () => {
+  const preload = `
+    import fs from "node:fs";
+    import { basename } from "node:path";
+    import { syncBuiltinESMExports } from "node:module";
+
+    const existsSync = fs.existsSync;
+    fs.existsSync = path => basename(path) !== "components" && existsSync(path);
+    syncBuiltinESMExports();
+    process.stdout.isTTY = true;
+  `;
+  const list = runCli(["list"], { preload });
+  assert.equal(list.status, 0);
+  assert.match(list.stdout, /0 components/);
+  assert.match(list.stdout, /\x1b\[1m/);
+
+  const add = runCli(["add", "card"], { preload });
+  assert.equal(add.status, 1);
+  assert.match(add.stderr, /No component named "card"/);
+});
+
+test("CLI: add propagates unexpected filesystem errors", (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "skeletonic-test-read-error-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const preload = `
+    import fs from "node:fs";
+    import { basename } from "node:path";
+    import { syncBuiltinESMExports } from "node:module";
+
+    const readFileSync = fs.readFileSync;
+    fs.readFileSync = (path, ...options) => {
+      if (typeof path === "string" && basename(path) === "card.styl") {
+        throw Object.assign(new Error("Component read failed"), { code: "EIO" });
+      }
+      return readFileSync(path, ...options);
+    };
+    syncBuiltinESMExports();
+  `;
+
+  const { status, stderr } = runCli(["add", "card"], { cwd, preload });
+  assert.equal(status, 1);
+  assert.match(stderr, /Component read failed/);
+  assert.equal(existsSync(join(cwd, "styles", "components", "card.styl")), false);
 });

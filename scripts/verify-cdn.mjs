@@ -56,12 +56,16 @@ const checkOne = async (url) => {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
-      const res = await fetch(url, { method: "HEAD" });
+      const remaining = Math.max(1, deadline - Date.now());
+      const res = await fetch(url, {
+        method: "HEAD",
+        signal: AbortSignal.timeout(Math.min(remaining, 15_000)),
+      });
       if (res.ok) return { url, ok: true, status: res.status };
     } catch {
       // network error — keep polling
     }
-    await new Promise((r) => setTimeout(r, pollMs));
+    await new Promise((resolve) => setTimeout(resolve, Math.min(pollMs, Math.max(0, deadline - Date.now()))));
   }
   return { url, ok: false, status: "timeout" };
 };

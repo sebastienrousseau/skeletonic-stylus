@@ -1,3 +1,7 @@
+<!-- markdownlint-configure-file
+{"MD043": {"headings": ["## [Unreleased]", "+"]}}
+-->
+
 <!-- markdownlint-disable MD024 MD033 MD036 MD041 -->
 
 All notable changes to **`@sebastienrousseau/skeletonic-stylus`** are
@@ -8,7 +12,19 @@ project adheres to
 
 ---
 
-**[3.0.1] - 2026-12-12**
+## [Unreleased]
+
+## [0.0.16]
+
+### Highlights
+
+* **Sequential tags**: Each historical release advances the patch number.
+* **Release checks**: CI checks the next tag and runs an npm dry run.
+
+Historical release links use the new Git tags. Published npm archives retain
+the version recorded in their original manifests.
+
+## [0.0.15] - 2026-12-12
 
 **Security**
 
@@ -68,7 +84,7 @@ project adheres to
 
 ---
 
-**[3.0.0] — 2026-09-19**
+## [0.0.14] - 2026-09-19
 
 **Breaking changes**
 
@@ -559,9 +575,9 @@ original v1.0.0 release (2018).
 
 ---
 
-[3.0.1]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v3.0.1
-[3.0.0]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v3.0.0
-[2.0.2]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v2.0.2
-[2.0.1]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v2.0.1
-[2.0.0]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v2.0.0
-[1.1.7]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v1.1.7
+[0.0.15]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v0.0.15
+[0.0.14]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v0.0.14
+[2.0.2]: https://github.com/sebastienrousseau/skeletonic-stylus/releases
+[2.0.1]: https://github.com/sebastienrousseau/skeletonic-stylus/releases
+[2.0.0]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v0.0.13
+[1.1.7]: https://github.com/sebastienrousseau/skeletonic-stylus/releases

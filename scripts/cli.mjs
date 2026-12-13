@@ -26,7 +26,7 @@
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline/promises";
 
@@ -115,17 +115,14 @@ function ensureDir(p) {
 }
 
 function relPath(p) {
-  const rel = p.replace(process.cwd() + "/", "");
-  return rel === p ? p : rel;
+  return relative(process.cwd(), p);
 }
 
-async function confirm(prompt, dflt = true) {
+async function confirm(prompt) {
   const rl = createInterface({ input: process.stdin, output: process.stdout });
-  const yn = dflt ? "Y/n" : "y/N";
-  const ans = (await rl.question(`${prompt} ${dim}[${yn}]${reset} `)).trim().toLowerCase();
+  const ans = (await rl.question(`${prompt} ${dim}[Y/n]${reset} `)).trim().toLowerCase();
   rl.close();
-  if (!ans) return dflt;
-  return ans.startsWith("y");
+  return ans === "" || ans.startsWith("y");
 }
 
 async function cmdInit() {

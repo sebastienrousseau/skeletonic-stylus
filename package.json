@@ -1,6 +1,6 @@
 {
   "name": "@sebastienrousseau/skeletonic-stylus",
-  "version": "3.0.1",
+  "version": "0.0.16",
   "packageManager": "pnpm@10.34.5",
   "description": "A lightweight, intuitive, accessible and ultra-responsive Stylus Library to streamline your digital and mobile web development needs. Proudly made with Stylus ❤",
   "keywords": [
@@ -49,7 +49,10 @@
   },
   "scripts": {
     "// Build": " --- Build Scripts --- ",
-    "build": "pnpm run dev:generate:skeletonic-library && pnpm run dev:validate:css && pnpm run dev:copy:stylus && pnpm run dev:build:ssg && pnpm run dev:copy:readme && pnpm run dev:copy:cli && pnpm run dev:emit:sbom && pnpm run dev:emit:dist-package && pnpm run dev:size && pnpm run dev:a11y && pnpm run dev:layout && npm pack ./dist",
+    "build": "pnpm run build:package && pnpm run docs:check",
+    "build:package": "pnpm run dev:generate:skeletonic-library && pnpm run dev:validate:css && pnpm run dev:copy:stylus && pnpm run dev:copy:readme && pnpm run dev:copy:cli && pnpm run dev:emit:sbom && pnpm run dev:emit:dist-package && pnpm run dev:size && npm pack ./dist",
+    "build:reference": "pnpm run dev:generate:skeletonic-library && pnpm run docs:check",
+    "docs:check": "pnpm run dev:build:ssg && pnpm run dev:a11y && pnpm run dev:layout",
     "verify": "node ./scripts/verify-release.mjs",
     "verify:cdn": "PKG_VERSION=\"$npm_package_version\" node ./scripts/verify-cdn.mjs",
     "dev:emit:dist-package": "node ./scripts/emit-dist-package.mjs",
@@ -135,14 +138,15 @@
     "// Skeletonic CSS Maintenance": " --- Development Scripts --- ",
     "dev:clean:directory": "rimraf dist debug",
     "dev:build:ssg": "node ./scripts/build-ssg.mjs",
-    "dev:copy:readme": "cp README.md dist/",
+    "dev:copy:readme": "cp README.md LICENSE-APACHE LICENSE-MIT dist/",
     "dev:copy:stylus": "cp -R src/stylus dist/",
     "dev:copy:cli": "mkdir -p dist/scripts && cp scripts/cli.mjs dist/scripts/cli.mjs && chmod +x dist/scripts/cli.mjs",
     "dev:filesizes:package": "filesizes dist/ > dist/filesize-report.txt",
     "dev:format": "npx prettier --write \"*.md\" \"src/**/*.md\"",
-    "dev:test:cli": "node --test scripts/test-cli.mjs",
+    "dev:test:cli": "node --experimental-test-coverage --test --test-coverage-include=scripts/cli.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-cli.mjs",
+    "dev:test:release-tag": "node --experimental-test-coverage --test --test-coverage-include=scripts/verify-release-tag.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-release-tag.mjs",
     "// Production": " --- Production Scripts --- ",
-    "test": "pnpm run dev:lint:stylus && pnpm run dev:test:cli",
+    "test": "pnpm run dev:lint:stylus && pnpm run dev:test:cli && pnpm run dev:test:release-tag",
     "dev:layout": "node ./scripts/layout-audit.mjs",
     "dev:validate:css": "node ./scripts/css-validate.mjs"
   },
