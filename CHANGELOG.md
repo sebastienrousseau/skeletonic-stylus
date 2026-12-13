@@ -1,4 +1,6 @@
-<!-- markdownlint-disable MD002 MD024 MD033 MD036 MD041 -->
+<!-- markdownlint-configure-file {"MD043": {"headings": ["## [Unreleased]", "+"]}} -->
+
+<!-- markdownlint-disable MD024 MD033 MD036 MD041 -->
 
 All notable changes to **`@sebastienrousseau/skeletonic-stylus`** are
 documented in this file. The format is based on

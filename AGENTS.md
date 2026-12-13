@@ -1,4 +1,4 @@
-<!-- markdownlint-disable MD002 -->
+<!-- markdownlint-configure-file {"MD043": {"headings": ["# Skeletonic Stylus", "*"]}} -->
 
 # Skeletonic Stylus
 

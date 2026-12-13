@@ -1,4 +1,6 @@
-<!-- markdownlint-disable MD002 MD033 MD036 MD041 -->
+<!-- markdownlint-configure-file {"MD043": {"headings": ["## Ecosystem", "*"]}} -->
+
+<!-- markdownlint-disable MD033 MD036 MD041 -->
 
 <p align="center">
   <img src="https://cloudcdn.pro/skeletonic/v1/logos/skeletonic.svg"
