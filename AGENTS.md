@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD002 -->
+
 # Skeletonic Stylus
 
 - Keep the npm package, Stylus source and generated component reference in

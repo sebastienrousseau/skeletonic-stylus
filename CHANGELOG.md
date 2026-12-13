@@ -1,4 +1,4 @@
-<!-- markdownlint-disable MD024 MD033 MD036 MD041 -->
+<!-- markdownlint-disable MD002 MD024 MD033 MD036 MD041 -->
 
 All notable changes to **`@sebastienrousseau/skeletonic-stylus`** are
 documented in this file. The format is based on
@@ -14,8 +14,8 @@ project adheres to
 
 ### Highlights
 
-* **Sequential release history**: GitHub tags follow the historical publication order with one patch increment per release.
-* **Release checks**: CI verifies the next tag against the package manifest and runs an npm publishing dry run.
+* **Sequential tags**: Each historical release advances the patch number.
+* **Release checks**: CI checks the next tag and runs an npm dry run.
 
 Historical release links use the new Git tags. Published npm archives retain
 the version recorded in their original manifests.

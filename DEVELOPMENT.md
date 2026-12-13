@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD002 -->
+
 # Development
 
 Use Node 22 or newer, pnpm as pinned in `package.json` and SSG as pinned in
@@ -12,12 +14,10 @@ mise exec -- pnpm build
 pnpm run verify
 ```
 
-| Command | Output |
-| --- | --- |
-| `pnpm run build:package` | Compiled CSS and Stylus sources, CLI, SBOM and npm tarball |
-| `mise exec -- pnpm run build:reference` | Generated component reference with accessibility and layout checks |
-| `mise exec -- pnpm build` | npm tarball and checked component reference |
-| `pnpm run verify` | Package structure, versions, size limits, dependency audit and lint checks |
+- `pnpm run build:package` builds the CSS, CLI, SBOM and npm tarball.
+- `mise exec -- pnpm run build:reference` checks the component reference.
+- `mise exec -- pnpm build` runs both builds.
+- `pnpm run verify` checks package structure, size and dependencies.
 
 The package publishes through `.github/workflows/npm-publish.yml` using npm
 trusted publishing. The project website builds and deploys from
@@ -34,7 +34,7 @@ patch component by one. After `v0.0.999`, the next tag is `v0.1.0`.
 Set the next version in `package.json` and add two to four highlights under its
 entry in `CHANGELOG.md`. Run the release workflow manually for a dry run before
 pushing the tag. CI checks the signature, version and sequence, publishes the
-npm tarball and verifies and publishes the GitHub release with the package and its SBOM.
+npm tarball and verifies the GitHub release and SBOM before publication.
 
 The historical GitHub release series is `v0.0.1` through `v0.0.15`.
 The associated npm archives still carry their original package versions.

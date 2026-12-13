@@ -143,9 +143,10 @@
     "dev:copy:cli": "mkdir -p dist/scripts && cp scripts/cli.mjs dist/scripts/cli.mjs && chmod +x dist/scripts/cli.mjs",
     "dev:filesizes:package": "filesizes dist/ > dist/filesize-report.txt",
     "dev:format": "npx prettier --write \"*.md\" \"src/**/*.md\"",
-    "dev:test:cli": "node --test scripts/test-cli.mjs",
+    "dev:test:cli": "node --experimental-test-coverage --test --test-coverage-include=scripts/cli.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-cli.mjs",
+    "dev:test:release-tag": "node --experimental-test-coverage --test --test-coverage-include=scripts/verify-release-tag.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-release-tag.mjs",
     "// Production": " --- Production Scripts --- ",
-    "test": "pnpm run dev:lint:stylus && pnpm run dev:test:cli",
+    "test": "pnpm run dev:lint:stylus && pnpm run dev:test:cli && pnpm run dev:test:release-tag",
     "dev:layout": "node ./scripts/layout-audit.mjs",
     "dev:validate:css": "node ./scripts/css-validate.mjs"
   },

@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD002 -->
+
 # Historical release tags
 
 GitHub releases were renumbered in publication order. Their original source
