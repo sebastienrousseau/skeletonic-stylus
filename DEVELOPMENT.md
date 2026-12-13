@@ -1,4 +1,6 @@
-<!-- markdownlint-configure-file {"MD043": {"headings": ["# Development", "## Releases", "*"]}} -->
+<!-- markdownlint-configure-file
+{"MD043": {"headings": ["# Development", "## Releases", "*"]}}
+-->
 
 # Development
 

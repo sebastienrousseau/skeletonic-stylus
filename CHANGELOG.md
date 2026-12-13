@@ -1,4 +1,6 @@
-<!-- markdownlint-configure-file {"MD043": {"headings": ["## [Unreleased]", "+"]}} -->
+<!-- markdownlint-configure-file
+{"MD043": {"headings": ["## [Unreleased]", "+"]}}
+-->
 
 <!-- markdownlint-disable MD024 MD033 MD036 MD041 -->
 

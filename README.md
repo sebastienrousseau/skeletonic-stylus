@@ -1,4 +1,6 @@
-<!-- markdownlint-configure-file {"MD043": {"headings": ["## Ecosystem", "*"]}} -->
+<!-- markdownlint-configure-file
+{"MD043": {"headings": ["## Ecosystem", "*"]}}
+-->
 
 <!-- markdownlint-disable MD033 MD036 MD041 -->
 

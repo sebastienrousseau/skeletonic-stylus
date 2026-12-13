@@ -1,4 +1,6 @@
-<!-- markdownlint-configure-file {"MD043": {"headings": ["# Historical release tags", "*"]}} -->
+<!-- markdownlint-configure-file
+{"MD043": {"headings": ["# Historical release tags", "*"]}}
+-->
 
 # Historical release tags
 

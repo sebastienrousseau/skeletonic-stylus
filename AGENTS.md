@@ -1,4 +1,6 @@
-<!-- markdownlint-configure-file {"MD043": {"headings": ["# Skeletonic Stylus", "*"]}} -->
+<!-- markdownlint-configure-file
+{"MD043": {"headings": ["# Skeletonic Stylus", "*"]}}
+-->
 
 # Skeletonic Stylus
 
