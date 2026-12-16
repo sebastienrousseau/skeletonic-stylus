@@ -141,7 +141,11 @@ function examplesHtml(component) {
   return component.examples
     .map(ex => {
       const id = ex.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-      const source = escapeHtml(ex.markup).replace(/\n/g, "&#10;");
+      // Everything the generator emits sits at column zero. A fenced code block
+      // has to be preceded by a blank line to be parsed as markdown, and a
+      // blank line ends the surrounding raw-HTML block, so any line indented
+      // four spaces or more after one would be re-parsed as an indented code
+      // block. Column zero keeps that impossible.
       return `<section class="docs-example" id="${id}">
 <h2 class="docs-example-title"><a class="docs-anchor" href="#${id}">${escapeHtml(ex.title)}</a></h2>
 <p class="docs-example-description">${ex.description}</p>
@@ -151,7 +155,11 @@ ${ex.markup}
 
 <details class="docs-code">
 <summary>Show HTML</summary>
-<pre tabindex="0" role="region" aria-label="Example HTML"><code>${source}</code></pre>
+
+\`\`\`html
+${ex.markup}
+\`\`\`
+
 </details>
 </section>`;
     })
