@@ -8,6 +8,11 @@
 
 /* @group Button */
 
+// Responsive sizes update immediately, even while a button is hovered.
+button, .button, [type=submit], .btn
+  transition-property: background-color, border-color, color, opacity, box-shadow
+  transition-duration: var(--duration-fast)
+
 -highlight($strength = .3)
   box-shadow: s("inset 0 " + round($gr px, 1) + " 0 %s", rgba(255, 255, 255, $strength))
 
@@ -21,23 +26,21 @@ button, .button, [type=submit]
   align-items: center
   justify-content: center
   font-family: inherit
-  // 1rem base — the previous 1.62rem (≈ 26 px) was the cause of the
-  // "huge buttons with label not fitting" bug. Pair with a 44 px
-  // touch target (WCAG 2.5.8 enhanced). Labels are sentence case: an
-  // interface that shouts every action reads as a web page, not as an app.
-  font-size: 1rem
+  // The label scales with the control and can wrap in a narrow container.
+  font-size: var(--sk-unit)
   font-weight: 600
   line-height: 1
   margin: 0
-  min-width: 6rem
+  min-width: unquote('min(6rem, 100%)')
+  max-width: 100%
   min-height: var(--control-height)
-  padding: .75rem var(--control-padding-x)
+  padding: calc(var(--sk-unit) * .75) var(--control-padding-x)
   text-align: center
   text-decoration: none
-  transition: background-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out, opacity var(--duration-fast) ease-out
   user-select: none
   vertical-align: middle
-  white-space: nowrap
+  white-space: normal
+  overflow-wrap: anywhere
   &:link, &:visited
     background: var(--cl-grey-900)
     color: var(--cl-white)
@@ -47,18 +50,14 @@ button, .button, [type=submit]
     color: var(--cl-white)
     opacity: .85
     text-decoration: none
-    transition: all var(--duration-fast) linear
   &:hover
-    opacity: .9
     text-decoration: none
-    transition: all var(--duration-fast) linear
   &:focus-visible
     background: var(--cl-grey-200)
     opacity: .7
     outline: 2px solid var(--focus-ring-color)
     outline-offset: 2px
     text-decoration: none
-    transition: all var(--duration-fast) linear
   @media (forced-colors: active)
     &:focus-visible
       outline: 3px solid CanvasText
@@ -68,7 +67,6 @@ button, .button, [type=submit]
     color: var(--cl-white)
     cursor: not-allowed
     outline: 0
-    transition: all var(--duration-fast) linear
     user-select: none
   // Dark-mode brand colours are LIGHTER than the light-mode pair —
   // white text on those fails WCAG AA (2.66 : 1). Swap to black ink
@@ -77,13 +75,13 @@ button, .button, [type=submit]
     background: var(--cl-primary)
     color: light-dark(var(--cl-white), var(--cl-black))
     &:hover
-      background-color: hsl(210, 100%, 32%)
+      background-color: light-dark(#183e5f, #c6e0f6)
 
   &.secondary
     background: var(--cl-secondary)
     color: light-dark(var(--cl-white), var(--cl-black))
     &:hover
-      background-color: hsl(195, 100%, 23%)
+      background-color: light-dark(#164047, #bbdfe5)
 
   // Warning / info / success use light amber, light yellow, light
   // green tokens. White text on those fails WCAG 2.2 AA (≤ 2.5:1) —
@@ -92,13 +90,13 @@ button, .button, [type=submit]
     background: var(--cl-info)
     color: var(--cl-black)
     &:hover
-      background-color: adjust(rgba(52, 199, 89, 1), 'lightness', -33%)
+      background-color: unquote('color-mix(in oklab, var(--cl-info), white 20%)')
 
   &.success
     background: var(--cl-success)
     color: var(--cl-black)
     &:hover
-      background-color: adjust(rgba(40, 167, 69, 1), 'lightness', -33%)
+      background-color: unquote('color-mix(in oklab, var(--cl-success), white 35%)')
 
   &.error
     background: var(--cl-danger)
@@ -107,13 +105,13 @@ button, .button, [type=submit]
     // treatment as `.secondary` above.
     color: light-dark(var(--cl-white), var(--cl-black))
     &:hover
-      background-color: adjust(rgba(255, 59, 48, 1), 'lightness', -33%)
+      background-color: light-dark(#701e28, #f3c1c8)
 
   &.warning
     background: var(--cl-warning)
     color: var(--cl-black)
     &:hover
-      background-color: adjust(rgba(255, 149, 0, 1), 'lightness', -33%)
+      background-color: unquote('color-mix(in oklab, var(--cl-warning), white 20%)')
   &.link
     background: 0 0
     border-color: transparent
@@ -121,7 +119,6 @@ button, .button, [type=submit]
     color: var(--link-color)
     cursor: pointer
     text-decoration: none
-    transition: all var(--duration-fast) linear
     &:visited
       color: var(--link-color-visited)
     &:active, &:hover
@@ -160,41 +157,38 @@ button, .button, [type=submit]
   color: light-dark(var(--cl-white), var(--cl-black))
   cursor: pointer
   display: inline-flex
-  font-size: 1rem
+  font-size: var(--sk-unit)
   justify-content: center
-  min-height: 2.75rem
-  min-width: 2.75rem
-  padding: .5rem 1rem
+  min-height: var(--control-height)
+  min-width: unquote('min(100%, var(--control-height))')
+  max-width: 100%
+  padding: calc(var(--sk-unit) * .5) var(--control-padding-x-sm)
   position: relative
   text-align: center
   text-decoration: none
-  transition: all var(--duration-fast) linear
   user-select: none
   vertical-align: middle
-  white-space: nowrap
+  white-space: normal
+  overflow-wrap: anywhere
   z-index: 1
   &:hover
-    opacity: .9
+    background-color: light-dark(#183e5f, #c6e0f6)
     text-decoration: none
   &-round
     border-radius: 50%
     padding: .5rem
-    &:hover
-      opacity: .9
   &-oval
     border-radius: var(--radius-pill)
-    min-width: 9rem
-    &:hover
-      opacity: .9
+    min-width: unquote('min(100%, 9rem)')
   &-outline
     background: transparent
     // Use the outline-on-surface token if defined (dark mode brightens
     // it so the text passes WCAG 2.2 AA 4.5:1 on the dark surface),
     // falling back to --cl-primary in light mode.
-    border: 2px solid var(--cl-primary-on-surface, var(--cl-primary))
-    color: var(--cl-primary-on-surface, var(--cl-primary))
+    border: 2px solid var(--cl-primary-on-surface, light-dark(#264d6c, #b3d5ef))
+    color: var(--cl-primary-on-surface, light-dark(#264d6c, #b3d5ef))
     &:hover
-      background: var(--cl-primary-on-surface, var(--cl-primary))
+      background: var(--cl-primary-on-surface, light-dark(#264d6c, #b3d5ef))
       color: var(--background-color, #fff)
       opacity: 1
 // Full-width call-to-action variant. Use as a modifier on .button
@@ -218,7 +212,6 @@ button.primary-outline:hover, .button.primary-outline:hover, [type=submit].prima
   color: var(--cl-primary)
   opacity: 1
   text-decoration: none
-  transition: all var(--duration-fast) linear
 button.secondary-outline, .button.secondary-outline, [type=submit].secondary-outline
   background-color: light-dark(var(--cl-white), var(--cl-black))
   border: 1px solid var(--cl-secondary)
@@ -228,36 +221,32 @@ button.secondary-outline:hover, .button.secondary-outline:hover, [type=submit].s
   color: var(--cl-secondary)
   opacity: 1
   text-decoration: none
-  transition: all var(--duration-fast) linear
 button.success-outline, .button.success-outline, [type=submit].success-outline
   background-color: light-dark(var(--cl-white), var(--cl-black))
   border: 1px solid var(--cl-success)
-  color: var(--cl-success)
+  color: light-dark(#214d32, #bee8c9)
 button.success-outline:hover, .button.success-outline:hover, [type=submit].success-outline:hover
   background-color: var(--bg-success)
-  color: var(--cl-success)
+  color: light-dark(#214d32, #bee8c9)
   opacity: 1
   text-decoration: none
-  transition: all var(--duration-fast) linear
 button.error-outline, .button.error-outline, [type=submit].error-outline
-  background-color: var(--cl-white)
+  background-color: light-dark(var(--cl-white), var(--cl-black))
   border: 1px solid var(--cl-danger)
-  color: var(--cl-danger)
+  color: light-dark(#751e28, #f4bac4)
 button.error-outline:hover, .button.error-outline:hover, [type=submit].error-outline:hover
   background-color: var(--bg-danger)
-  color: var(--cl-danger)
+  color: light-dark(#751e28, #f4bac4)
   opacity: 1
   text-decoration: none
-  transition: all var(--duration-fast) linear
 button.warning-outline, .button.warning-outline, [type=submit].warning-outline
-  background-color: var(--cl-white)
+  background-color: light-dark(var(--cl-white), var(--cl-black))
   border: 1px solid var(--cl-warning)
-  color: var(--cl-warning)
+  color: light-dark(#5c3c05, #f8d88e)
 button.warning-outline:hover, .button.warning-outline:hover, [type=submit].warning-outline:hover
   background-color: var(--bg-warning)
-  color: var(--cl-warning)
+  color: light-dark(#5c3c05, #f8d88e)
   opacity: 1
   text-decoration: none
-  transition: all var(--duration-fast) linear
 
 /* @end */

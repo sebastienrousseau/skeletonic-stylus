@@ -17,7 +17,7 @@
 .flex,
 [flex]
   display: flex
-  gap: calc(var(--gr) * 1rem)
+  gap: calc(var(--gr) * var(--sk-unit, 1rem))
 
 .center,
 [center]
@@ -25,19 +25,9 @@
   display: flex
   flex-direction: column
   justify-content: center
-  gap: calc(var(--gr) * 1rem)
+  gap: calc(var(--gr) * var(--sk-unit, 1rem))
 
-/* Modern Layout Primitives (2026) */
-.stack
-  display: flex
-  flex-direction: column
-  justify-content: flex-start
-  gap: calc(var(--gr) * 1rem)
-
-.auto-grid
-  display: grid
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr))
-  gap: calc(var(--gr) * 1rem)
+@import '../layout/flow.styl'
 
 .full-bleed
   width: 100vw

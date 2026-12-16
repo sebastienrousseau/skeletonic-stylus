@@ -20,9 +20,14 @@
   & > iframe,
   & > picture
     display: block
-    height: 100%
+    block-size: 100%
+    inset: 0
+    position: absolute
     object-fit: cover
     width: 100%
+
+  &.aspect-ratio-golden
+    aspect-ratio: var(--gr, 1.61803398875)
 
   &.aspect-ratio-contain
     & > img,

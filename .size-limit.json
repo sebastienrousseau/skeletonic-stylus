@@ -21,6 +21,13 @@
     "brotli": true
   },
   {
+    "name": "skeletonic-starter.min.css (gzip)",
+    "path": "dist/css/core/skeletonic-starter.min.css",
+    "limit": "1000 B",
+    "gzip": true,
+    "brotli": false
+  },
+  {
     "name": "skeletonic-ui.min.css (raw)",
     "path": "dist/css/core/skeletonic-ui.min.css",
     "limit": "100 KB",

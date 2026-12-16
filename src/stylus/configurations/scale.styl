@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
+// The rem floor respects the reader's font setting. The viewport supplies
+// the interpolation, and the rem ceiling bounds growth on wide displays.
+$skeletonic-unit = unquote('clamp(1rem, .96rem + .2vw, 1.2rem)')
+$skeletonic-phi = 1.61803398875
+
+// Both builds share the same steps around the fluid unit.
+skeletonic-scale()
+  --gr: $skeletonic-phi
+  --sk-unit: $skeletonic-unit
+  --sk-inset: calc(var(--sk-unit) / var(--gr))
+  --sk-gap: calc(var(--sk-unit) * var(--gr))
+  --sk-section: calc(var(--sk-gap) * var(--gr))

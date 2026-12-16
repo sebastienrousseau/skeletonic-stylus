@@ -14,6 +14,21 @@ project adheres to
 
 ## [Unreleased]
 
+- Add optional UI styles and reference examples for file input, steps, summary
+  lists and meters.
+
+- Share a fluid golden-ratio scale across Core, UI and Starter for typography,
+  layout gaps and control dimensions. Core and UI also derive corner radii from
+  that scale. The standard control keeps a 44 px minimum. Button and link
+  transitions animate paint properties without delaying reflow.
+
+- Give the component reference a compact mobile directory and show the HTML
+  for each live example on demand.
+
+- Add a standalone starter stylesheet with fluid type, responsive layout,
+  system themes and basic controls. Type, gaps and control sizes share a
+  viewport-based scale. The build enforces a 1,000-byte gzip budget.
+
 ## [0.0.16]
 
 ### Highlights

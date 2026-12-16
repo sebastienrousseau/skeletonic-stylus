@@ -32,6 +32,7 @@ const require = createRequire(join(root, "package.json"));
 
 const TARGETS = [
   "dist/css/core/skeletonic.css",
+  "dist/css/core/skeletonic-starter.css",
   "dist/css/core/skeletonic-ui.css",
   "dist/css/animations/skeletonic-animations.css",
 ];
@@ -223,11 +224,57 @@ const findings = await page.evaluate(
   { decls: declarations, tokens },
 );
 
+// Check the shipped CSS after resizing. Positive computed values alone can
+// pass even when Stylus has folded the viewport expression into a constant.
+const profiles = {
+  "Core + UI": ["skeletonic", "skeletonic-ui"],
+  Starter: ["skeletonic-starter"],
+};
+const fluidFailures = [];
+for (const [name, sheets] of Object.entries(profiles)) {
+  await page.setContent('<div class="container stack"><label for="layout">Layout</label><select class="select" id="layout"><option>Single column</option></select><div class="auto-grid"><span>Grid item</span></div></div>');
+  for (const sheet of sheets) {
+    await page.addStyleTag({ content: readFileSync(join(root, "dist/css/core", sheet + ".min.css"), "utf8") });
+  }
+
+  const sizes = [];
+  for (const width of [320, 1024, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 720 });
+    sizes.push(await page.evaluate(() => {
+      const control = document.getElementById("layout");
+      return [
+        parseFloat(getComputedStyle(document.body).fontSize),
+        parseFloat(getComputedStyle(control.closest(".stack")).gap),
+        control.getBoundingClientRect().height,
+        parseFloat(getComputedStyle(control).fontSize),
+      ];
+    }));
+  }
+  const [narrow, middle, wide, capped] = sizes;
+  const proportional = narrow.every((size, i) =>
+    size > 0 && size < middle[i] && middle[i] < wide[i] && Math.abs(wide[i] - capped[i]) < .05
+    && Math.abs(wide[i] / size - wide[0] / narrow[0]) < .02
+  );
+  await page.setViewportSize({ width: 320, height: 720 });
+  const fitsAtEnlargedText = await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+    const grid = document.querySelector(".auto-grid");
+    return grid.firstElementChild.getBoundingClientRect().right <= grid.getBoundingClientRect().right + 1;
+  });
+  if (!proportional || narrow[2] < 44 || !fitsAtEnlargedText) {
+    fluidFailures.push({ name, sizes, fitsAtEnlargedText });
+  }
+}
+
 await browser.close();
 
 console.log(`css-validate: checked ${declarations.length} declaration(s) in a browser.`);
 
-if (findings.length === 0) {
+for (const { name, sizes, fitsAtEnlargedText } of fluidFailures) {
+  console.error(`css-validate: ${name} fluid sizing or grid reflow failed: ${JSON.stringify({ sizes, fitsAtEnlargedText })}`);
+}
+if (findings.length === 0 && fluidFailures.length === 0) {
+  console.log("css-validate: Core, UI and Starter resize type, gaps and controls proportionally.");
   console.log("css-validate: every declaration is accepted and resolves.");
   process.exit(0);
 }

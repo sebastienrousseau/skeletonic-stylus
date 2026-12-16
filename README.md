@@ -64,13 +64,21 @@ Contributors can find build and release commands in [DEVELOPMENT.md](DEVELOPMENT
 
 **⚡ High-Performance Core**
 
-Skeletonic Stylus is a modular CSS engine built on 2026 native features. Take
-the core on its own for tokens, reset and layout primitives, or add the UI layer
-for the full component set — you pay only for the layer you import.
+The upcoming starter stylesheet is designed for content sites and product
+pages. Load the core for the complete token set and layout utilities. Add the
+UI stylesheet for the component library.
 
-- **Core:** 6.8 kB raw, 2.3 kB gzip, **1.9 kB Brotli**.
-- **Core + UI (40 components, 16 styled elements):** 103 kB raw, 17.0 kB gzip,
-  **14.7 kB Brotli**.
+- **Starter:** under 1 kB gzipped. Fluid headings, responsive grids, a
+  readable default type scale, system light and dark themes, and basic controls.
+  Type, layout gaps and form controls share a fluid scale that follows the
+  viewport and respects the browser’s font size.
+  In a CSS build, import
+  `@sebastienrousseau/skeletonic-stylus/css/core/skeletonic-starter.min.css`
+  or use the source at `stylus/skeletonic-starter.styl`.
+- **Core:** Fluid type, spacing and UI sizing share the `--sk-unit` token.
+  Its `rem` bounds respect the reader’s browser font settings.
+- **Core + UI (40 components, 16 styled elements):** 103 KiB raw, 17.0 KiB gzip,
+  **14.7 KiB Brotli**.
 - **Architecture:** Zero-JS, 100% native CSS APIs.
 - **Accessibility:** every page of the reference site is audited with axe-core
   in both colour schemes on each build — currently zero violations.

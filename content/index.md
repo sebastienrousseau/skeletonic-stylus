@@ -1,6 +1,6 @@
 ---
 layout: index
-title: Skeletonic Stylus — 2026 Modern CSS Engine & Design System
+title: Skeletonic Stylus – 2026 Modern CSS Engine & Design System
 description: "A lightweight, accessible, zero-JS Stylus component suite built for 2026. 40 modern primitives, Motion UI transitions, and OKLCH color engine."
 eyebrow: "Modern CSS Engine & Primitives"
 author: "Sebastien Rousseau"
@@ -9,7 +9,7 @@ headline: The Modern CSS Engine for High-Velocity Web Apps
 lead: "Hyper-optimized, accessible Stylus component suite built for 2026. Featuring 40 modern primitives inspired by shadcn/ui, Foundation Motion UI transitions, fluid typography, and OKLCH color engine with zero runtime JavaScript."
 language: en-GB
 atom_link: https://docs.skeletonic.com/rss.xml
-item_title: Skeletonic Stylus — 2026 Modern CSS Engine & Design System
+item_title: Skeletonic Stylus – 2026 Modern CSS Engine & Design System
 item_description: "A lightweight, accessible, zero-JS Stylus component suite built for 2026. 40 modern primitives, Motion UI transitions, and OKLCH color engine."
 item_link: https://docs.skeletonic.com/
 item_guid: https://docs.skeletonic.com/
@@ -355,11 +355,11 @@ npx @sebastienrousseau/skeletonic-stylus add button select input-otp
 <section id="primitives" class="section">
   <div class="container">
     <h2 class="section-title text-center">Overlays, States &amp; Layout Primitives</h2>
-    <p class="section-desc text-center">The rest of the suite: native top-layer overlays, loading and empty states, command search and ratio-locked media. Still zero runtime JavaScript — the overlays below are driven by the platform&rsquo;s own <code>popover</code> and <code>dialog</code> APIs.</p>
+    <p class="section-desc text-center">The rest of the suite: native top-layer overlays, loading and empty states, command search and ratio-locked media. Still zero runtime JavaScript – the overlays below are driven by the platform&rsquo;s own <code>popover</code> and <code>dialog</code> APIs.</p>
     <div class="demo-grid">
       <div class="card text-left demo-card">
         <h3>Popover &amp; Dropdown</h3>
-        <p class="card-description">Native <code>[popover]</code> surfaces in the top layer — no positioning library, no script.</p>
+        <p class="card-description">Native <code>[popover]</code> surfaces in the top layer – no positioning library, no script.</p>
         <button type="button" class="button secondary sm popover-trigger" popovertarget="demo-popover">Open popover</button>
         <div id="demo-popover" popover class="popover">
           <div class="popover-header">
@@ -516,7 +516,7 @@ npx @sebastienrousseau/skeletonic-stylus add button select input-otp
   // Every demo on this page is wired from here rather than from an inline
   // onclick attribute. cargo-ssg extracts inline <script> blocks to hashed
   // files under _csp/ and emits `script-src 'self'`, which allows this file to
-  // run but refuses to compile handler attributes — under that policy an
+  // run but refuses to compile handler attributes – under that policy an
   // onclick= demo is silently inert, which is how the modal, the drawer and
   // all four Motion UI cards came to do nothing at all.
   const replayAnimation = (el, name) => {
