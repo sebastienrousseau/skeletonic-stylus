@@ -322,7 +322,7 @@ export const components = [
     <a class="sidebar-item" href="#sidebar">Settings</a>
     <div class="sidebar-footer"><span class="badge secondary">v2.0.2</span></div>
   </aside>
-  <main class="sidebar-content"><p>Content sits beside the rail.</p></main>
+  <div class="sidebar-content"><p>Content sits beside the rail.</p></div>
 </div>`,
       },
     ],
