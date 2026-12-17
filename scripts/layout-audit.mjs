@@ -10,7 +10,7 @@
  * overlay opening nowhere near the control that summoned it.
  *
  * It also guards one specific regression. The syntax highlighter emits TextMate
- * scope names as class names — `block`, `separator`, `text` today — and the
+ * scope names as class names (`block`, `separator`, `text` today) and the
  * library defines classes by those names, so library styling silently lands on
  * code tokens. That shipped: every `=` in every sample rendered as a grey bar.
  * A future component named `.tag` or `.comment` would do the same, so the check
@@ -139,8 +139,8 @@ const probe = () => {
 /**
  * Overlays are skipped by the layout probe because the top layer is allowed to
  * sit anywhere. They still have to open somewhere sensible, so they get their
- * own pass: open each one, then check it is on screen and — for anchored
- * overlays — near the control that opened it.
+ * own pass: open each one, then check it is on screen and, for anchored
+ * overlays, near the control that opened it.
  */
 const probeOverlays = async () => {
   const findings = [];
@@ -282,7 +282,7 @@ function probeDivider() {
 const results = [];
 // One browser for the whole sweep, a context per scheme/width combination.
 // Launching a browser per combination worked but held six of them across the
-// run, which is a lot of memory for no benefit — a context is enough to carry
+// run, which is a lot of memory for no benefit: a context is enough to carry
 // its own colour scheme and viewport.
 const browser = await chromium.launch({ headless: true });
 for (const scheme of SCHEMES) {
@@ -306,7 +306,7 @@ await browser.close();
 server.close();
 
 if (results.length === 0) {
-  console.log(`layout-audit: ${pages.length} page(s) x ${SCHEMES.length} scheme(s) x ${WIDTHS.length} width(s) — no defects.`);
+  console.log(`layout-audit: ${pages.length} page(s) x ${SCHEMES.length} scheme(s) x ${WIDTHS.length} width(s): no defects.`);
   process.exit(0);
 }
 

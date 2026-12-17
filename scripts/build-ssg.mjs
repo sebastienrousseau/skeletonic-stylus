@@ -23,13 +23,13 @@ function hasCommand(cmd) {
  * the library payload, so every content change leaves its previous fingerprinted
  * asset behind. Those orphans are published to the CDN and shipped in the npm
  * tarball, and they accumulate with each release. Only generated names are
- * pruned — fingerprinted assets and the _csp/ hashes — so the library files that
+ * pruned, fingerprinted assets and the _csp/ hashes, so the library files that
  * earlier build steps put in dist are never touched.
  */
 const FINGERPRINTED = /\.[0-9a-f]{8}\.[^.]+$/;
 
 // Generated output whose name is stable rather than fingerprinted, and which a
-// given build may legitimately stop producing — news-sitemap.xml is dropped by
+// given build may legitimately stop producing: news-sitemap.xml is dropped by
 // fix-ssg-seo, so a copy left in dist by an earlier build would outlive it.
 const GENERATED_NAMES = new Set(["news-sitemap.xml"]);
 

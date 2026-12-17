@@ -23,7 +23,7 @@ for (const file of readdirSync(contentDir).filter(f => f.endsWith(".md"))) {
   const start = lines[0]?.trim() === "---" ? lines.indexOf("---", 1) + 1 : 0;
 
   let inPre = false;
-  // CommonMark HTML block type 1 — <script>, <style>, <textarea> — ends only at
+  // CommonMark HTML block type 1 (<script>, <style>, <textarea>) ends only at
   // its closing tag. A blank line inside one is not a break, so flagging it is
   // a false positive that pushes authors into contorting perfectly good code.
   // <pre> is type 1 too, but a blank line there still changes what renders, so
@@ -56,7 +56,7 @@ for (const file of readdirSync(contentDir).filter(f => f.endsWith(".md"))) {
 
 // An inline `style` attribute is inert on this site. cargo-ssg emits
 // `style-src 'self'` with no `'unsafe-hashes'`, so the browser parses the
-// attribute, reports it in the DOM, and then applies none of it — silently.
+// attribute, reports it in the DOM, and then applies none of it: silently.
 // Every gap, width and position written that way was doing nothing: progress
 // bars had no width, toasts stayed fixed-positioned, flex rows sat flush.
 // Presentation belongs in a class.
@@ -69,7 +69,7 @@ for (const file of [...readdirSync(contentDir).filter(f => f.endsWith(".md")).ma
     // The generator's own prose may mention the attribute; only flag real markup.
     if (!line.includes("<")) return;
     for (const match of line.matchAll(STYLE_ATTR)) {
-      offences.push(`${file.replace(root + "/", "")}:${i + 1} inline style is dropped by this site's CSP — ${match[0].trim()}`);
+      offences.push(`${file.replace(root + "/", "")}:${i + 1} inline style is dropped by this site's CSP: ${match[0].trim()}`);
     }
   });
 }

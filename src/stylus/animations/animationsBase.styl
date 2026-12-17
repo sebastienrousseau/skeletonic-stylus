@@ -10,19 +10,19 @@
 
   // Sensible defaults so every animation class works out of the box.
   // Consumers override only what they need (`animation-duration: 600ms`
-  // etc) — no need to spell out every longhand.
+  // etc): no need to spell out every longhand.
   //
-  //   - duration: 1s — industry standard for UI motion (continuous
+  //   - duration: 1s, industry standard for UI motion (continuous
   //     loops below override: 1.2s for spin, 6s for chameleon)
   //   - iteration-count: 1 (continuous loops below override to infinite)
-  //   - fill-mode: both — "In" animations settle on their end state,
+  //   - fill-mode: both, "In" animations settle on their end state,
   //     "Out" on theirs, attention-grabbers reset (0% == 100%)
   //   - timing-function: ease-in-out (spin/chameleon override to linear)
   //
   // Each property is declared on disjoint selector lists so csso's
   // "drop duplicate value" pass never folds the rule out of existence.
 
-  // animation-fill-mode: both — applies to every class.
+  // animation-fill-mode: both (applies to every class).
   .bounce,
   .chameleonbackground,
   .chameleontext,
@@ -146,7 +146,7 @@
     animation-duration: 1s
     animation-timing-function: ease-in-out
 
-  // Continuous-loop animations — different duration + linear timing.
+  // Continuous-loop animations: different duration + linear timing.
   .chameleonbackground,
   .chameleontext
     animation-duration: 6s

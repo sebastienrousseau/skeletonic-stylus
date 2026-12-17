@@ -5,7 +5,7 @@
  * Two classes of defect, both invisible without this check:
  *
  * 1. **Invalid at parse time.** A misspelled property or a malformed value is
- *    dropped when the stylesheet is parsed. Nothing reports it — not the Stylus
+ *    dropped when the stylesheet is parsed. Nothing reports it, not the Stylus
  *    compiler, not stylelint on the source, not the build. The rule simply has
  *    no effect.
  *
@@ -111,7 +111,7 @@ for (const rel of TARGETS) {
  *
  * Where a selector is expected, a declaration puts the CSS parser into error
  * recovery: it discards everything up to and past the next block, which takes
- * the following rule with it. This shipped — an `@css { }` wrapper in the reset
+ * the following rule with it. This shipped: an `@css { }` wrapper in the reset
  * emitted `interpolate-size: allow-keywords;` a second time at the top level,
  * and the browser silently threw away the entire `body` rule beneath it, so the
  * library's base font-size, colours and line-height never applied anywhere.
@@ -164,7 +164,7 @@ for (const rel of TARGETS) {
   }
 }
 if (structural.length > 0) {
-  console.error("css-validate: declaration(s) outside any rule — the parser discards the rule that follows:");
+  console.error("css-validate: declaration(s) outside any rule, the parser discards the rule that follows:");
   for (const s of structural) console.error(`  ${s.file}:${s.line}  ${s.text}`);
   process.exit(1);
 }
@@ -284,9 +284,9 @@ for (const f of findings) (byKind[f.kind] ??= []).push(f);
 
 for (const [kind, rows] of Object.entries(byKind)) {
   const explain = kind === "dropped-at-parse"
-    ? "the browser discards these when parsing the stylesheet — they never apply"
+    ? "the browser discards these when parsing the stylesheet: they never apply"
     : "these parse, but what var() substitutes does not fit the property, so the value falls back to its initial";
-  console.error(`\n${kind} (${rows.length}) — ${explain}:`);
+  console.error(`\n${kind} (${rows.length}): ${explain}:`);
   for (const r of rows.slice(0, 40)) {
     console.error(`  ${r.file}  ${r.selector.slice(0, 48)}`);
     console.error(`      ${r.prop}: ${r.value}${r.initial ? `   → falls back to "${r.initial}"` : ""}`);

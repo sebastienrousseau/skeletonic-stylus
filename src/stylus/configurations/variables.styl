@@ -60,7 +60,7 @@
   --font: 'Open Sans', sans-serif
 
   /* Background tints. Concrete light-dark() pairs (no relative-color
-     syntax) so older Chromium / pa11y / WAVE can resolve them — the
+     syntax) so older Chromium / pa11y / WAVE can resolve them: the
      fallback to `transparent` was making `.alert-warning` and
      `.alert-danger` register 1.21:1 contrast in WCAG audits.
      Each tint pairs a near-white tint of the brand hue with a near-
@@ -82,7 +82,7 @@
   // 600-1000 continue the ramp. Components referenced these long before they
   // existed: `button:link`, `button:active`, `button:disabled`, every `hr`
   // variant and `code.tertiary` all resolved to an undefined custom property,
-  // which makes the whole declaration invalid at computed-value time — so those
+  // which makes the whole declaration invalid at computed-value time, so those
   // backgrounds and borders were simply absent.
   --cl-grey-600: light-dark(oklch(38% .01 250deg), oklch(70% .01 250deg))
   --cl-grey-700: light-dark(oklch(30% .01 250deg), oklch(78% .01 250deg))
@@ -118,7 +118,7 @@
   --font-system: -apple-system, system-ui, 'SF Pro Text', 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif
 
   /* Elevation. Shadows had accreted to ten near-identical values; these four
-   * steps replace them. Deliberately shallow — a heavy drop shadow is the
+   * steps replace them. Deliberately shallow: a heavy drop shadow is the
    * quickest way to make an interface look dated. */
   --shadow-sm: 0 1px 2px unquote('rgb(0 0 0 / 5%)')
   --shadow-md: 0 1px 3px unquote('rgb(0 0 0 / 10%)'), 0 1px 2px unquote('rgb(0 0 0 / 6%)')
@@ -162,7 +162,7 @@
   --foreground-color: light-dark(oklch(11% .01 250deg), oklch(95% .01 250deg))
   --cl-surface: light-dark(oklch(98% .01 250deg), oklch(12% .02 250deg))
 
-  // Body link colour — light-dark() so the link adapts to colour-
+  // Body link colour: light-dark() so the link adapts to colour-
   // scheme. #0056b3 against white is 6.0 : 1; #66b2ff against the
   // dark-mode page bg (#0d0d10) is 7.4 : 1. Both clear AA.
   --link-color: light-dark(#0056b3, #66b2ff)

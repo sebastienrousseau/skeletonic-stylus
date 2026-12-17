@@ -10,30 +10,30 @@
  *
  * Reads the version from `process.env.PKG_VERSION` (set by the npm
  * script wrapper from `$npm_package_version`).  Reading from the
- * current package.json via npm's runtime — rather than a direct
- * file read in the script — keeps the CodeQL data-flow analyser
+ * current package.json via npm's runtime, rather than a direct
+ * file read in the script, keeps the CodeQL data-flow analyser
  * from tracing file content into outbound URLs.
  *
  * Exit codes:
- *   0 — every URL served 200 within the timeout
- *   1 — at least one URL stayed in error state past the timeout
- *   2 — refused: PKG_VERSION missing or not a valid semver
+ *   0: every URL served 200 within the timeout
+ *   1: at least one URL stayed in error state past the timeout
+ *   2: refused, PKG_VERSION missing or not a valid semver
  */
 
-// The package name is a hardcoded literal — never read from a file —
+// The package name is a hardcoded literal, never read from a file,
 // so a tampered package.json cannot redirect the smoke check to an
 // attacker-chosen host.  The version comes from `process.env.PKG_VERSION`
 // (set by the `verify:cdn` npm script from `$npm_package_version`,
 // which npm injects from the *current* package.json at run time).  Both
 // inputs are validated before being interpolated into any URL, and
-// neither traces back to a file-read in this script's own data flow —
+// neither traces back to a file-read in this script's own data flow:
 // closing the CodeQL `js/file-access-to-http` surface.
 const ALLOWED_NAME = "@sebastienrousseau/skeletonic-stylus";
 const SEMVER_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const version = process.env.PKG_VERSION;
 if (typeof version !== "string" || !SEMVER_RE.test(version)) {
   console.error(
-    `verify-cdn: refusing — PKG_VERSION env var must be a valid semver (got ${JSON.stringify(version)}). ` +
+    `verify-cdn: refusing, PKG_VERSION env var must be a valid semver (got ${JSON.stringify(version)}). ` +
       `Run via \`pnpm run verify:cdn\` so npm injects $npm_package_version automatically.`,
   );
   process.exit(2);
@@ -50,7 +50,7 @@ const urls = [
   `https://cdn.jsdelivr.net/npm/${name}@${version}/css/core/skeletonic-ui.min.css`,
 ];
 
-console.log(`\n\x1b[1mverify-cdn\x1b[0m — confirming ${name}@${version} is served by both CDNs\n`);
+console.log(`\n\x1b[1mverify-cdn\x1b[0m: confirming ${name}@${version} is served by both CDNs\n`);
 
 const checkOne = async (url) => {
   const deadline = Date.now() + timeoutMs;
@@ -63,7 +63,7 @@ const checkOne = async (url) => {
       });
       if (res.ok) return { url, ok: true, status: res.status };
     } catch {
-      // network error — keep polling
+      // network error: keep polling
     }
     await new Promise((resolve) => setTimeout(resolve, Math.min(pollMs, Math.max(0, deadline - Date.now()))));
   }
@@ -80,7 +80,7 @@ for (const r of all) {
 }
 
 if (!allOk) {
-  console.error(`\n\x1b[31mFAIL\x1b[0m — one or more CDN URLs did not serve 200 within ${timeoutMs / 1000}s.\n`);
+  console.error(`\n\x1b[31mFAIL\x1b[0m: one or more CDN URLs did not serve 200 within ${timeoutMs / 1000}s.\n`);
   process.exit(1);
 }
 

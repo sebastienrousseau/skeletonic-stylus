@@ -53,7 +53,7 @@ test("release: rejects missing and malformed highlights", (t) => {
     "## [0.0.0]",
     "## [0.0.1]",
     "## [0.0.1]\n\n### Highlights\n\n" + Array(5).fill("* **Extra**: Point.").join("\n"),
-    "## [0.0.1]\n\n### Highlights\n\n" + highlights.replace("Summary one.", "First — point."),
+    "## [0.0.1]\n\n### Highlights\n\n" + highlights.replace("Summary one.", "First \u2014 point."),
   ]) {
     const result = fixture(t, "0.0.1", [], entry)();
     assert.equal(result.status, 1);

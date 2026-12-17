@@ -3,7 +3,7 @@
  * Skeletonic Stylus Library
  * https://skeletonic.com
  *
- * Emits dist/sbom.json — a minimal CycloneDX 1.5 Software Bill of Materials.
+ * Emits dist/sbom.json: a minimal CycloneDX 1.5 Software Bill of Materials.
  */
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";

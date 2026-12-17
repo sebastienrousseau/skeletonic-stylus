@@ -81,7 +81,7 @@ UI stylesheet for the component library.
   **14.7 KiB Brotli**.
 - **Architecture:** Zero-JS, 100% native CSS APIs.
 - **Accessibility:** every page of the reference site is audited with axe-core
-  in both colour schemes on each build — currently zero violations.
+  in both colour schemes on each build: currently zero violations.
 
 ---
 
@@ -117,7 +117,7 @@ accordion, alert, alert-dialog, avatar, badge, breadcrumb, card, carousel,
 checkbox, collapsible, command, dialog, drawer, dropdown, hover-card, input-otp,
 item, menubar, navbar, pagination, popover, progress, radio-group, select,
 sheet, sidebar, skeleton, slider, switch, table, tabs, toast, toggle-group,
-tooltip and more — plus buttons, inputs, textareas, labels, tables, fieldsets,
+tooltip and more, plus buttons, inputs, textareas, labels, tables, fieldsets,
 toggles, code blocks, dividers, lists, images and clipboard controls.
 
 Overlays use native CSS anchor positioning, disclosure uses `<details>`, and
@@ -145,7 +145,7 @@ layout primitives only):
 ```
 
 Or pull in the full UI add-on (buttons, alerts, badges, cards,
-forms — built on top of core):
+forms: built on top of core):
 
 ```stylus
 @import "@sebastienrousseau/skeletonic-stylus/stylus/skeletonic-ui"
@@ -165,7 +165,7 @@ Measured on the v3.0.0 build, with `gzip -9` and `brotli -q 11`:
 | **Cascade Layers**  | 2 (@layer)  | 4 (@layer)  |
 
 The UI add-on carries 40 components and 16 styled elements. Import only the
-components you use if you need it smaller — every stylesheet under
+components you use if you need it smaller: every stylesheet under
 `stylus/components/` stands alone.
 
 ---

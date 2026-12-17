@@ -3,7 +3,7 @@
  * Skeletonic Stylus Library
  * https://skeletonic.com
  *
- * `skeletonic` — opinionated project bootstrap.
+ * `skeletonic`: opinionated project bootstrap.
  *
  * Usage:
  *   npx @sebastienrousseau/skeletonic-stylus init
@@ -46,7 +46,7 @@ const log = (msg) => process.stdout.write(msg + "\n");
 const ok = (msg) => log(`  ${green}✓${reset} ${msg}`);
 const fail = (msg) => process.stderr.write(`  ${red}✗${reset} ${msg}\n`);
 
-const ENTRY_STYL = `// styles/index.styl — your project's Stylus entry.
+const ENTRY_STYL = `// styles/index.styl: your project's Stylus entry.
 // Built into a single CSS file by:
 //   npx stylus -c styles/index.styl -o public/styles.css
 // Or skip the build step entirely and load the CDN bundle in <head>:
@@ -126,7 +126,7 @@ async function confirm(prompt) {
 }
 
 async function cmdInit() {
-  log(`${bold}${cyan}Skeletonic Stylus${reset} v${pkg.version} — project bootstrap`);
+  log(`${bold}${cyan}Skeletonic Stylus${reset} v${pkg.version}: project bootstrap`);
   log("");
   const cwd = process.cwd();
   log(`  Target: ${dim}${cwd}${reset}`);

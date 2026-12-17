@@ -302,7 +302,7 @@
  * but wrong here: the syntax highlighter wraps every token in its own span, and
  * break-word then breaks inside them, so `<div class="button-group">` came out
  * split across three lines. `word-break: normal` confines breaks to real break
- * opportunities — the spaces between attributes — so a tag never splits.
+ * opportunities, the spaces between attributes, so a tag never splits.
  *
  * Scrolling the block instead would also have fixed the breaking, but a
  * horizontally scrollable region has to be keyboard reachable to satisfy WCAG
@@ -329,15 +329,15 @@
  * The syntax highlighter emits TextMate scope names as class names, and three
  * of them collide with real library classes: `block`, `separator` and `text`.
  * A token called `<span class="punctuation separator key-value html">` was
- * picking up the separator component — `height: 1px; width: 100%;
- * background: var(--cl-grey-200)` — so every `=` in every sample rendered as a
+ * picking up the separator component: `height: 1px; width: 100%;
+ * background: var(--cl-grey-200)`, so every `=` in every sample rendered as a
  * grey bar. `block` split tags across lines and `text` forced tokens to
  * `height: 1rem; width: 100%`.
  *
  * Listing the three would be whack-a-mole: the highlighter's scope vocabulary
  * and the library's class vocabulary are both open sets, and the next component
  * named `.tag`, `.string` or `.comment` would collide silently. Everything the
- * library could apply to a token is reverted here, except `color` — which is
+ * library could apply to a token is reverted here, except `color`, which is
  * the highlighting itself, and the only thing these spans exist to carry.
  */
 .docs-main pre code span,
@@ -403,7 +403,7 @@
   color: var(--cl-link, currentColor);
 }
 
-/* The sidebar goes off-canvas below 48rem — that is the component working as
+/* The sidebar goes off-canvas below 48rem: that is the component working as
    designed, but an example parked outside the viewport is an example nobody can
    see. Inside a preview it stays in flow at every width, so the reference shows
    the rail rather than an empty box. */
