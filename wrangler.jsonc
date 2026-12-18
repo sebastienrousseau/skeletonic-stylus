@@ -1,0 +1,26 @@
+// Cloudflare Workers static assets for docs.skeletonic.com, the component
+// reference built by `pnpm run build:reference` into dist/.
+// Deployed by .github/workflows/deploy-cloudflare.yml: a dry run on pull
+// requests, production on push to main. The production route takes over
+// docs.skeletonic.com, whose DNS record is already proxied by Cloudflare.
+{
+  "name": "skeletonic-docs-preview",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "send_metrics": false,
+  "workers_dev": false,
+  "preview_urls": false,
+  "env": {
+    "production": {
+      "name": "skeletonic-docs",
+      "workers_dev": false,
+      "routes": [
+        { "pattern": "docs.skeletonic.com/*", "zone_name": "skeletonic.com" }
+      ]
+    }
+  }
+}
