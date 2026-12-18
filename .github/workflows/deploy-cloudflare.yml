@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# Builds the component reference and serves it from Cloudflare Workers
+# static assets at docs.skeletonic.com (wrangler.jsonc).
+# - pull request: build, then validate the config with a dry run.
+# - push to main or manual run: build and deploy production.
+name: Deploy Cloudflare
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  WRANGLER_VERSION: "4.168.0"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+      # `standalone` installs @pnpm/exe, which bundles its own Node. Recent
+        # pnpm 10.x needs Node >= 22.13 at runtime (it uses node:sqlite) even
+        # though its `engines` field still claims >= 18.12, so on the Node 20
+        # leg of the matrix a normal install cannot run. Bundling decouples the
+        # package manager from the Node version under test, which is the whole
+        # point of testing several.
+        uses: pnpm/action-setup@26f6d4f2c533a43e6b5da0b4a5dd983f98f7b49a  # v6
+        with:
+          standalone: true
+
+      - name: Setup Node
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e  # v6
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium for a11y test
+        run: pnpm exec playwright install --with-deps chromium
+
+      # Installs `ssg` (cargo-ssg) pinned in mise.toml. Without it on PATH the
+      # build falls back to the committed index.html, whose generated assets the
+      # fallback never produces, and the a11y gate fails.
+      - name: Install ssg from mise.toml
+        uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c  # v4.3.0
+        with:
+          cache: true
+
+      - name: Build
+        run: pnpm run build:reference
+
+      - name: Validate the Worker config
+        if: github.event_name == 'pull_request'
+        run: npx --yes "wrangler@${WRANGLER_VERSION}" deploy --dry-run --env=production
+
+      - name: Deploy production
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: ${{ env.WRANGLER_VERSION }}
+          command: deploy --env=production
+
+      - name: Verify the deployed reference
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          for page in "" components/ components/button/; do
+            curl --fail --silent --show-error --retry 4 --retry-all-errors \
+              --max-time 15 --output /dev/null "https://docs.skeletonic.com/${page}"
+          done
+          encoding=$(curl --silent --head --header "Accept-Encoding: br" \
+            https://docs.skeletonic.com/css/core/skeletonic-ui.min.css | tr -d '\r' | \
+            awk -F': ' 'tolower($1) == "content-encoding" {print $2}')
+          test "$encoding" = "br"

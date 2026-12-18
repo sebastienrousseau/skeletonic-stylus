@@ -43,22 +43,19 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "SoftwareApplication",
+          "@type": "SoftwareSourceCode",
           "@id": "{{site_url}}#software",
           "name": "{{name}}",
-          "applicationCategory": "DeveloperApplication",
-          "operatingSystem": "Linux, macOS, Windows",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          "description": "{{description}}",
-          "softwareVersion": "v3.0.1",
+          "description": "Skeletonic CSS: responsive layouts, fluid type and accessible components, written in Stylus.",
+          "codeRepository": "https://github.com/sebastienrousseau/skeletonic-stylus",
+          "programmingLanguage": "Stylus",
+          "runtimePlatform": "Any modern browser",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://skeletonic.com/",
           "author": {
             "@type": "Person",
             "name": "{{author}}",
-            "url": "{{site_url}}"
+            "url": "https://sebastienrousseau.com/"
           }
         },
         {

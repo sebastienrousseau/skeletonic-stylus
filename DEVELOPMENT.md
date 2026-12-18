@@ -25,7 +25,9 @@ The package publishes through `.github/workflows/npm-publish.yml` using npm
 trusted publishing. The project website builds and deploys from
 [skeletonic.github.io](https://github.com/sebastienrousseau/skeletonic.github.io).
 The component reference builds from the library's component manifest and
-publishes to [docs.skeletonic.com](https://docs.skeletonic.com/).
+publishes to [docs.skeletonic.com](https://docs.skeletonic.com/) through
+`.github/workflows/deploy-cloudflare.yml`, on Cloudflare Workers static assets
+(`wrangler.jsonc`).
 
 ## Releases
 

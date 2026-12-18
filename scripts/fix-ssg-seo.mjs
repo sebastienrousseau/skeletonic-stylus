@@ -202,11 +202,12 @@ if (existsSync(feedPath)) {
   }
 }
 
-// GitHub Pages decides which hostname an artefact answers on from the `CNAME`
-// file at its root. cargo-ssg emits that file but leaves it empty, and an empty
-// CNAME is worse than none: Pages reads it as "no custom domain" and the site
-// falls back to the *.github.io path, breaking every absolute URL the rest of
-// this script just wrote. Derive it from base_url so the two can never drift.
+// The CNAME file names the hostname for hosts that read it, as GitHub Pages
+// did before the reference moved to Cloudflare Workers. cargo-ssg emits it
+// empty, and an empty CNAME is worse than none: such a host reads it as "no
+// custom domain" and falls back to its own path, breaking every absolute URL
+// the rest of this script just wrote. Derive it from base_url so the two can
+// never drift.
 const cnamePath = join(outputDir, "CNAME");
 const host = new URL(baseUrl).hostname;
 // Read it rather than test-then-read: `existsSync` followed by `readFileSync`
