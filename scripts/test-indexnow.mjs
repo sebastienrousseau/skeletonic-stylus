@@ -1,43 +1,37 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   ENDPOINT,
   HOST,
+  KEY,
   changedFiles,
-  key,
   main,
+  pageUrls,
   payload,
+  sitemapDrift,
   sitemapUrls,
   touchesSite,
 } from "./indexnow.mjs";
 
-const SITEMAP = `<?xml version="1.0"?><urlset>
-<url><loc>https://docs.skeletonic.com/</loc></url>
-<url><loc> https://docs.skeletonic.com/components/ </loc></url></urlset>`;
-
-function site(xml = SITEMAP) {
-  const dir = mkdtempSync(join(tmpdir(), "indexnow-"));
-  writeFileSync(join(dir, "sitemap.xml"), xml);
-  return dir;
-}
-
 const changed = (files) => () => files.join("\n") + "\n";
 const quiet = () => {};
 
-test("key is the repository's one key file", () => {
-  assert.match(key(), /^[0-9a-f]{32}$/);
-  const dir = mkdtempSync(join(tmpdir(), "indexnow-key-"));
-  writeFileSync(join(dir, "notes.txt"), "");
-  assert.throws(() => key(dir), /expected one key file .* found 0/);
-  writeFileSync(join(dir, `${"a".repeat(32)}.txt`), "");
-  writeFileSync(join(dir, `${"b".repeat(32)}.txt`), "");
-  assert.throws(() => key(dir), /found 2/);
-  mkdirSync(join(dir, "one"));
-  writeFileSync(join(dir, "one", `${"c".repeat(32)}.txt`), "");
-  assert.equal(key(join(dir, "one")), "c".repeat(32));
+test("the key file in indexnow/ is the one KEY names", () => {
+  const dir = new URL("../indexnow/", import.meta.url);
+  assert.deepEqual(readdirSync(dir), [`${KEY}.txt`]);
+  assert.equal(readFileSync(new URL(`${KEY}.txt`, dir), "utf8").trim(), KEY);
+});
+
+test("pageUrls lists the home page, the index and every manifest page", () => {
+  const urls = pageUrls();
+  assert.equal(urls.length, 59);
+  assert.deepEqual(urls.slice(0, 3), [
+    `https://${HOST}/`,
+    `https://${HOST}/components/`,
+    `https://${HOST}/components/accordion/`,
+  ]);
+  assert.equal(new Set(urls).size, urls.length);
 });
 
 test("changedFiles reads the range, or gives up", () => {
@@ -50,12 +44,10 @@ test("changedFiles reads the range, or gives up", () => {
   };
   assert.deepEqual(changedFiles("abc", "def", run), ["a.md", "scripts/x.mjs"]);
   assert.deepEqual(args, ["git", "diff", "--name-only", "abc..def"]);
-  assert.equal(
-    changedFiles("abc", "def", () => {
-      throw new Error("bad revision");
-    }),
-    null,
-  );
+  const fail = () => {
+    throw new Error("bad revision");
+  };
+  assert.equal(changedFiles("abc", "def", fail), null);
   assert.ok(Array.isArray(changedFiles("HEAD~1", "HEAD")));
 });
 
@@ -66,38 +58,43 @@ test("touchesSite counts site inputs and unknown ranges", () => {
   assert.equal(touchesSite([]), false);
 });
 
-test("sitemapUrls and payload", () => {
-  const urls = sitemapUrls(SITEMAP);
-  assert.deepEqual(urls, ["https://docs.skeletonic.com/", "https://docs.skeletonic.com/components/"]);
-  assert.deepEqual(payload(urls, "k"), {
+test("sitemapDrift names URLs on one side only", () => {
+  const all = pageUrls().map((url) => `<url><loc> ${url} </loc></url>`);
+  assert.deepEqual(sitemapUrls(`<urlset>${all[0]}</urlset>`), [pageUrls()[0]]);
+  assert.deepEqual(sitemapDrift(`<urlset>${all.join("")}</urlset>`), { missing: [], extra: [] });
+  const drift = sitemapDrift(`<urlset>${all.slice(1).join("")}<url><loc>https://${HOST}/new/</loc></url></urlset>`);
+  assert.deepEqual(drift, { missing: [`https://${HOST}/new/`], extra: [`https://${HOST}/`] });
+});
+
+test("payload carries the key and its location", () => {
+  assert.deepEqual(payload(["u"]), {
     host: HOST,
-    key: "k",
-    keyLocation: `https://${HOST}/k.txt`,
-    urlList: urls,
+    key: KEY,
+    keyLocation: `https://${HOST}/${KEY}.txt`,
+    urlList: ["u"],
   });
 });
 
-test("main submits the sitemap when the site changed", async () => {
+test("main submits every page when the site changed", async () => {
   let request;
   const fetchImpl = async (url, init) => {
     request = { url, ...init };
     return { ok: true, status: 202 };
   };
   const lines = [];
-  const count = await main([site(), "a", "b"], { fetchImpl, log: (l) => lines.push(l), run: changed(["content/index.md"]) });
-  assert.equal(count, 2);
+  const count = await main(["a", "b"], { fetchImpl, log: (l) => lines.push(l), run: changed(["content/index.md"]) });
+  assert.equal(count, 59);
   assert.equal(request.url, ENDPOINT);
   assert.equal(request.method, "POST");
-  assert.equal(JSON.parse(request.body).urlList.length, 2);
-  assert.deepEqual(lines, ["indexnow: submitted 2 URLs, HTTP 202"]);
+  assert.deepEqual(JSON.parse(request.body).urlList, pageUrls());
+  assert.deepEqual(lines, ["indexnow: submitted 59 URLs, HTTP 202"]);
 });
 
 test("main skips, dry-runs and fails as it should", async () => {
   const never = async () => assert.fail("no request expected");
-  assert.equal(await main([site(), "a", "b"], { fetchImpl: never, log: quiet, run: changed(["README.md"]) }), 0);
-  assert.equal(await main([site(), "0", "b", "--dry-run"], { fetchImpl: never, log: quiet }), 2);
-  await assert.rejects(main([site()], { log: quiet }), /usage/);
-  await assert.rejects(main([site("<urlset/>"), "0", "b"], { fetchImpl: never, log: quiet }), /no URLs/);
+  assert.equal(await main(["a", "b"], { fetchImpl: never, log: quiet, run: changed(["README.md"]) }), 0);
+  assert.equal(await main(["0", "b", "--dry-run"], { fetchImpl: never, log: quiet }), 59);
+  await assert.rejects(main([], { log: quiet }), /usage/);
   const refused = async () => ({ ok: false, status: 403 });
-  await assert.rejects(main([site(), "0", "b"], { fetchImpl: refused, log: quiet }), /HTTP 403/);
+  await assert.rejects(main(["0", "b"], { fetchImpl: refused, log: quiet }), /HTTP 403/);
 });

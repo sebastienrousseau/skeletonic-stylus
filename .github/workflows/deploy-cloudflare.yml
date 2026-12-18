@@ -105,4 +105,4 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
-        run: node scripts/indexnow-cli.mjs dist "$BEFORE" "$AFTER"
+        run: node scripts/indexnow-cli.mjs "$BEFORE" "$AFTER"
