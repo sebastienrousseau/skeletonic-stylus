@@ -14,6 +14,10 @@ project adheres to
 
 ## [Unreleased]
 
+## [0.0.16] - 2026-12-18
+
+### Changes
+
 - Add optional UI styles and reference examples for file input, steps, summary
   lists and meters.
 
@@ -29,10 +33,10 @@ project adheres to
   system themes and basic controls. Type, gaps and control sizes share a
   viewport-based scale. The build enforces a 1,000-byte gzip budget.
 
-## [0.0.16]
-
 ### Highlights
 
+* **Golden-ratio scale**: Core, UI and Starter share one fluid scale.
+* **Starter stylesheet**: Themes and controls in under 1,000 bytes gzipped.
 * **Sequential tags**: Each historical release advances the patch number.
 * **Release checks**: CI checks the next tag and runs an npm dry run.
 
@@ -590,6 +594,8 @@ original v1.0.0 release (2018).
 
 ---
 
+[Unreleased]: https://github.com/sebastienrousseau/skeletonic-stylus/compare/v0.0.16...HEAD
+[0.0.16]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v0.0.16
 [0.0.15]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v0.0.15
 [0.0.14]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v0.0.14
 [2.0.2]: https://github.com/sebastienrousseau/skeletonic-stylus/releases
