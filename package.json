@@ -149,11 +149,12 @@
     "dev:test:em-dash": "node --experimental-test-coverage --test --test-coverage-include=scripts/test-no-em-dash.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-no-em-dash.mjs",
     "dev:test:docs-seo": "node --experimental-test-coverage --test --test-coverage-include=scripts/docs-seo.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-docs-seo.mjs",
     "// Production": " --- Production Scripts --- ",
-    "test": "pnpm run dev:lint:stylus && pnpm run dev:test:cli && pnpm run dev:test:release-tag && pnpm run dev:test:em-dash && pnpm run dev:test:docs-seo && pnpm run dev:test:component-styles",
+    "test": "pnpm run dev:lint:stylus && pnpm run dev:test:cli && pnpm run dev:test:release-tag && pnpm run dev:test:em-dash && pnpm run dev:test:docs-seo && pnpm run dev:test:component-styles && pnpm run dev:test:indexnow",
     "dev:layout": "node ./scripts/layout-audit.mjs",
     "dev:validate:css": "node ./scripts/css-validate.mjs",
     "dev:generate:skeletonic-ui-split": "node ./scripts/split-ui-bundle.mjs compile && npx prettier --write dist/css/core/skeletonic-ui-base.css \"dist/css/components/*.css\" && stylelint dist/css/core/skeletonic-ui-base.css \"dist/css/components/*.css\" --fix && postcss --use autoprefixer --no-map dist/css/core/skeletonic-ui-base.css \"dist/css/components/*.css\" -r && node ./scripts/split-ui-bundle.mjs finish",
-    "dev:test:component-styles": "node --experimental-test-coverage --test --test-coverage-include=scripts/component-styles.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-component-styles.mjs"
+    "dev:test:component-styles": "node --experimental-test-coverage --test --test-coverage-include=scripts/component-styles.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-component-styles.mjs",
+    "dev:test:indexnow": "node --experimental-test-coverage --test --test-coverage-include=scripts/indexnow.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-indexnow.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.3",

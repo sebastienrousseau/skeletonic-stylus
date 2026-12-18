@@ -30,6 +30,8 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6
         with:
           persist-credentials: false
+          # History for the commit range indexnow.mjs compares.
+          fetch-depth: 0
 
       - name: Install pnpm
       # `standalone` installs @pnpm/exe, which bundles its own Node. Recent
@@ -94,3 +96,13 @@ jobs:
           echo "production deployment ${created}, ${age}s old, ${share}% of traffic"
           test "$share" = "100"
           test "$age" -lt 900
+
+      # Bing and the other IndexNow engines hear of a change right away rather
+      # than at their next crawl. Best effort: a refused ping fails nothing.
+      - name: Notify IndexNow
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: node scripts/indexnow-cli.mjs "$BEFORE" "$AFTER"

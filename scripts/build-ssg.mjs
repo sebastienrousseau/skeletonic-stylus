@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import { execSync } from "node:child_process";
-import { cpSync, existsSync, readdirSync, rmSync, statSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { sitemapDrift } from "./indexnow.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
@@ -82,6 +83,15 @@ if (ssgInstalled) {
     cwd: root,
   });
   cpSync(resolve(root, "assets"), resolve(root, "public/assets"), { recursive: true, force: true });
+  // The IndexNow key file must sit at the site root (see indexnow.mjs).
+  cpSync(resolve(root, "indexnow"), resolve(root, "public"), { recursive: true, force: true });
+  // indexnow.mjs submits the manifest's pages, not the sitemap: stop if the
+  // two ever list different URLs.
+  const drift = sitemapDrift(readFileSync(resolve(root, "public/sitemap.xml"), "utf8"));
+  if (drift.missing.length || drift.extra.length) {
+    console.error("build-ssg: the sitemap and indexnow.mjs list different pages", drift);
+    process.exit(1);
+  }
   // The social card is referenced absolutely by base.html (og:image and
   // twitter:image), so it has to exist at the published path, not only in
   // the repo. It is a checked-in artefact regenerated when the hero changes.
