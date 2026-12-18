@@ -24,7 +24,7 @@ const changelog = readFileSync("CHANGELOG.md", "utf8");
 const entry = changelog.split("\n## ").find((section) => section.startsWith(`[${version}]`));
 const highlights = entry?.split("\n### Highlights\n")[1]?.split(/\n### /)[0] ?? "";
 const bullets = highlights.split("\n").filter((line) => line.startsWith("* "));
-const validBullet = /^\* \*\*[^*]+\*\*: [^—]+$/;
+const validBullet = /^\* \*\*[^*]+\*\*: [^\u2014]+$/;
 if (bullets.length < 2 || bullets.length > 4 || !bullets.every((line) => validBullet.test(line))) {
   throw new Error(`CHANGELOG.md needs two to four release highlights for ${version}`);
 }

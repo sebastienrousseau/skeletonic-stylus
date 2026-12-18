@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
+.file-upload[type='file']
+  inline-size: 100%
+  min-inline-size: 0
+  height: auto
+
+  &::file-selector-button
+    min-block-size: var(--control-height)
+    margin-inline-end: var(--sk-inset)
+    border: 0
+    border-radius: var(--radius-sm)
+    font: inherit
+    color: var(--cl-grey-1000)
+    background: var(--cl-grey-200)
+
+  &:enabled:hover::file-selector-button
+    background: var(--cl-grey-300)

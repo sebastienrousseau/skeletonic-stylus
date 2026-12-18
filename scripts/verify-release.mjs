@@ -8,9 +8,9 @@
  * version coherence, and the published package.json paths.
  *
  * Exit codes:
- *   0 — every gate passed; safe to tag
- *   1 — at least one gate failed; do not tag
- *   2 — the runner itself crashed (missing fixture, etc.)
+ *   0: every gate passed; safe to tag
+ *   1: at least one gate failed; do not tag
+ *   2: the runner itself crashed (missing fixture, etc.)
  *
  * Usage:
  *   pnpm run verify
@@ -44,7 +44,7 @@ const sh = (cmd, opts = {}) => {
   }
 };
 
-console.log("\n\x1b[1mverify-release\x1b[0m — pre-release gate\n");
+console.log("\n\x1b[1mverify-release\x1b[0m: pre-release gate\n");
 
 // ─── 1. package.json ↔ dist/package.json ↔ SBOM version coherence ────
 {
@@ -78,7 +78,7 @@ console.log("\n\x1b[1mverify-release\x1b[0m — pre-release gate\n");
   record("license is OSI-recognised", /MIT|Apache|BSD|ISC/i.test(dist.license || ""), dist.license);
 }
 
-// ─── 2. Bundle size budgets — measured against the actual artefact ───
+// ─── 2. Bundle size budgets: measured against the actual artefact ───
 {
   const budgets = [
     ["dist/css/core/skeletonic.min.css",            10 * 1024,     3 * 1024,   2.5 * 1024],
@@ -103,7 +103,7 @@ console.log("\n\x1b[1mverify-release\x1b[0m — pre-release gate\n");
   }
 }
 
-// ─── 3. Production audit — required by CI ────────────────────────────
+// ─── 3. Production audit: required by CI ────────────────────────────
 {
   const out = sh("pnpm audit --prod --json");
   // pnpm 10 emits a single JSON document. Empty `advisories` ⇒ clean.
@@ -150,13 +150,26 @@ console.log("\n\x1b[1mverify-release\x1b[0m — pre-release gate\n");
       "tarball produced",
       false,
       tarballs.length
-        ? `found ${tarballs.join(", ")}, expected v${version} — run \`pnpm build\``
+        ? `found ${tarballs.join(", ")}, expected v${version}: run \`pnpm build\``
         : "run `pnpm build` first",
     );
   } else {
     record("tarball produced", true, tgz);
     const fileList = sh(`tar -tzf "${tgz}"`)?.trim().split("\n") || [];
-    const need = ["package/package.json", "package/css/core/skeletonic.min.css", "package/stylus/skeletonic.styl", "package/sbom.json", "package/README.md", "package/LICENSE-APACHE", "package/LICENSE-MIT"];
+    const need = [
+      "package/package.json",
+      "package/css/core/skeletonic.min.css",
+      "package/css/core/skeletonic-starter.min.css",
+      "package/stylus/skeletonic.styl",
+      "package/stylus/skeletonic-starter.styl",
+      "package/stylus/configurations/scale.styl",
+      "package/stylus/base/media.styl",
+      "package/stylus/layout/flow.styl",
+      "package/sbom.json",
+      "package/README.md",
+      "package/LICENSE-APACHE",
+      "package/LICENSE-MIT",
+    ];
     record("tarball contains required files", need.every(n => fileList.includes(n)), `${fileList.length} entries`);
     record("tarball excludes the generated showcase", !fileList.includes("package/index.html"));
   }

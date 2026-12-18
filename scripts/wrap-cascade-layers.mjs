@@ -17,7 +17,7 @@
  *   - A post-wrap is idempotent, deterministic, and trivial to revert.
  *
  * Cascade rules: any consumer styles outside any layer beat the
- * skeletonic layer in the cascade. This is the desired property —
+ * skeletonic layer in the cascade. This is the desired property:
  * consumers no longer fight specificity wars to override the library.
  *
  * Cross-platform: pure Node, no shell, runs on macOS / Linux / WSL.
@@ -50,13 +50,13 @@ for (const target of targets) {
     continue;
   }
 
-  // Idempotency guard — never double-wrap.
+  // Idempotency guard: never double-wrap.
   if (css.includes("@layer skeletonic.reset")) {
     console.log(`wrap-cascade-layers: ${target} already wrapped, skipping`);
     continue;
   }
 
-  // Preserve any leading @charset rule — @charset must come first in
+  // Preserve any leading @charset rule: @charset must come first in
   // the CSS file, before any other rule, otherwise it's invalid.
   let charset = "";
   let body = css;

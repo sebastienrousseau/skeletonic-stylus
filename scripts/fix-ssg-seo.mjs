@@ -18,11 +18,11 @@
  *    (`<loc></loc>`, "Unnamed Publication", "Untitled Article"). The repair
  *    plugin that would fill it derives each entry from the page's path
  *    relative to the site root and skips anything that resolves to the empty
- *    string — which is exactly what a root-level `index.md` resolves to. A CSS
+ *    string, which is exactly what a root-level `index.md` resolves to. A CSS
  *    library's showcase is not a news publication, so the file is dropped
  *    rather than repaired.
  *
- * Everything else — canonical, og:url, RSS channel and item, robots.txt — is
+ * Everything else (canonical, og:url, RSS channel and item, robots.txt) is
  * correct once `content/index.md` declares an absolute `permalink` chain, and
  * is deliberately left alone here.
  */
@@ -99,7 +99,7 @@ const xmlEscape = (value) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
-/** W3C date (YYYY-MM-DD) or undefined — an empty `<lastmod>` is invalid. */
+/** W3C date (YYYY-MM-DD) or undefined: an empty `<lastmod>` is invalid. */
 function lastmodOf(meta) {
   for (const key of ["item_pub_date", "last_build_date", "date"]) {
     const raw = meta[key];
@@ -144,8 +144,8 @@ if (existsSync(newsSitemap)) {
   console.log("fix-ssg-seo: dropped placeholder news-sitemap.xml (this site publishes no news).");
 }
 
-// Every generated page gets its own copy of the site-level SEO artefacts —
-// `<page>/sitemap.xml`, `robots.txt`, `rss.xml`, `news-sitemap.xml` — one set
+// Every generated page gets its own copy of the site-level SEO artefacts:
+// `<page>/sitemap.xml`, `robots.txt`, `rss.xml`, `news-sitemap.xml`: one set
 // per page. They are meaningless at a sub-path (a crawler reads robots.txt and
 // the sitemap from the origin root, not from /components/badge/), they carry
 // the same skipped-entry defects the root copies had, and with a page per
@@ -179,7 +179,7 @@ if (nestedPruned > 0) {
 }
 
 // The feed's item link, guid and self link have to be written as absolute URLs
-// in front matter — cargo-ssg only derives them for a page that declares no
+// in front matter: cargo-ssg only derives them for a page that declares no
 // permalink at all, and this one does. That duplicates the domain outside
 // ssg.toml, so changing `base_url` there would silently publish a feed still
 // pointing at the old host. Fail the build instead.

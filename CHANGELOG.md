@@ -14,6 +14,21 @@ project adheres to
 
 ## [Unreleased]
 
+- Add optional UI styles and reference examples for file input, steps, summary
+  lists and meters.
+
+- Share a fluid golden-ratio scale across Core, UI and Starter for typography,
+  layout gaps and control dimensions. Core and UI also derive corner radii from
+  that scale. The standard control keeps a 44 px minimum. Button and link
+  transitions animate paint properties without delaying reflow.
+
+- Give the component reference a compact mobile directory and show the HTML
+  for each live example on demand.
+
+- Add a standalone starter stylesheet with fluid type, responsive layout,
+  system themes and basic controls. Type, gaps and control sizes share a
+  viewport-based scale. The build enforces a 1,000-byte gzip budget.
+
 ## [0.0.16]
 
 ### Highlights
@@ -94,7 +109,7 @@ your markup, which is why this is a major rather than a minor.
 - **Node 22 is the floor.** `engines` was `>=18`; Node 18 and 20 are both past
   end of life. Installing on Node 20 now warns.
 - **The default font is the system stack, not `'Open Sans'`.** Import the fonts
-  module to get the old face back — the library always shipped it as optional,
+  module to get the old face back: the library always shipped it as optional,
   the reset simply ignored that.
 - **Buttons are sentence case.** `text-transform: uppercase` and the letter
   spacing that went with it are gone.
@@ -111,12 +126,12 @@ effect where they previously did nothing.
 **Added**
 
 - **Five components**: `collapsible`, `alert-dialog`, `item`, `menubar` and
-  `sidebar` — the shadcn/ui primitives that were both absent here and
+  `sidebar`: the shadcn/ui primitives that were both absent here and
   achievable without JavaScript. The rest stay out on purpose: seven need script
   to mean anything (combobox, calendar, date-picker, data-table, chart,
   context-menu, resizable) and seven are shadcn's AI-chat kit rather than
   general primitives.
-- **Reference pages for the styled HTML elements** — `button`, `input`,
+- **Reference pages for the styled HTML elements**: `button`, `input`,
   `textarea`, `label`, `table`, `fieldset`, `toggle`, `code`, `divider`, `list`,
   `image` and `clipboard`. These live in `src/stylus/elements/` and the
   reference only covered `src/stylus/components/`, so the library looked like it
@@ -148,7 +163,7 @@ effect where they previously did nothing.
   landing page stays a landing page.
 - **`scripts/components-manifest.mjs` and `scripts/generate-component-docs.mjs`**
   generate those pages and check the manifest against
-  `src/stylus/components/` in *both* directions — a component with no page
+  `src/stylus/components/` in *both* directions: a component with no page
   fails the build, and so does a page for a component that no longer exists.
   Each example's markup is emitted twice, live and as the code sample, from one
   string, so the two cannot drift.
@@ -164,7 +179,7 @@ effect where they previously did nothing.
 - **`mise.toml`**: pins `cargo:ssg` so contributors and CI build with the same
   generator. Both workflows install it via `jdx/mise-action`.
 - **Social card**: `images/screenshot.png` with `og:image`, `twitter:image`,
-  dimensions, alt text and JSON-LD — the previous `og:image` was a dead link.
+  dimensions, alt text and JSON-LD: the previous `og:image` was a dead link.
 - **`.select-field`**: additive wrapper that draws the select chevron on the
   wrapper, so the control sits on a flat, machine-checkable background.
 
@@ -197,19 +212,19 @@ effect where they previously did nothing.
   was not the one about to ship. It now matches the tarball to the version in
   `package.json` and fails, naming what it found, when that file is absent.
 - **86 source files stamped the compiled output `v2.0.0`**, and three more
-  carried `v1..8` — a version string a previous search-and-replace had eaten a
+  carried `v1..8`: a version string a previous search-and-replace had eaten a
   digit from. All 89 now read the shipping version.
 - **The `body` rule was being deleted by the browser.** An `@css { }` wrapper in
   the reset emitted `interpolate-size: allow-keywords` a second time as a bare
   declaration at the top of the layer, and a declaration where a selector is
-  expected puts the parser into error recovery — which discards the rule that
+  expected puts the parser into error recovery, which discards the rule that
   follows. Every consumer of this library was getting the UA default 16px
   instead of the fluid `clamp(1.0625rem, 1.4vw, 1.25rem)` it declares. Three
   more `@css { }` blocks had the same fault.
 - **The navbar hid every checkbox on the page.** A bare
   `input[type=checkbox] { display: none }` for its hamburger control sat in
   `@layer skeletonic.components`, which is declared after
-  `skeletonic.elements` — and a later layer wins whatever the specificity, so
+  `skeletonic.elements`, and a later layer wins whatever the specificity, so
   the library's own `.toggle` lost to it, as did any plain checkbox in a
   consumer's markup.
 - **Elevation matched the value a component used to have rather than what it
@@ -218,18 +233,18 @@ effect where they previously did nothing.
   elevation as its modal form.
 - **The avatar group rendered right to left.** `flex-direction: row-reverse`
   put the first avatar on top of the stack but reversed the rendered order, so
-  visual order no longer matched DOM order — what a screen reader announces and
+  visual order no longer matched DOM order: what a screen reader announces and
   what the tab sequence follows (WCAG 1.3.2).
 - **Eight custom properties were referenced but never defined.** `--cl-grey-600`,
   `--cl-grey-700`, `--cl-grey-900`, `--cl-grey-1000`, `--cl-tertiary`,
   `--bg-tertiary`, `--bg-disable` and `--font` had no declaration anywhere, so
   the 21 rules using them were invalid at computed-value time and fell back to
   their initial values. `button:link`, `button:active`, `button:disabled`, every
-  `hr` variant and `code.tertiary` had no background or border at all — in every
+  `hr` variant and `code.tertiary` had no background or border at all: in every
   project consuming the library, not just this site.
 - **`.flex`, `.center`, `.stack` and `[flex]` had no gap.**
   `gap: var(--gr)rem` compiles to `gap: var(--gr) rem`, and `--gr` is the
-  unitless number `1.62`, so the value resolved to `1.62 rem` — not a length.
+  unitless number `1.62`, so the value resolved to `1.62 rem`, not a length.
   The declaration was invalid at computed-value time and gap fell back to
   `normal`. The library's primary layout helper has been silently spacing
   nothing.
@@ -253,7 +268,7 @@ effect where they previously did nothing.
   word `block`, so `display: block` landed on individual code tokens and split
   `<div class="button-group">` across three lines.
 - **The accessibility gate only ever audited the landing page.** It now audits
-  every generated page in both colour schemes — 74 audits — which is what
+  every generated page in both colour schemes, 74 audits, which is what
   caught a keyboard-inaccessible scrollable region in the first version of the
   code blocks.
 - **Per-page SEO artefacts were published for every page**: cargo-ssg writes a
@@ -262,8 +277,8 @@ effect where they previously did nothing.
 - **Every interactive demo on the showcase was inert.** The page ships a strict
   `script-src 'self'` (cargo-ssg extracts inline `<script>` blocks to hashed
   files under `_csp/`), and that policy refuses to compile inline event-handler
-  attributes. All six `onclick=` demos — the modal, the drawer, and all four
-  Motion UI cards — did nothing when clicked, silently. They are now wired
+  attributes. All six `onclick=` demos (the modal, the drawer, and all four
+  Motion UI cards) did nothing when clicked, silently. They are now wired
   through delegated listeners in the extracted script, and the dialogs close via
   `<form method="dialog">`, so the strict policy is kept rather than relaxed.
 - **The Motion UI cards were clickable `<div>`s**, unreachable by keyboard. They
@@ -287,7 +302,7 @@ effect where they previously did nothing.
   is written to it, so CI always published the empty one.
 - **Half the showcase shipped as escaped text**: blank lines inside raw-HTML
   blocks ended the block, re-parsing the markup as indented code.
-- **The accessibility audit was measuring an unstyled page** — it loaded `dist`
+- **The accessibility audit was measuring an unstyled page**: it loaded `dist`
   over `file://`, where SRI + `crossorigin` make every fingerprinted stylesheet
   fail CORS, masking real violations behind artefacts.
 - **`.slider` was 20px tall**, below the WCAG 2.2 target-size minimum; base and
@@ -321,13 +336,13 @@ effect where they previously did nothing.
 **Removed**
 
 - `scripts/fix-ssg-paths.mjs` and the `dev:copy:index` alias. The path rewrite
-  could not deliver `file://` rendering it promised — SRI and CORS block those
-  assets whatever the href looks like — and it fought the theme's
+  could not deliver `file://` rendering it promised, SRI and CORS block those
+  assets whatever the href looks like, and it fought the theme's
   `{{site_path}}` contract.
 
 ---
 
-**[2.0.2] — 2026-08-05**
+**[2.0.2]: 2026-08-05**
 
 **Added**
 
@@ -379,7 +394,7 @@ effect where they previously did nothing.
 
 ---
 
-**[2.0.1] — 2026-08-04**
+**[2.0.1]: 2026-08-04**
 
 **Changed**
 
@@ -387,7 +402,7 @@ effect where they previously did nothing.
 
 ---
 
-**[2.0.0] — 2026-05-03**
+**[2.0.0]: 2026-05-03**
 
 The "2026 baseline" major release. Every modern CSS feature that
 shipped in the 2024–2026 Baseline window is now part of the library's
@@ -411,7 +426,7 @@ utilities are fundamentally new.
 - **Native CSS Cascade Layers.** `@layer skeletonic.base, …layout,
   …elements, …components, …utilities` declared at the top of every
   bundle. Drop unlayered overrides anywhere in your project and they
-  always win — no specificity wars, no `!important`.
+  always win: no specificity wars, no `!important`.
 - **Native CSS Grid utilities.** `.grid`, `.grid-cols-1`…`-12`,
   `.col-span-1`…`-12`. Replaces the legacy `.flex-1`…`.flex-12`
   flexbox grid. Adds **subgrid** (`.subgrid`) and **CSS masonry**
@@ -489,7 +504,7 @@ is identical in light mode.
   `--bg-warning` / `--bg-danger` tokens (only `--bg-primary`,
   `--bg-secondary`, `--bg-success` were defined). The cascade fell
   back to `transparent`, and pa11y / WAVE computed contrast against
-  the parent's resolved colour — reporting 1.21 : 1 on every alert.
+  the parent's resolved colour: reporting 1.21 : 1 on every alert.
   Added concrete `light-dark()` pairs for `--bg-info`, `--bg-warning`,
   and `--bg-danger` in `configurations/colors.styl`.
 - `.alert` text was hardcoded `#1a1a1a`. Worked in light mode (dark
@@ -497,7 +512,7 @@ is identical in light mode.
   the new deep-tinted bg). Now `light-dark(#1a1a1a, #f5f5f5)`.
 - `.button.primary` / `.button.secondary` / `.btn` (square + oval)
   used white text. The dark-mode `--cl-primary` is a *lighter* blue
-  (`oklch(.7 .16 250)`) by design — white-on-light fails AA at
+  (`oklch(.7 .16 250)`) by design: white-on-light fails AA at
   2.66 : 1. Each now uses
   `color: light-dark(var(--cl-white), var(--cl-black))` so dark mode
   swaps to black ink on the lighter brand background.
@@ -528,14 +543,14 @@ is identical in light mode.
 
 Most colour tokens (`--cl-primary`, `--bg-success`, `$grey-500`)
 keep their names but resolve to OKLCH values. Visual output is
-close to v1.1.7 but not pixel-identical — audit any screenshots in
+close to v1.1.7 but not pixel-identical: audit any screenshots in
 your design system.
 
 **Quality gates**
 
-- Compiled core bundle: **4.4 kB raw / 1.6 kB gzip / 1.4 kB brotli**
-  — under the 10 / 8 kB CI ceilings.
-- UI bundle: **33.6 kB raw / 6.8 kB gzip / 5.9 kB brotli** — under
+- Compiled core bundle: **4.4 kB raw / 1.6 kB gzip / 1.4 kB brotli**:
+  under the 10 / 8 kB CI ceilings.
+- UI bundle: **33.6 kB raw / 6.8 kB gzip / 5.9 kB brotli**: under
   the 8 / 7 kB CI ceilings.
 - axe-core gate: zero WCAG 2.2 violations on `dist/index.html`.
 - size-limit: every entry well under budget with margin.
@@ -543,7 +558,7 @@ your design system.
 
 ---
 
-**[1.1.7] — 2026-04**
+**[1.1.7]: 2026-04**
 
 The "release-readiness" pass: a11y, supply chain, repo hygiene.
 

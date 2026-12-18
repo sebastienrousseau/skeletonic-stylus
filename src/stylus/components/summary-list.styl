@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
+dl.summary-list
+  margin: 0
+
+  > div
+    display: grid
+    grid-template-columns: unquote('repeat(auto-fit, minmax(min(100%, 10rem), 1fr))')
+    gap: var(--sk-inset)
+    padding-block: var(--sk-inset)
+    border-block-end: 1px solid var(--cl-border)
+
+  dt
+    font-weight: 600
+
+  dd
+    margin: 0

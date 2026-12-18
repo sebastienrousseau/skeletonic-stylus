@@ -4,7 +4,7 @@
 # undefined `level` parameter (Codacy's default ruleset configures
 # it that way). Repo-local markdownlint (.markdownlint.rc + the
 # @sebastienrousseau/markdownlint-config preset) is the source of
-# truth for markdown style — keeping Codacy's redundant pass off
+# truth for markdown style: keeping Codacy's redundant pass off
 # avoids the whack-a-mole on first-heading rules.
 #
 # Markdown style is NOT going un-checked: pnpm run dev:size,
@@ -16,7 +16,7 @@ engines:
     enabled: false
 
 # Everything else (ESLint via Codacy, Stylelint, Coverity, Trivy,
-# Semgrep) stays at the defaults — they catch real issues that
+# Semgrep) stays at the defaults: they catch real issues that
 # .markdownlint.rc can't.
 exclude_paths:
   - dist/**

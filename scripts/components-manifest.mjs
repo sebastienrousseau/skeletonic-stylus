@@ -33,22 +33,38 @@ export const components = [
       {
         title: "Default",
         description: 'Wrap the input and its text in <code>.checkbox-field</code> so the whole label is a hit target.',
-        markup: `<label class="checkbox-field">
-  <input type="checkbox" class="checkbox" checked />
+        markup: `<label class="checkbox-field" for="doc-sync">
+  <input id="doc-sync" type="checkbox" class="checkbox" checked />
   <span>Auto-sync with remote origin</span>
 </label>`,
       },
       {
         title: "Sizes",
         description: "Add <code>.sm</code> or <code>.lg</code> to the input.",
-        markup: `<label class="checkbox-field">
-  <input type="checkbox" class="checkbox sm" checked />
+        markup: `<label class="checkbox-field" for="doc-checkbox-small">
+  <input id="doc-checkbox-small" type="checkbox" class="checkbox sm" checked />
   <span>Small</span>
 </label>
-<label class="checkbox-field">
-  <input type="checkbox" class="checkbox lg" checked />
+<label class="checkbox-field" for="doc-checkbox-large">
+  <input id="doc-checkbox-large" type="checkbox" class="checkbox lg" checked />
   <span>Large</span>
 </label>`,
+      },
+    ],
+  },
+  {
+    slug: "file-upload",
+    name: "File input",
+    category: "forms",
+    tagline: "A styled native file chooser with a visible label and format guidance.",
+    examples: [
+      {
+        title: "Select a document",
+        description: "List the accepted formats before the user chooses a file. Validate the upload on the server.",
+        markup: `<label for="document-file">Project brief</label>
+<p id="document-formats">PDF files only.</p>
+<input class="file-upload" type="file" id="document-file"
+  name="brief" accept=".pdf,application/pdf" aria-describedby="document-formats">`,
       },
     ],
   },
@@ -87,12 +103,12 @@ export const components = [
         title: "Column",
         description: 'Group the fields in <code>.radio-group</code>.',
         markup: `<div class="radio-group">
-  <label class="radio-field">
-    <input type="radio" name="tier" class="radio" checked />
+  <label class="radio-field" for="source-tier">
+    <input id="source-tier" type="radio" name="tier" class="radio" checked />
     <span>Open source</span>
   </label>
-  <label class="radio-field">
-    <input type="radio" name="tier" class="radio" />
+  <label class="radio-field" for="enterprise-tier">
+    <input id="enterprise-tier" type="radio" name="tier" class="radio" />
     <span>Enterprise</span>
   </label>
 </div>`,
@@ -101,12 +117,12 @@ export const components = [
         title: "Row",
         description: 'Add <code>.radio-group-row</code> to lay the options out horizontally.',
         markup: `<div class="radio-group radio-group-row">
-  <label class="radio-field">
-    <input type="radio" name="cadence" class="radio" checked />
+  <label class="radio-field" for="weekly-cadence">
+    <input id="weekly-cadence" type="radio" name="cadence" class="radio" checked />
     <span>Weekly</span>
   </label>
-  <label class="radio-field">
-    <input type="radio" name="cadence" class="radio" />
+  <label class="radio-field" for="monthly-cadence">
+    <input id="monthly-cadence" type="radio" name="cadence" class="radio" />
     <span>Monthly</span>
   </label>
 </div>`,
@@ -125,7 +141,7 @@ export const components = [
           'The chevron lives on <code>.select-field</code> rather than the control, so the control keeps a flat background that contrast tooling can measure.',
         markup: `<span class="select-field">
   <select class="select" aria-label="Design framework">
-    <option>Skeletonic Stylus 2.0</option>
+    <option>Skeletonic 2.0</option>
     <option>Native Cascade Layers</option>
   </select>
 </span>`,
@@ -210,7 +226,7 @@ export const components = [
       {
         title: "Confirm a destructive action",
         description:
-          'Use <code>role="alertdialog"</code> so assistive technology announces an interruption rather than an ordinary dialog. It has no dismiss affordance of its own on purpose — the caller supplies both answers, so there is no ambiguous way out.',
+          'Use <code>role="alertdialog"</code> so assistive technology announces an interruption rather than an ordinary dialog. It has no dismiss affordance of its own on purpose – the caller supplies both answers, so there is no ambiguous way out.',
         markup: `<button type="button" class="button error" data-dialog="doc-alert">Delete workspace</button>
 <dialog id="doc-alert" class="alert-dialog" role="alertdialog" aria-labelledby="doc-alert-title">
   <form method="dialog">
@@ -306,7 +322,7 @@ export const components = [
     <a class="sidebar-item" href="#sidebar">Settings</a>
     <div class="sidebar-footer"><span class="badge secondary">v2.0.2</span></div>
   </aside>
-  <main class="sidebar-content"><p>Content sits beside the rail.</p></main>
+  <div class="sidebar-content"><p>Content sits beside the rail.</p></div>
 </div>`,
       },
     ],
@@ -380,6 +396,23 @@ export const components = [
 
   // --- Navigation ----------------------------------------------------------
   {
+    slug: "steps",
+    name: "Steps",
+    category: "navigation",
+    tagline: "Show where someone is in a multi-stage process.",
+    examples: [
+      {
+        title: "Current step",
+        description: "Use an ordered list and mark one item with <code>aria-current=step</code>.",
+        markup: `<ol class="steps" role="list" aria-label="Publishing steps">
+  <li>Draft</li>
+  <li aria-current="step">Review</li>
+  <li>Publish</li>
+</ol>`,
+      },
+    ],
+  },
+  {
     slug: "breadcrumb",
     name: "Breadcrumb",
     category: "navigation",
@@ -391,10 +424,10 @@ export const components = [
         markup: `<nav class="breadcrumb" aria-label="Breadcrumb">
   <ol class="breadcrumb-list">
     <li class="breadcrumb-item"><a href="#" class="breadcrumb-link">Home</a></li>
-    <li class="breadcrumb-separator">/</li>
+    <li class="breadcrumb-separator" aria-hidden="true"></li>
     <li class="breadcrumb-item"><a href="#" class="breadcrumb-link">Components</a></li>
-    <li class="breadcrumb-separator">/</li>
-    <li class="breadcrumb-item"><span class="breadcrumb-page">Breadcrumb</span></li>
+    <li class="breadcrumb-separator" aria-hidden="true"></li>
+    <li class="breadcrumb-item"><span class="breadcrumb-page" aria-current="page">Breadcrumb</span></li>
   </ol>
 </nav>`,
       },
@@ -507,7 +540,7 @@ export const components = [
       {
         title: "Open and close without script",
         description:
-          'Open with <code>showModal()</code>, close with a <code>&lt;form method="dialog"&gt;</code> — no event handler is involved in closing.',
+          'Open with <code>showModal()</code>, close with a <code>&lt;form method="dialog"&gt;</code> – no event handler is involved in closing.',
         markup: `<button type="button" class="button primary sm" data-dialog="doc-modal">Launch modal</button>
 <dialog id="doc-modal" class="modal" aria-labelledby="doc-modal-title">
   <form method="dialog">
@@ -550,7 +583,7 @@ export const components = [
     slug: "popover",
     name: "Popover",
     category: "overlays",
-    tagline: "Native [popover] surface — no positioning library, no script.",
+    tagline: "Native [popover] surface – no positioning library, no script.",
     examples: [
       {
         title: "Default",
@@ -574,7 +607,7 @@ export const components = [
     examples: [
       {
         title: "Action menu",
-        description: "Put <code>.dropdown-trigger</code> on the control that owns the menu — it declares the anchor the menu positions against. Items reuse <code>.command-item</code> so menus and palettes stay consistent.",
+        description: "Put <code>.dropdown-trigger</code> on the control that owns the menu – it declares the anchor the menu positions against. Items reuse <code>.command-item</code> so menus and palettes stay consistent.",
         markup: `<button type="button" class="button secondary sm dropdown-trigger" popovertarget="doc-dropdown">Actions</button>
 <div id="doc-dropdown" popover class="dropdown">
   <button type="button" class="command-item">Duplicate</button>
@@ -611,7 +644,7 @@ export const components = [
         markup: `<div class="hover-card">
   <a class="hover-card-trigger" href="#hover-card">@skeletonic-css</a>
   <div class="hover-card-content">
-    <div class="bold">Skeletonic Stylus</div>
+    <div class="bold">Skeletonic</div>
     <p>Ultra-responsive CSS engine with 35 primitives.</p>
   </div>
 </div>`,
@@ -673,6 +706,21 @@ export const components = [
     ],
   },
   {
+    slug: "meter",
+    name: "Meter",
+    category: "feedback",
+    tagline: "Show a measurement within a known range.",
+    examples: [
+      {
+        title: "Measure storage use",
+        description: "Use a meter for capacity or a rating, and progress for work that will complete.",
+        markup: `<label for="storage-meter">Storage used: 42 of 100 GB</label>
+<meter class="meter" id="storage-meter" min="0" max="100"
+  low="70" high="90" optimum="0" value="42">42 GB</meter>`,
+      },
+    ],
+  },
+  {
     slug: "loader",
     name: "Loader",
     category: "feedback",
@@ -726,6 +774,23 @@ export const components = [
   },
 
   // --- Data display --------------------------------------------------------
+  {
+    slug: "summary-list",
+    name: "Summary list",
+    category: "data",
+    tagline: "Pair the details of a record with short, descriptive labels.",
+    examples: [
+      {
+        title: "Review a delivery",
+        description: "A description list keeps each value associated with its label, including on small screens.",
+        markup: `<dl class="summary-list">
+  <div><dt>Recipient</dt><dd>Sam Taylor</dd></div>
+  <div><dt>Delivery</dt><dd>Thursday, 10 am to noon</dd></div>
+  <div><dt>Instructions</dt><dd>Leave at reception</dd></div>
+</dl>`,
+      },
+    ],
+  },
   {
     slug: "avatar",
     name: "Avatar",
@@ -814,6 +879,13 @@ export const components = [
   <img src="/assets/logo.svg" alt="Skeletonic logo" width="320" height="180" />
 </div>`,
       },
+      {
+        title: "Golden ratio",
+        description: "The frame keeps a 1.618:1 proportion as its width changes. The contain option shows the entire image.",
+        markup: `<div class="aspect-ratio aspect-ratio-golden aspect-ratio-contain">
+  <img src="/assets/logo.svg" alt="Skeletonic logo" />
+</div>`,
+      },
     ],
   },
   {
@@ -845,7 +917,7 @@ export const components = [
         title: "Vertical",
         description: 'Focusable and labelled, so keyboard users can scroll it.',
         markup: `<div class="scroll-area demo-scroll-box" tabindex="0" role="region" aria-label="Changelog">
-  <p>Skeletonic Stylus styles its scrollbars with <code>scrollbar-color</code> and <code>scrollbar-width: thin</code>.</p>
+  <p>Skeletonic styles its scrollbars with <code>scrollbar-color</code> and <code>scrollbar-width: thin</code>.</p>
   <p>The region scrolls independently of the page.</p>
   <p>It keeps its own focus ring.</p>
 </div>`,
@@ -861,16 +933,14 @@ export const components = [
       {
         title: "Default",
         description: "Native <code>&lt;details&gt;</code> means keyboard support and find-in-page come for free.",
-        markup: `<div class="accordion">
-  <details class="accordion-item" open>
-    <summary class="accordion-trigger"><span>What makes Skeletonic Stylus unique?</span></summary>
-    <div class="accordion-content"><p>It compiles to native CSS with cascade layers and zero runtime JavaScript.</p></div>
-  </details>
-  <details class="accordion-item">
-    <summary class="accordion-trigger"><span>Does it work with Tailwind?</span></summary>
-    <div class="accordion-content"><p>Yes — everything is scoped inside <code>@layer skeletonic.*</code>.</p></div>
-  </details>
-</nav>`,
+        markup: `<details class="accordion-disclosure" open>
+  <summary>What does the core include?</summary>
+  <div class="content"><p>The core provides type, layout utilities and theme tokens.</p></div>
+</details>
+<details class="accordion-disclosure">
+  <summary>How do I change the default styles?</summary>
+  <div class="content"><p>Add your own rules outside the Skeletonic cascade layers.</p></div>
+</details>`,
       },
     ],
   },
@@ -896,7 +966,7 @@ export const components = [
  *
  * `components` is validated one-to-one against src/stylus/components/. The
  * utilities live in src/stylus/base/ and src/stylus/elements/ and have no
- * stylesheet of their own to match, so they are listed here instead — but they
+ * stylesheet of their own to match, so they are listed here instead – but they
  * still need documenting, because an undocumented utility is one nobody uses.
  */
 export const guides = [
@@ -939,7 +1009,7 @@ export const guides = [
  * Reference pages for the styled HTML elements.
  *
  * These live in src/stylus/elements/ rather than src/stylus/components/, and
- * the reference used to cover only the latter — so `button`, `input`,
+ * the reference used to cover only the latter – so `button`, `input`,
  * `textarea`, `label`, `table` and the rest were fully styled but appeared
  * nowhere, which reads as "the library does not have them". It does.
  *
@@ -1019,8 +1089,8 @@ export const elements = [
         description: "A <code>legend</code> names the group for assistive technology as well as sighted readers.",
         markup: `<fieldset>
   <legend>Notifications</legend>
-  <label class="checkbox-field"><input type="checkbox" class="checkbox" checked /><span>Email</span></label>
-  <label class="checkbox-field"><input type="checkbox" class="checkbox" /><span>SMS</span></label>
+  <label class="checkbox-field" for="notify-email"><input id="notify-email" type="checkbox" class="checkbox" checked /><span>Email</span></label>
+  <label class="checkbox-field" for="notify-sms"><input id="notify-sms" type="checkbox" class="checkbox" /><span>SMS</span></label>
 </fieldset>`,
       },
     ],
@@ -1050,10 +1120,10 @@ export const elements = [
         title: "Default",
         description: "<code>thead</code>, <code>th</code> and <code>td</code> are styled directly; wrap in <code>.table-responsive</code> to scroll on narrow screens.",
         markup: `<table>
-  <thead><tr><th>Component</th><th>Size</th></tr></thead>
+  <thead><tr><th scope="col">Stylesheet</th><th scope="col">Purpose</th></tr></thead>
   <tbody>
-    <tr><td>skeletonic.min.css</td><td>5.21 kB</td></tr>
-    <tr><td>skeletonic-ui.min.css</td><td>86.23 kB</td></tr>
+    <tr><td>skeletonic.min.css</td><td>Type and layout</td></tr>
+    <tr><td>skeletonic-ui.min.css</td><td>Optional UI components</td></tr>
   </tbody>
 </table>`,
       },
@@ -1070,7 +1140,7 @@ export const elements = [
         title: "Inline and block",
         description: "Bare <code>code</code> is inline; inside <code>pre</code> it becomes a block. <code>.primary</code>, <code>.success</code>, <code>.warning</code> and <code>.error</code> turn it into a callout.",
         markup: `<p>Install with <code>pnpm add @sebastienrousseau/skeletonic-stylus</code>.</p>
-<code class="success">All 18 release gates passed.</code>`,
+<code class="success">The build completed successfully.</code>`,
       },
     ],
   },
@@ -1079,14 +1149,33 @@ export const elements = [
     name: "Divider",
     category: "content",
     source: "src/stylus/elements/divider.styl",
-    tagline: "Horizontal rules in several treatments.",
+    tagline: "Mark a change of topic or separate items within a row.",
     examples: [
       {
-        title: "Variants",
-        description: "<code>.hr-solid</code>, <code>.hr-dashed</code>, <code>.hr-dotted</code>, <code>.hr-rounded</code>, <code>.hr-blurred</code>; <code>.hr-text</code> carries a label.",
-        markup: `<hr class="hr-solid" />
-<hr class="hr-dashed" />
-<hr class="hr-dotted" />`,
+        title: "Divider treatments",
+        description: "Pick the treatment that matches the boundary. Give a labelled rule an accessible name and set the orientation for a vertical separator.",
+        markup: `<div class="divider-gallery">
+  <figure><figcaption><strong>Solid</strong><span>Mark a change of topic.</span></figcaption>
+    <hr class="hr-solid"></figure>
+  <figure><figcaption><strong>Dashed</strong><span>Separate related groups.</span></figcaption>
+    <hr class="hr-dashed"></figure>
+  <figure><figcaption><strong>Dotted</strong><span>Add a light break in a dense list.</span></figcaption>
+    <hr class="hr-dotted"></figure>
+  <figure><figcaption><strong>Double</strong><span>Mark a stronger boundary.</span></figcaption>
+    <hr class="hr-doubled"></figure>
+  <figure><figcaption><strong>Rounded</strong><span>Use a thicker rule with soft ends.</span></figcaption>
+    <hr class="hr-rounded"></figure>
+  <figure><figcaption><strong>Soft fade</strong><span>Separate low-priority content.</span></figcaption>
+    <hr class="hr-blurred"></figure>
+  <figure><figcaption><strong>Short</strong><span>Place a short break between centred blocks.</span></figcaption>
+    <hr class="hr-small"></figure>
+  <figure><figcaption><strong>Centred circle</strong><span>Use a decorative circle on the line.</span></figcaption>
+    <hr class="hr-icon"></figure>
+  <figure><figcaption><strong>Labelled</strong><span>Name the next section.</span></figcaption>
+    <hr class="hr-text" aria-label="Details" data-content="Details"></figure>
+  <figure><figcaption><strong>Vertical</strong><span>Divide items on the same row.</span></figcaption>
+    <div class="divider-inline"><span>Label</span><hr class="hr-vertical" aria-orientation="vertical"><span>Value</span></div></figure>
+</div>`,
       },
     ],
   },

@@ -127,8 +127,8 @@ const openShowcase = async colorScheme => {
 /**
  * Resolves an element's real contrast ratio the way a viewer sees it.
  *
- * Composites the text colour and every background behind it — including the
- * element opacities in between — down to the first opaque layer, then applies
+ * Composites the text colour and every background behind it, including the
+ * element opacities in between, down to the first opaque layer, then applies
  * the WCAG relative-luminance formula. Large text (>=24px, or >=18.66px bold)
  * is held to 3:1 as WCAG 1.4.3 allows; everything else to 4.5:1.
  */
@@ -139,8 +139,8 @@ const measureContrast = (page, selector) =>
 
     // Computed colours arrive as oklch()/oklab() here, because the library's
     // palette is authored in OKLCH, so they cannot be read as rgb triples.
-    // Painting each one onto a 1x1 canvas hands the conversion — including the
-    // gamut clipping the screen applies — back to the browser.
+    // Painting each one onto a 1x1 canvas hands the conversion, including the
+    // gamut clipping the screen applies, back to the browser.
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 1;
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -268,16 +268,16 @@ for (const scheme of schemes) {
       const target = node.target.join(" ");
       const measured = await measureContrast(scheme.page, target);
       if (!measured) {
-        console.error(`  [FAIL] ${scheme.name} ${label}: ${target} — contrast could not be measured`);
+        console.error(`  [FAIL] ${scheme.name} ${label}: ${target}, contrast could not be measured`);
         exitCode = 1;
         continue;
       }
       const { ratio, required, fg, bg } = measured;
       if (ratio + 0.005 < required) {
-        console.error(`  [FAIL] ${scheme.name} ${label}: ${target} — ${ratio.toFixed(2)}:1 (needs ${required}:1, ${fg} on ${bg})`);
+        console.error(`  [FAIL] ${scheme.name} ${label}: ${target}, ${ratio.toFixed(2)}:1 (needs ${required}:1, ${fg} on ${bg})`);
         exitCode = 1;
       } else {
-        console.log(`  [PASS] ${scheme.name} ${label}: ${target} — ${ratio.toFixed(2)}:1 (needs ${required}:1), measured directly`);
+        console.log(`  [PASS] ${scheme.name} ${label}: ${target}, ${ratio.toFixed(2)}:1 (needs ${required}:1), measured directly`);
       }
     }
   }

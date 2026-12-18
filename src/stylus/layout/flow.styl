@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
+.stack
+  display: flex
+  flex-direction: column
+  justify-content: flex-start
+  gap: var(--sk-gap, calc(var(--gr) * 1rem))
+
+.auto-grid
+  display: grid
+  // Preserve the CSS min() so the track can fit containers narrower than 18rem.
+  grid-template-columns: unquote('repeat(auto-fit, minmax(min(100%, 18rem), 1fr))')
+  gap: var(--sk-gap, calc(var(--gr) * 1rem))

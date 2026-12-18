@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
+ol.steps
+  display: grid
+  grid-template-columns: unquote('repeat(auto-fit,minmax(min(100%,9rem),1fr))')
+  gap: var(--sk-inset)
+  margin: 0
+  padding: 0
+  list-style: decimal inside
+
+  > li
+    margin: 0
+    padding: var(--sk-inset)
+    border: 1px solid var(--cl-border)
+    border-radius: var(--radius-md)
+
+  > [aria-current='step']
+    border-color: var(--cl-primary)
+    font-weight: 700

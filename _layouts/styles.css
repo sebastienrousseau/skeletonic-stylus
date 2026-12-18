@@ -56,7 +56,7 @@
 
    Now that the script stamps nothing unless a choice was stored, a
    viewer whose system is set to light needs this block or they get dark
-   regardless — the script change and this one only work as a pair.
+   regardless: the script change and this one only work as a pair.
 
    Guarded on `:not([data-theme="dark"])` so an explicit dark choice
    still wins on a light OS.
@@ -1047,7 +1047,7 @@ td {
 /* ---------------------------------------------------------------------
    Wide colour (Display P3).
 
-   Every token above is sRGB and stays that way — this block only runs
+   Every token above is sRGB and stays that way: this block only runs
    where the display can actually show more, and only the chromatic
    tokens are restated. Neutrals carry almost no chroma, so a wider
    gamut has nothing to give them.
@@ -1188,7 +1188,7 @@ td {
 .mcp-tl-f6 { --ta: 5.7s; }
 .mcp-tl-f7 { --ta: 6.3s; }
 
-/* WCAG 2.5.5 Target Size (Enhanced, AAA) — 44x44 CSS px.
+/* WCAG 2.5.5 Target Size (Enhanced, AAA): 44x44 CSS px.
  *
  * Footer and navigation links are lists of controls, not running text, so
  * 2.5.5's "inline" exception does not cover them; a 17px-tall footer link is

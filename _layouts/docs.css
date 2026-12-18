@@ -14,29 +14,34 @@
  */
 
 .docs-layout {
+  --docs-room: calc(var(--sk-section) * var(--gr));
   display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
-  gap: 3rem;
-  max-width: 78rem;
+  grid-template-columns: minmax(0, calc(var(--sk-unit) * 12)) minmax(0, 1fr);
+  gap: var(--sk-section);
+  max-width: calc(var(--sk-unit) * 65);
   margin: 0 auto;
-  padding: 2.5rem 1.5rem 5rem;
+  padding: var(--sk-section) var(--sk-gap) var(--docs-room);
 }
 
 /* --- Sidebar -------------------------------------------------------------- */
 
-.docs-sidebar {
+.docs-directory {
   position: sticky;
   top: 5rem;
   align-self: start;
-  max-height: calc(100vh - 7rem);
+  max-height: calc(100dvh - 7rem);
   overflow-y: auto;
   padding-right: 0.5rem;
   font-size: 0.875rem;
 }
 
+.docs-directory-toggle {
+  display: none;
+}
+
 .docs-nav-home {
   display: block;
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--sk-gap);
   font-weight: 600;
   text-decoration: none;
 }
@@ -49,7 +54,7 @@
 }
 
 .docs-nav-group + .docs-nav-group {
-  margin-top: 1.25rem;
+  margin-top: var(--sk-gap);
 }
 
 .docs-nav-heading {
@@ -64,8 +69,8 @@
 
 .docs-nav-list a {
   display: block;
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.25rem;
+  padding: calc(var(--sk-inset) / 2) var(--sk-inset);
+  border-radius: var(--radius-sm);
   text-decoration: none;
   line-height: 1.5;
 }
@@ -84,8 +89,8 @@
 /* --- Page header ---------------------------------------------------------- */
 
 .docs-header {
-  padding-bottom: 1.5rem;
-  margin-bottom: 2.5rem;
+  padding-bottom: var(--sk-gap);
+  margin-bottom: var(--sk-section);
   border-bottom: 1px solid var(--cl-border);
 }
 
@@ -108,7 +113,7 @@
 /* --- Examples ------------------------------------------------------------- */
 
 .docs-example + .docs-example {
-  margin-top: 3rem;
+  margin-top: var(--sk-section);
 }
 
 .docs-example-title {
@@ -132,7 +137,7 @@
 }
 
 .docs-example-description {
-  margin: 0 0 1.25rem;
+  margin: 0 0 var(--sk-unit);
   max-width: 62ch;
   opacity: 0.85;
 }
@@ -145,10 +150,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1.75rem;
+  gap: var(--sk-inset);
+  padding: var(--sk-gap);
   border: 1px solid var(--cl-border);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
 }
 
 /* Examples whose markup is a single full-width block should fill the preview
@@ -189,6 +194,26 @@
   object-fit: contain;
 }
 
+/* Keep the preview visible while readers choose whether to inspect its source. */
+.docs-code {
+  margin-block-start: var(--sk-inset);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--radius-md);
+}
+
+.docs-code summary {
+  min-block-size: var(--control-height);
+  padding: var(--sk-inset) var(--sk-unit);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.docs-main .docs-code pre {
+  margin: 0;
+  border-radius: 0;
+  padding: var(--sk-unit);
+}
+
 /* --- Index page ----------------------------------------------------------- */
 
 .docs-index-group + .docs-index-group {
@@ -200,7 +225,7 @@
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
   gap: 0.875rem 1.5rem;
 }
 
@@ -220,20 +245,47 @@
 @media (max-width: 60rem) {
   .docs-layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: var(--sk-gap);
   }
 
-  .docs-sidebar {
+  .docs-directory {
     position: static;
     max-height: none;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--cl-border);
+    padding: 0;
+    overflow: visible;
+  }
+
+  .docs-directory > .docs-sidebar {
+    display: none;
+  }
+
+  .docs-directory-toggle {
+    display: block;
+    border: 1px solid var(--cl-border);
+    border-radius: var(--radius-md);
+  }
+
+  .docs-directory-toggle summary {
+    min-block-size: var(--control-height);
+    padding: var(--sk-inset) var(--sk-unit);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .docs-directory-toggle .docs-sidebar {
+    padding: var(--sk-unit);
+    border-block-start: 1px solid var(--cl-border);
+  }
+
+  .docs-nav-list a {
+    min-block-size: var(--control-height);
+    align-content: center;
   }
 
   .docs-nav {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--sk-unit) * 10)), 1fr));
+    gap: var(--sk-unit);
   }
 
   .docs-nav-group + .docs-nav-group {
@@ -250,7 +302,7 @@
  * but wrong here: the syntax highlighter wraps every token in its own span, and
  * break-word then breaks inside them, so `<div class="button-group">` came out
  * split across three lines. `word-break: normal` confines breaks to real break
- * opportunities — the spaces between attributes — so a tag never splits.
+ * opportunities, the spaces between attributes, so a tag never splits.
  *
  * Scrolling the block instead would also have fixed the breaking, but a
  * horizontally scrollable region has to be keyboard reachable to satisfy WCAG
@@ -277,15 +329,15 @@
  * The syntax highlighter emits TextMate scope names as class names, and three
  * of them collide with real library classes: `block`, `separator` and `text`.
  * A token called `<span class="punctuation separator key-value html">` was
- * picking up the separator component — `height: 1px; width: 100%;
- * background: var(--cl-grey-200)` — so every `=` in every sample rendered as a
+ * picking up the separator component: `height: 1px; width: 100%;
+ * background: var(--cl-grey-200)`, so every `=` in every sample rendered as a
  * grey bar. `block` split tags across lines and `text` forced tokens to
  * `height: 1rem; width: 100%`.
  *
  * Listing the three would be whack-a-mole: the highlighter's scope vocabulary
  * and the library's class vocabulary are both open sets, and the next component
  * named `.tag`, `.string` or `.comment` would collide silently. Everything the
- * library could apply to a token is reverted here, except `color` — which is
+ * library could apply to a token is reverted here, except `color`, which is
  * the highlighting itself, and the only thing these spans exist to carry.
  */
 .docs-main pre code span,
@@ -351,7 +403,7 @@
   color: var(--cl-link, currentColor);
 }
 
-/* The sidebar goes off-canvas below 48rem — that is the component working as
+/* The sidebar goes off-canvas below 48rem: that is the component working as
    designed, but an example parked outside the viewport is an example nobody can
    see. Inside a preview it stays in flow at every width, so the reference shows
    the rail rather than an empty box. */
@@ -363,3 +415,40 @@
 .docs-preview .sidebar-layout {
   width: 100%;
 }
+
+
+.divider-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.divider-gallery figure {
+  display: grid;
+  grid-template-rows: 1fr 4rem;
+  row-gap: .65rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--line-soft, currentColor);
+  border-radius: var(--radius-md);
+}
+
+.divider-gallery figcaption span { display: block; }
+
+.divider-gallery hr {
+  border: revert-layer;
+  align-self: center;
+  margin-block: 0;
+}
+
+.divider-inline {
+  display: flex;
+  align-self: center;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+.divider-gallery .divider-inline hr { margin: 0; }

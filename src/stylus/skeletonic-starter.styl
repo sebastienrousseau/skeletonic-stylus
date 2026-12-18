@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
+@import "configurations/scale.styl"
+
+@layer skeletonic
+  // The starter uses the system palette and native controls as its defaults.
+  :root
+    color-scheme: light dark
+    skeletonic-scale()
+    --gr-fsb: var(--sk-unit)
+    --background-color: light-dark(#fff, #101618)
+    --foreground-color: light-dark(#162321, #edf5f2)
+    --link-color: light-dark(#075b59, #91e1d4)
+    --focus-ring-color: var(--link-color)
+
+  *, *::before, *::after
+    box-sizing: border-box
+
+  body
+    margin: 0
+    background-color: var(--background-color)
+    color: var(--foreground-color)
+    font: var(--gr-fsb)/1.5 system-ui, sans-serif
+    overflow-wrap: anywhere
+
+  :where(h1, h2, h3, h4, h5, h6)
+    margin-block: 0 .5em
+    font-weight: 650
+    line-height: 1.1
+    letter-spacing: -.03em
+    text-wrap: balance
+
+  h1
+    font-size: unquote('clamp(var(--sk-section), 1.85rem + 3.5vw, calc(var(--sk-section) * var(--gr)))')
+
+  h2
+    font-size: calc((var(--sk-section) + var(--sk-gap)) / 2)
+
+  h3
+    font-size: var(--sk-gap)
+
+  h4
+    font-size: calc((var(--sk-gap) + var(--gr-fsb)) / 2)
+
+  h5, h6
+    font-size: var(--gr-fsb)
+
+  p
+    margin-block: 0 1em
+    max-inline-size: 65ch
+
+  a
+    color: var(--link-color)
+
+  :focus-visible
+    outline: 2px solid var(--focus-ring-color)
+    outline-offset: 4px
+
+  @import "base/media.styl"
+
+  :where(button, input, select, textarea)
+    font: inherit
+
+  :where(button, select, textarea, input:not([type]), input:is([type=text], [type=email], [type=search], [type=password], [type=url], [type=tel]))
+    // The touch target uses three units (phi squared + one - one over phi).
+    min-block-size: unquote('max(44px, 3 * var(--gr-fsb))')
+    max-inline-size: 100%
+    padding: var(--sk-inset) var(--gr-fsb)
+    border: 1px solid light-dark(#728781, #80958f)
+    border-radius: var(--sk-inset)
+    background: var(--background-color)
+    color: inherit
+
+  :where(button)
+    border-color: transparent
+    background: var(--link-color)
+    color: var(--background-color)
+
+  :where(button:enabled)
+    cursor: pointer
+
+  :where(button:disabled)
+    opacity: .65
+
+  :where(pre)
+    overflow: auto
+
+  @import "layout/container.styl"
+  @import "layout/flow.styl"
+

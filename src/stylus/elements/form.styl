@@ -15,11 +15,11 @@ input[type=email], input[type=file], input[type=number], input[type=password], i
   color: var(--foreground-color)
   display: block
   font-family: inherit
-  font-size: 1rem
+  font-size: var(--sk-unit)
   line-height: 1.5
   min-height: var(--control-height)
   outline: 0
-  padding: .625rem 1rem
+  padding: calc(var(--sk-unit) * .5) var(--control-padding-x-sm)
   transition: border-color var(--duration-fast) ease-out, box-shadow var(--duration-fast) ease-out
   width: 100%
 
@@ -41,7 +41,7 @@ input[type=email], input[type=file], input[type=number], input[type=password], i
 
 textarea
   field-sizing: content
-  min-height: 5rem
+  min-height: calc(var(--sk-unit) * 5)
   resize: vertical
 
 @css {

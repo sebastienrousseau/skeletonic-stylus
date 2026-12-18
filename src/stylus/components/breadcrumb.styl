@@ -8,16 +8,14 @@
 
 /* @group Breadcrumb */
 
-nav.breadcrumb,
 .breadcrumb
   display: block
 
-  ol,
-  ul
+  :is(ol, ul)
     align-items: center
     display: flex
     flex-wrap: wrap
-    gap: .5rem
+    gap: var(--sk-inset)
     list-style: none
     margin: 0
     padding: 0
@@ -25,22 +23,19 @@ nav.breadcrumb,
   .breadcrumb-item
     align-items: center
     display: inline-flex
-    font-size: .875rem
-    gap: .5rem
+    font-size: inherit
+    gap: var(--sk-inset)
     line-height: 1.25
 
   .breadcrumb-link
     align-items: center
     color: var(--foreground-color)
     display: inline-flex
-    min-height: 1.5rem
-    opacity: .7
-    padding: .125rem .25rem
+    min-height: var(--control-height)
+    padding-inline: var(--radius-sm)
     text-decoration: none
-    transition: opacity var(--duration-fast) ease, color var(--duration-fast) ease
 
     &:hover
-      opacity: 1
       text-decoration: underline
 
     &:focus-visible
@@ -56,9 +51,8 @@ nav.breadcrumb,
     pointer-events: none
 
   .breadcrumb-separator
-    color: var(--cl-grey-200)
-    display: inline-flex
-    font-size: .875rem
+    color: var(--cl-grey-700)
+    line-height: 1.25
     user-select: none
 
     &::after

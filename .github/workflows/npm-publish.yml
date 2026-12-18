@@ -165,7 +165,7 @@ jobs:
           mkdir -p dist
           tar -xzf ./*.tgz --strip-components=1 -C dist
 
-      # No NODE_AUTH_TOKEN — npm CLI exchanges the GitHub OIDC token
+      # No NODE_AUTH_TOKEN: npm CLI exchanges the GitHub OIDC token
       # for a short-lived publish credential via Trusted Publishing.
       # Configure once on npmjs.com:
       #   package → Settings → Trusted Publishers → GitHub Actions
@@ -209,7 +209,7 @@ jobs:
             if ! grep -q "^## What's Changed" generated-notes.md; then
               printf "## What's Changed\n\n"
             fi
-            sed -e '/^\*\*Full Changelog\*\*:/d' -e 's/—/ - /g' generated-notes.md
+            sed -e '/^\*\*Full Changelog\*\*:/d' -e 's/\xe2\x80\x94/ - /g' generated-notes.md
             printf '\n## Checksums\n\nSHA-256 of every asset attached to this release:\n\n```text\n'
             cat SHA256SUMS
             printf '```\n\n**Full Changelog**: https://github.com/%s/compare/%s...%s\n' \

@@ -6,6 +6,8 @@
  * Licensed under the MIT license
  **/
 
+@import "scale.styl"
+
 /* @group Variables */
 
   // Font Family (Apple-inspired system stack)
@@ -19,18 +21,18 @@
 
   // Fluid Typography Scale (Apple-style Refinement)
   // formula: clamp(min, preferred, max)
-  $gr-fsb     = clamp(1.0625rem, .5vw + .9rem, 1.25rem) // ~17px to 20px base
-  $gr-fsl     = clamp(1.25rem, 1vw + 1rem, 1.5rem)
-  $gr-fss     = clamp(.75rem, .3vw + .7rem, .875rem)
+  $gr-fsb     = calc(var(--sk-unit) * 1.0625)
+  $gr-fsl     = calc(var(--sk-unit) * 1.25)
+  $gr-fss     = calc(var(--sk-unit) * .75)
 
   // Apple-grade Fluid Heading scale
   // Tighter tracking and responsive scaling
-  $gr-h1      = clamp(2.5rem, 8vw, 4.5rem)
-  $gr-h2      = clamp(2rem, 5vw, 3rem)
-  $gr-h3      = clamp(1.5rem, 3vw, 1.875rem)
-  $gr-h4      = clamp(1.25rem, 2vw, 1.5rem)
-  $gr-h5      = clamp(1.125rem, 1vw, 1.25rem)
-  $gr-h6      = clamp(1rem, .5vw + .9rem, 1.125rem)
+  $gr-h1      = unquote('clamp(2.5rem, 1.85rem + 3.5vw, 4.5rem)')
+  $gr-h2      = calc((var(--sk-section) + var(--sk-gap)) / 2)
+  $gr-h3      = var(--sk-gap)
+  $gr-h4      = calc((var(--sk-gap) + var(--sk-unit)) / 2)
+  $gr-h5      = calc(var(--sk-unit) * 1.125)
+  $gr-h6      = var(--sk-unit)
 
   // Refined line heights
   $gr-lh-h1   = 1.1
@@ -49,7 +51,7 @@
 
   // Colours
   --cl-primary: light-dark(oklch(40% .2 250deg), oklch(70% .16 250deg))
-  --cl-secondary: light-dark(oklch(38% .15 200deg), oklch(65% .12 200deg))
+  --cl-secondary: light-dark(oklch(38% .15 200deg), oklch(73% .12 200deg))
   --cl-success: light-dark(oklch(70% .2 140deg), oklch(75% .15 140deg))
   --cl-info: light-dark(oklch(85% .15 100deg), oklch(88% .12 100deg))
   --cl-warning: light-dark(oklch(80% .15 80deg), oklch(82% .12 80deg))
@@ -58,7 +60,7 @@
   --font: 'Open Sans', sans-serif
 
   /* Background tints. Concrete light-dark() pairs (no relative-color
-     syntax) so older Chromium / pa11y / WAVE can resolve them — the
+     syntax) so older Chromium / pa11y / WAVE can resolve them: the
      fallback to `transparent` was making `.alert-warning` and
      `.alert-danger` register 1.21:1 contrast in WCAG audits.
      Each tint pairs a near-white tint of the brand hue with a near-
@@ -80,7 +82,7 @@
   // 600-1000 continue the ramp. Components referenced these long before they
   // existed: `button:link`, `button:active`, `button:disabled`, every `hr`
   // variant and `code.tertiary` all resolved to an undefined custom property,
-  // which makes the whole declaration invalid at computed-value time — so those
+  // which makes the whole declaration invalid at computed-value time, so those
   // backgrounds and borders were simply absent.
   --cl-grey-600: light-dark(oklch(38% .01 250deg), oklch(70% .01 250deg))
   --cl-grey-700: light-dark(oklch(30% .01 250deg), oklch(78% .01 250deg))
@@ -94,32 +96,21 @@
   --cl-muted-foreground: var(--cl-grey-500)
 
   // Golden ratio constants
-  --gr: 1.62
+  skeletonic-scale()
 
-  /* ---------------------------------------------------------------------
-   * Design tokens.
-   *
-   * Radius had grown to 21 distinct values across the library — `.35rem`,
-   * `.375rem`, `.38rem`, `.3rem`, `.4rem` and `5px` all sat within a couple of
-   * pixels of each other, which is accretion rather than a scale. Components
-   * refer to these five instead, so the library's softness is one decision in
-   * one place.
-   * ------------------------------------------------------------------- */
-  --radius-sm: .375rem    // 6px  — badges, inline code, small chips
-  --radius-md: .625rem    // 10px — buttons, inputs, selects, menu items
-  --radius-lg: .875rem    // 14px — cards, popovers, dropdowns, toasts
-  --radius-xl: 1.25rem    // 20px — modals, sheets
+  // Shape and control tokens follow the same steps as the layout.
+  --radius-sm: calc(var(--sk-inset) / var(--gr))
+  --radius-md: var(--sk-inset)
+  --radius-lg: calc(var(--sk-gap) / 2)
+  --radius-xl: calc(var(--sk-unit) + var(--radius-sm))
   --radius-pill: 62.4375rem
 
-  /* Control geometry. A control is 44px tall by default, the WCAG 2.5.8
-   * enhanced target size, and the small and large steps stay either side of it
-   * rather than each component inventing its own height. */
-  --control-height-sm: 2.125rem   // 34px
-  --control-height: 2.75rem       // 44px
-  --control-height-lg: 3.25rem    // 52px
-  --control-padding-x: 1.5rem
-  --control-padding-x-sm: 1rem
-  --control-padding-x-lg: 2rem
+  --control-height-sm: calc(var(--sk-section) - var(--radius-sm))
+  --control-height: unquote('max(44px, var(--sk-section) + var(--radius-sm))')
+  --control-height-lg: calc(var(--sk-section) + var(--sk-inset))
+  --control-padding-x: var(--sk-gap)
+  --control-padding-x-sm: var(--sk-unit)
+  --control-padding-x-lg: calc(var(--sk-unit) * 2)
 
   /* The system UI stack. Matches the host platform's own interface font, which
    * is what makes an interface read as native rather than as a web page.
@@ -127,7 +118,7 @@
   --font-system: -apple-system, system-ui, 'SF Pro Text', 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif
 
   /* Elevation. Shadows had accreted to ten near-identical values; these four
-   * steps replace them. Deliberately shallow — a heavy drop shadow is the
+   * steps replace them. Deliberately shallow: a heavy drop shadow is the
    * quickest way to make an interface look dated. */
   --shadow-sm: 0 1px 2px unquote('rgb(0 0 0 / 5%)')
   --shadow-md: 0 1px 3px unquote('rgb(0 0 0 / 10%)'), 0 1px 2px unquote('rgb(0 0 0 / 6%)')
@@ -171,7 +162,7 @@
   --foreground-color: light-dark(oklch(11% .01 250deg), oklch(95% .01 250deg))
   --cl-surface: light-dark(oklch(98% .01 250deg), oklch(12% .02 250deg))
 
-  // Body link colour — light-dark() so the link adapts to colour-
+  // Body link colour: light-dark() so the link adapts to colour-
   // scheme. #0056b3 against white is 6.0 : 1; #66b2ff against the
   // dark-mode page bg (#0d0d10) is 7.4 : 1. Both clear AA.
   --link-color: light-dark(#0056b3, #66b2ff)

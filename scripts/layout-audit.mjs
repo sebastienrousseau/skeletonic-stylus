@@ -10,7 +10,7 @@
  * overlay opening nowhere near the control that summoned it.
  *
  * It also guards one specific regression. The syntax highlighter emits TextMate
- * scope names as class names — `block`, `separator`, `text` today — and the
+ * scope names as class names (`block`, `separator`, `text` today) and the
  * library defines classes by those names, so library styling silently lands on
  * code tokens. That shipped: every `=` in every sample rendered as a grey bar.
  * A future component named `.tag` or `.comment` would do the same, so the check
@@ -22,6 +22,11 @@ import { readdirSync, existsSync, statSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, extname, join, normalize, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { components, elements, guides } from "./components-manifest.mjs";
+
+const reference = new Map(
+  [...components, ...elements, ...guides].map(entry => [`/components/${entry.slug}/`, entry.examples]),
+);
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(repoRoot, "dist");
@@ -134,8 +139,8 @@ const probe = () => {
 /**
  * Overlays are skipped by the layout probe because the top layer is allowed to
  * sit anywhere. They still have to open somewhere sensible, so they get their
- * own pass: open each one, then check it is on screen and — for anchored
- * overlays — near the control that opened it.
+ * own pass: open each one, then check it is on screen and, for anchored
+ * overlays, near the control that opened it.
  */
 const probeOverlays = async () => {
   const findings = [];
@@ -181,10 +186,103 @@ const probeOverlays = async () => {
   return findings;
 };
 
+function probeComponentExamples(examples) {
+  const findings = [];
+  const sections = [...document.querySelectorAll(".docs-example")];
+  // Keep checking the table itself. The generator may add a keyboard-accessible
+  // scroll wrapper around that table in the rendered page.
+  const shape = root => [...root.querySelectorAll("*")]
+    .filter(el => !el.matches(".ssg-table-scroll[role=region][tabindex='0']"))
+    .map(el => el.tagName).join(" ");
+  const fragment = markup => {
+    const template = document.createElement("template");
+    template.innerHTML = markup;
+    return template.content;
+  };
+  if (sections.length !== examples.length) {
+    findings.push({ kind: "example-count", detail: `${sections.length} of ${examples.length} examples` });
+  }
+  examples.forEach(({ title, markup }, index) => {
+    const section = sections[index];
+    const preview = section?.querySelector(".docs-preview");
+    const code = section?.querySelector(".docs-code pre code");
+    if (!preview || !code) {
+      findings.push({ kind: "missing-rendered-example", detail: title });
+      return;
+    }
+    const expected = fragment(markup);
+    if (shape(preview) !== shape(expected) || shape(fragment(code.textContent)) !== shape(expected)) {
+      findings.push({ kind: "example-markup-drift", detail: title });
+    }
+    const crumb = preview.querySelector(".breadcrumb");
+    if (crumb) {
+      const rows = new Map();
+      const center = rect => (rect.top + rect.bottom) / 2;
+      for (const link of crumb.querySelectorAll(".breadcrumb-link, .breadcrumb-page")) {
+        const row = Math.round(center(link.closest(".breadcrumb-item").getBoundingClientRect()));
+        const text = document.createRange();
+        text.selectNodeContents(link);
+        if (!rows.has(row)) rows.set(row, []);
+        rows.get(row).push(center(text.getBoundingClientRect()));
+      }
+      for (const centers of rows.values()) {
+        if (Math.max(...centers) - Math.min(...centers) > 1) {
+          findings.push({ kind: "breadcrumb-alignment", detail: title });
+        }
+      }
+      if ([...crumb.querySelectorAll(".breadcrumb-separator")].some(separator => separator.textContent.trim())) {
+        findings.push({ kind: "duplicate-breadcrumb-separator", detail: title });
+      }
+    }
+    for (const image of preview.querySelectorAll(".aspect-ratio-contain > img")) {
+      const frame = image.parentElement.getBoundingClientRect();
+      const actual = image.getBoundingClientRect();
+      const sides = [frame.left - actual.left, frame.top - actual.top, actual.right - frame.right, actual.bottom - frame.bottom];
+      if (image.naturalWidth === 0 || sides.some(overhang => overhang > 1)) {
+        findings.push({ kind: "media-containment", detail: title });
+      }
+    }
+    for (const control of preview.querySelectorAll('input[type="checkbox"]:enabled')) {
+      const initial = control.checked;
+      control.click();
+      if (control.checked === initial) findings.push({ kind: "unchanged-checkbox", detail: title });
+      control.checked = initial;
+    }
+    for (const disclosure of preview.querySelectorAll("details")) {
+      const summary = disclosure.querySelector("summary");
+      if (!summary) continue;
+      const initial = disclosure.open;
+      summary.click();
+      if (disclosure.open === initial) findings.push({ kind: "unchanged-disclosure", detail: title });
+      disclosure.open = initial;
+    }
+  });
+  return findings;
+}
+
+function probeDivider() {
+  const gallery = document.querySelector(".divider-gallery");
+  const rule = name => gallery?.querySelector(`.hr-${name}`);
+  const style = (name, pseudo) => rule(name) && getComputedStyle(rule(name), pseudo);
+  const tests = {
+    solid: style("solid")?.borderBlockStartStyle === "solid",
+    dashed: style("dashed")?.borderBlockStartStyle === "dashed",
+    dotted: style("dotted")?.borderBlockStartStyle === "dotted",
+    doubled: style("doubled")?.borderBlockStartStyle === "double" && parseFloat(style("doubled").borderBlockStartWidth) >= 3,
+    rounded: parseFloat(style("rounded")?.borderTopLeftRadius) > 0 && parseFloat(style("rounded")?.borderBlockStartWidth) > parseFloat(style("solid")?.borderBlockStartWidth),
+    blurred: style("blurred")?.backgroundImage.includes("gradient") && style("blurred")?.filter !== "none",
+    small: rule("small")?.getBoundingClientRect().width < rule("small")?.parentElement.clientWidth,
+    icon: style("icon", "::after")?.borderTopStyle === "solid" && style("icon", "::after")?.borderRadius === "50%",
+    text: style("text", "::after")?.content === '"Details"',
+    vertical: style("vertical")?.borderInlineStartStyle === "solid" && rule("vertical")?.getBoundingClientRect().height > rule("vertical")?.getBoundingClientRect().width,
+  };
+  return Object.entries(tests).filter(([, ok]) => !ok).map(([name]) => ({ kind: "divider-treatment", detail: name }));
+}
+
 const results = [];
 // One browser for the whole sweep, a context per scheme/width combination.
 // Launching a browser per combination worked but held six of them across the
-// run, which is a lot of memory for no benefit — a context is enough to carry
+// run, which is a lot of memory for no benefit: a context is enough to carry
 // its own colour scheme and viewport.
 const browser = await chromium.launch({ headless: true });
 for (const scheme of SCHEMES) {
@@ -194,6 +292,11 @@ for (const scheme of SCHEMES) {
     for (const path of pages) {
       await page.goto(`${origin}${path}`, { waitUntil: "networkidle" });
       const findings = [...await page.evaluate(probe), ...await page.evaluate(probeOverlays)];
+      const examples = reference.get(path);
+      if (examples && scheme === "light" && vp.name === "mobile") {
+        findings.push(...await page.evaluate(probeComponentExamples, examples));
+      }
+      if (path === "/components/divider/") findings.push(...await page.evaluate(probeDivider));
       for (const f of findings) results.push({ page: path, scheme, vp: vp.name, ...f });
     }
     await context.close();
@@ -203,7 +306,7 @@ await browser.close();
 server.close();
 
 if (results.length === 0) {
-  console.log(`layout-audit: ${pages.length} page(s) x ${SCHEMES.length} scheme(s) x ${WIDTHS.length} width(s) — no defects.`);
+  console.log(`layout-audit: ${pages.length} page(s) x ${SCHEMES.length} scheme(s) x ${WIDTHS.length} width(s): no defects.`);
   process.exit(0);
 }
 

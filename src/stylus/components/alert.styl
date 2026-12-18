@@ -16,12 +16,12 @@
 // green = 2.1 : 1, fails WCAG 2.2 AA).
 //
 // A `<strong>` headline inside the alert uses `var(--cl-X)` for
-// emphasis — the headline is short and styled large, so the
+// emphasis: the headline is short and styled large, so the
 // "large text" 3 : 1 threshold from WCAG SC 1.4.3 carries it.
 
 // The alert background tints (--bg-primary, --bg-success, …) are
 // pale by design and identical in light and dark mode, so the body
-// text inside an alert always wants a fixed DARK foreground —
+// text inside an alert always wants a fixed DARK foreground:
 // In light mode: dark ink on the pale tinted bg.
 // In dark mode: light ink on the deep tinted bg.
 // light-dark() guarantees both branches resolve cleanly under
@@ -36,7 +36,7 @@
   position: relative
   transition: transform var(--duration-base) ease
 
-  // Native :has() — give alerts containing a link a pointer cursor.
+  // Native :has(): give alerts containing a link a pointer cursor.
   &:has(a)
     cursor: pointer
     &:hover

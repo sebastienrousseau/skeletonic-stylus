@@ -64,16 +64,24 @@ Contributors can find build and release commands in [DEVELOPMENT.md](DEVELOPMENT
 
 **⚡ High-Performance Core**
 
-Skeletonic Stylus is a modular CSS engine built on 2026 native features. Take
-the core on its own for tokens, reset and layout primitives, or add the UI layer
-for the full component set — you pay only for the layer you import.
+The upcoming starter stylesheet is designed for content sites and product
+pages. Load the core for the complete token set and layout utilities. Add the
+UI stylesheet for the component library.
 
-- **Core:** 6.8 kB raw, 2.3 kB gzip, **1.9 kB Brotli**.
-- **Core + UI (40 components, 16 styled elements):** 103 kB raw, 17.0 kB gzip,
-  **14.7 kB Brotli**.
+- **Starter:** under 1 kB gzipped. Fluid headings, responsive grids, a
+  readable default type scale, system light and dark themes, and basic controls.
+  Type, layout gaps and form controls share a fluid scale that follows the
+  viewport and respects the browser’s font size.
+  In a CSS build, import
+  `@sebastienrousseau/skeletonic-stylus/css/core/skeletonic-starter.min.css`
+  or use the source at `stylus/skeletonic-starter.styl`.
+- **Core:** Fluid type, spacing and UI sizing share the `--sk-unit` token.
+  Its `rem` bounds respect the reader’s browser font settings.
+- **Core + UI (40 components, 16 styled elements):** 103 KiB raw, 17.0 KiB gzip,
+  **14.7 KiB Brotli**.
 - **Architecture:** Zero-JS, 100% native CSS APIs.
 - **Accessibility:** every page of the reference site is audited with axe-core
-  in both colour schemes on each build — currently zero violations.
+  in both colour schemes on each build: currently zero violations.
 
 ---
 
@@ -109,7 +117,7 @@ accordion, alert, alert-dialog, avatar, badge, breadcrumb, card, carousel,
 checkbox, collapsible, command, dialog, drawer, dropdown, hover-card, input-otp,
 item, menubar, navbar, pagination, popover, progress, radio-group, select,
 sheet, sidebar, skeleton, slider, switch, table, tabs, toast, toggle-group,
-tooltip and more — plus buttons, inputs, textareas, labels, tables, fieldsets,
+tooltip and more, plus buttons, inputs, textareas, labels, tables, fieldsets,
 toggles, code blocks, dividers, lists, images and clipboard controls.
 
 Overlays use native CSS anchor positioning, disclosure uses `<details>`, and
@@ -137,7 +145,7 @@ layout primitives only):
 ```
 
 Or pull in the full UI add-on (buttons, alerts, badges, cards,
-forms — built on top of core):
+forms: built on top of core):
 
 ```stylus
 @import "@sebastienrousseau/skeletonic-stylus/stylus/skeletonic-ui"
@@ -157,7 +165,7 @@ Measured on the v3.0.0 build, with `gzip -9` and `brotli -q 11`:
 | **Cascade Layers**  | 2 (@layer)  | 4 (@layer)  |
 
 The UI add-on carries 40 components and 16 styled elements. Import only the
-components you use if you need it smaller — every stylesheet under
+components you use if you need it smaller: every stylesheet under
 `stylus/components/` stands alone.
 
 ---

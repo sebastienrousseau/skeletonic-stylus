@@ -33,6 +33,9 @@ overrides:
   picomatch@<2.3.2: ">=2.3.2 <3.0.0"
   postcss-selector-parser@>=7.0.0 <7.1.6: ">=7.1.6 <8.0.0"
   postcss@<8.4.31: ">=8.4.31 <9.0.0"
+  # GHSA-rfgr-cjwv-66j6
+  semver@<5.7.3: ">=5.7.3 <6.0.0"
+  semver@>=7.0.0 <7.8.6: ">=7.8.6 <8.0.0"
   source-map-js@<1.2.2: ">=1.2.2 <2.0.0"
   yargs-parser@<=5.0.0: ">=5.0.1 <6.0.0"
 packageExtensions:

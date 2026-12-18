@@ -28,7 +28,7 @@ and include:
 
 - A clear description of the issue and its impact.
 - Steps to reproduce, or a minimal proof-of-concept.
-- The affected version(s) — `npm view @sebastienrousseau/skeletonic-stylus version`.
+- The affected version(s): `npm view @sebastienrousseau/skeletonic-stylus version`.
 - Any suggested mitigation, if you have one.
 
 You can also use GitHub's
@@ -61,7 +61,7 @@ In scope:
 
 Out of scope:
 
-- Vulnerabilities in third-party dependencies — please report those
+- Vulnerabilities in third-party dependencies: please report those
   upstream and open a tracking issue here only if a coordinated
   workaround is needed.
 - Issues that require a victim to install a maliciously modified copy
@@ -90,7 +90,7 @@ regressions in any of these are in-scope:
 - Workflow tokens follow least privilege; `id-token: write` only on
   the publish job (Scorecard `Token-Permissions`).
 - Releases are published to npm via OIDC Trusted Publishing with
-  Sigstore provenance — no long-lived `NPM_TOKEN`.
+  Sigstore provenance: no long-lived `NPM_TOKEN`.
 - A CycloneDX SBOM ships in every release tarball at `sbom.json`.
 - CodeQL (`security-extended` queries) and OpenSSF Scorecard run on
   every push to `main` and weekly.
