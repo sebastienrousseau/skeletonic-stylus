@@ -147,8 +147,9 @@
     "dev:test:cli": "node --experimental-test-coverage --test --test-coverage-include=scripts/cli.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-cli.mjs",
     "dev:test:release-tag": "node --experimental-test-coverage --test --test-coverage-include=scripts/verify-release-tag.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-release-tag.mjs",
     "dev:test:em-dash": "node --experimental-test-coverage --test --test-coverage-include=scripts/test-no-em-dash.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-no-em-dash.mjs",
+    "dev:test:docs-seo": "node --experimental-test-coverage --test --test-coverage-include=scripts/docs-seo.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-docs-seo.mjs",
     "// Production": " --- Production Scripts --- ",
-    "test": "pnpm run dev:lint:stylus && pnpm run dev:test:cli && pnpm run dev:test:release-tag && pnpm run dev:test:em-dash",
+    "test": "pnpm run dev:lint:stylus && pnpm run dev:test:cli && pnpm run dev:test:release-tag && pnpm run dev:test:em-dash && pnpm run dev:test:docs-seo",
     "dev:layout": "node ./scripts/layout-audit.mjs",
     "dev:validate:css": "node ./scripts/css-validate.mjs"
   },

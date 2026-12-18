@@ -21,6 +21,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { categories, components, elements, guides } from "./components-manifest.mjs";
+import { indexDescription, metaDescription } from "./docs-seo.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const stylusDir = join(root, "src/stylus/components");
@@ -93,6 +94,8 @@ const escapeHtml = s =>
 const yamlString = s => `"${s.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
 
 const pages = [...components, ...elements, ...guides];
+
+const categoryName = Object.fromEntries(categories.map(cat => [cat.slug, cat.name]));
 
 const byCategory = categories.map(cat => ({
   ...cat,
@@ -171,7 +174,7 @@ function page(component) {
     "---",
     "layout: docs",
     `title: ${yamlString(`${component.name} – Skeletonic`)}`,
-    `description: ${yamlString(component.tagline)}`,
+    `description: ${yamlString(metaDescription(component, categoryName[component.category]))}`,
     `name: "Skeletonic"`,
     `author: "Sebastien Rousseau"`,
     `language: en-GB`,
@@ -224,7 +227,7 @@ ${items}
     "---",
     "layout: docs",
     `title: ${yamlString("Components – Skeletonic")}`,
-    `description: ${yamlString(`All ${components.length} Skeletonic primitives, each with a live example and copyable markup.`)}`,
+    `description: ${yamlString(indexDescription(components.length))}`,
     `name: "Skeletonic"`,
     `author: "Sebastien Rousseau"`,
     `language: en-GB`,
