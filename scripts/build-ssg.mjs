@@ -75,6 +75,12 @@ if (ssgInstalled) {
   // writes during the compile describes the previous build, so a clean build
   // ships an empty one.
   execSync("node ./scripts/fix-ssg-seo.mjs", { stdio: "inherit", cwd: root });
+  // Links each page's component stylesheets after the UI base. Runs before
+  // the copy into dist and the root index.html fallback, so both carry them.
+  execSync("node ./scripts/link-component-styles.mjs public dist/css/components", {
+    stdio: "inherit",
+    cwd: root,
+  });
   cpSync(resolve(root, "assets"), resolve(root, "public/assets"), { recursive: true, force: true });
   // The social card is referenced absolutely by base.html (og:image and
   // twitter:image), so it has to exist at the published path, not only in

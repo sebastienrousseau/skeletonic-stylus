@@ -72,9 +72,12 @@
 
     <!-- Skeletonic Stylus library bundles. These are emitted by the Stylus
          build, not by the generator, so they sit beside the theme stylesheet
-         rather than in it and must load first: the theme overrides them. -->
+         rather than in it and must load first: the theme overrides them.
+         The UI bundle is linked split: its base here, and after it only the
+         css/components/ sheets this page uses, added by
+         scripts/link-component-styles.mjs. -->
     <link rel="stylesheet" href="{{site_path}}css/core/skeletonic.min.css" />
-    <link rel="stylesheet" href="{{site_path}}css/core/skeletonic-ui.min.css" />
+    <link rel="stylesheet" href="{{site_path}}css/core/skeletonic-ui-base.min.css" />
     <link rel="stylesheet" href="{{site_path}}css/animations/skeletonic-animations.min.css" />
 
     <link rel="stylesheet" href="{{site_path}}styles.css" />

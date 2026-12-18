@@ -61,7 +61,7 @@
     "dev:size": "size-limit",
     "dev:a11y": "node ./scripts/a11y-test.mjs",
     "// Skeletonic CSS Library": " --- Development Scripts --- ",
-    "dev:generate:skeletonic-library": "rimraf dist && pnpm run dev:generate:animations && pnpm run dev:generate:fonts && pnpm run dev:generate:hebrew-fonts && pnpm run dev:generate:material && pnpm run dev:generate:tachyons && pnpm run dev:generate:websafe && pnpm run dev:generate:skeletonic && pnpm run dev:generate:skeletonic-starter && pnpm run dev:generate:skeletonic-ui && pnpm run dev:wrap:cascade-layers && pnpm run dev:filesizes:package",
+    "dev:generate:skeletonic-library": "rimraf dist && pnpm run dev:generate:animations && pnpm run dev:generate:fonts && pnpm run dev:generate:hebrew-fonts && pnpm run dev:generate:material && pnpm run dev:generate:tachyons && pnpm run dev:generate:websafe && pnpm run dev:generate:skeletonic && pnpm run dev:generate:skeletonic-starter && pnpm run dev:generate:skeletonic-ui && pnpm run dev:wrap:cascade-layers && pnpm run dev:generate:skeletonic-ui-split && pnpm run dev:filesizes:package",
     "// Skeletonic CSS Animations": " --- Development Scripts --- ",
     "dev:generate:animations": "pnpm run dev:format:animations && pnpm run dev:create:animations && pnpm run dev:prettier:animations && pnpm run dev:autoprefixer:animations && pnpm run dev:minimize:animations && pnpm run dev:filesizes:animations",
     "dev:format:animations": "mkdir -p debug && npx stylus-supremacy format ./src/stylus/animations/**/*.styl --options .stylelintrc.json > ./debug/animations-output.log",
@@ -149,9 +149,11 @@
     "dev:test:em-dash": "node --experimental-test-coverage --test --test-coverage-include=scripts/test-no-em-dash.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-no-em-dash.mjs",
     "dev:test:docs-seo": "node --experimental-test-coverage --test --test-coverage-include=scripts/docs-seo.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-docs-seo.mjs",
     "// Production": " --- Production Scripts --- ",
-    "test": "pnpm run dev:lint:stylus && pnpm run dev:test:cli && pnpm run dev:test:release-tag && pnpm run dev:test:em-dash && pnpm run dev:test:docs-seo",
+    "test": "pnpm run dev:lint:stylus && pnpm run dev:test:cli && pnpm run dev:test:release-tag && pnpm run dev:test:em-dash && pnpm run dev:test:docs-seo && pnpm run dev:test:component-styles",
     "dev:layout": "node ./scripts/layout-audit.mjs",
-    "dev:validate:css": "node ./scripts/css-validate.mjs"
+    "dev:validate:css": "node ./scripts/css-validate.mjs",
+    "dev:generate:skeletonic-ui-split": "node ./scripts/split-ui-bundle.mjs compile && npx prettier --write dist/css/core/skeletonic-ui-base.css \"dist/css/components/*.css\" && stylelint dist/css/core/skeletonic-ui-base.css \"dist/css/components/*.css\" --fix && postcss --use autoprefixer --no-map dist/css/core/skeletonic-ui-base.css \"dist/css/components/*.css\" -r && node ./scripts/split-ui-bundle.mjs finish",
+    "dev:test:component-styles": "node --experimental-test-coverage --test --test-coverage-include=scripts/component-styles.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 scripts/test-component-styles.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.3",
