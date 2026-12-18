@@ -876,14 +876,14 @@ export const components = [
         title: "16:9",
         description: "Also <code>.ratio-1-1</code>, <code>.ratio-4-3</code>, <code>.ratio-21-9</code>, <code>.ratio-9-16</code>.",
         markup: `<div class="aspect-ratio ratio-16-9">
-  <img src="/assets/logo.svg" alt="Skeletonic logo" width="320" height="180" />
+  <img src="https://cloudcdn.pro/skeletonic/v1/logos/skeletonic.svg" alt="Skeletonic logo" width="320" height="180" />
 </div>`,
       },
       {
         title: "Golden ratio",
         description: "The frame keeps a 1.618:1 proportion as its width changes. The contain option shows the entire image.",
         markup: `<div class="aspect-ratio aspect-ratio-golden aspect-ratio-contain">
-  <img src="/assets/logo.svg" alt="Skeletonic logo" />
+  <img src="https://cloudcdn.pro/skeletonic/v1/logos/skeletonic.svg" alt="Skeletonic logo" />
 </div>`,
       },
     ],
@@ -1204,7 +1204,7 @@ export const elements = [
       {
         title: "Default",
         description: "<code>img</code> is capped to its container's width and keeps its ratio, so it cannot overflow the layout.",
-        markup: `<img src="/assets/logo.svg" alt="Skeletonic logo" width="160" height="90" />`,
+        markup: `<img src="https://cloudcdn.pro/skeletonic/v1/logos/skeletonic.svg" alt="Skeletonic logo" width="160" height="90" />`,
       },
     ],
   },

@@ -3,7 +3,7 @@
 <h1># <!-- markdownlint-disable MD033 MD041 --></h1>
 
 <img
-  src="https://raw.githubusercontent.com/sebastienrousseau/vault/main/assets/skeletonic/icon/ico-skeletonic.svg"
+  src="https://cloudcdn.pro/skeletonic/v1/logos/skeletonic.svg"
   alt="skeletonic logo" width="240" align="right" />
 
 <!-- markdownlint-enable MD033 MD041 -->

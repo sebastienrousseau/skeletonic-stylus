@@ -21,6 +21,12 @@ project adheres to
   `css/components/<name>.min.css` holds one component each. Base plus every
   component equals the bundle rule for rule, which the build checks. The
   component reference links only the stylesheets each page uses.
+- Serve every docs image from cloudcdn.pro: the logo, favicon, avatar and
+  social card move to `cloudcdn.pro/skeletonic/v1/`, and the `assets/` and
+  `images/` folders are gone. The build stops if the deployed directory
+  holds an image or names one at another address. The docs favicon had been
+  an empty file, and the stylesheet READMEs linked a logo that no longer
+  existed; both now show the logo.
 
 ## [0.0.16] - 2026-12-18
 
