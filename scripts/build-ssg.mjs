@@ -82,6 +82,8 @@ if (ssgInstalled) {
     cwd: root,
   });
   cpSync(resolve(root, "assets"), resolve(root, "public/assets"), { recursive: true, force: true });
+  // The IndexNow key file must sit at the site root (see indexnow.mjs).
+  cpSync(resolve(root, "indexnow"), resolve(root, "public"), { recursive: true, force: true });
   // The social card is referenced absolutely by base.html (og:image and
   // twitter:image), so it has to exist at the published path, not only in
   // the repo. It is a checked-in artefact regenerated when the hero changes.
