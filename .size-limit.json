@@ -49,6 +49,20 @@
     "brotli": true
   },
   {
+    "name": "skeletonic-ui-base.min.css (gzip)",
+    "path": "dist/css/core/skeletonic-ui-base.min.css",
+    "limit": "8 KB",
+    "gzip": true,
+    "brotli": false
+  },
+  {
+    "name": "skeletonic-ui-base.min.css (brotli)",
+    "path": "dist/css/core/skeletonic-ui-base.min.css",
+    "limit": "7.5 KB",
+    "gzip": false,
+    "brotli": true
+  },
+  {
     "name": "core+ui combined (gzip)",
     "path": [
       "dist/css/core/skeletonic.min.css",

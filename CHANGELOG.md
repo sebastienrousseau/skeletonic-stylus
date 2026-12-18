@@ -14,6 +14,14 @@ project adheres to
 
 ## [Unreleased]
 
+### Changes
+
+- Publish the UI add-on split as well as whole: `css/core/skeletonic-ui-base.min.css`
+  holds the configuration, helpers, grid, elements and utilities, and
+  `css/components/<name>.min.css` holds one component each. Base plus every
+  component equals the bundle rule for rule, which the build checks. The
+  component reference links only the stylesheets each page uses.
+
 ## [0.0.16] - 2026-12-18
 
 ### Changes

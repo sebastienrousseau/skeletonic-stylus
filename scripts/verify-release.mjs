@@ -21,7 +21,7 @@
  */
 
 import { execSync, spawnSync } from "node:child_process";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { gzipSync, brotliCompressSync, constants as zlib } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
@@ -83,9 +83,19 @@ console.log("\n\x1b[1mverify-release\x1b[0m: pre-release gate\n");
   const budgets = [
     ["dist/css/core/skeletonic.min.css",            10 * 1024,     3 * 1024,   2.5 * 1024],
     ["dist/css/core/skeletonic-ui.min.css",        100 * 1024,    18 * 1024,    15 * 1024],
+    ["dist/css/core/skeletonic-ui-base.min.css",    40 * 1024,     8 * 1024,   7.5 * 1024],
     ["dist/css/animations/skeletonic-animations.min.css",
                                                    250 * 1024,    10 * 1024,     8 * 1024],
   ];
+  // Each per-component stylesheet: the reference links several on a page.
+  // With no directory, card stands in so the gate reports them missing.
+  const componentsDir = join(repoRoot, "dist/css/components");
+  const componentFiles = existsSync(componentsDir)
+    ? readdirSync(componentsDir).filter((f) => f.endsWith(".min.css"))
+    : ["card.min.css"];
+  for (const file of componentFiles) {
+    budgets.push([`dist/css/components/${file}`, 8 * 1024, 1.5 * 1024, 1.5 * 1024]);
+  }
   for (const [path, rawMax, gzMax, brMax] of budgets) {
     if (!existsSync(join(repoRoot, path))) {
       record(`bundle present: ${path}`, false);

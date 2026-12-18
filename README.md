@@ -155,17 +155,28 @@ forms: built on top of core):
 
 **📊 Performance Benchmarks**
 
-Measured on the v3.0.0 build, with `gzip -9` and `brotli -q 11`:
+Measured on the current build by `pnpm run verify`, with `gzip -9` and
+`brotli -q 11`:
 
-| Metric              | Core Engine | UI Add-on   |
-| :------------------ | :---------- | :---------- |
-| **Size (Minified)** | **6.8 kB**  | 96.5 kB     |
-| **Size (Gzip)**     | **2.3 kB**  | 16.2 kB     |
-| **Size (Brotli)**   | **1.9 kB**  | 14.0 kB     |
-| **Cascade Layers**  | 2 (@layer)  | 4 (@layer)  |
+| Metric              | Core Engine | UI Add-on   | UI Base     |
+| :------------------ | :---------- | :---------- | :---------- |
+| **Size (Minified)** | **7.4 kB**  | 97.5 kB     | 31.6 kB     |
+| **Size (Gzip)**     | **2.4 kB**  | 16.5 kB     | 6.6 kB      |
+| **Size (Brotli)**   | **2.1 kB**  | 14.3 kB     | 5.8 kB      |
+| **Cascade Layers**  | 2 (@layer)  | 4 (@layer)  | 4 (@layer)  |
 
-The UI add-on carries 40 components and 16 styled elements. Import only the
-components you use if you need it smaller: every stylesheet under
+The UI add-on carries 44 components and 16 styled elements. If you need it
+smaller, load the UI base and only the components you use. Each component
+is published on its own, under 1 kB gzipped:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sebastienrousseau/skeletonic-stylus/css/core/skeletonic.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sebastienrousseau/skeletonic-stylus/css/core/skeletonic-ui-base.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sebastienrousseau/skeletonic-stylus/css/components/card.min.css">
+```
+
+The UI base and every component file together equal the UI add-on, rule for
+rule, which the build checks. In Stylus, every stylesheet under
 `stylus/components/` stands alone.
 
 ---
