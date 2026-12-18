@@ -39,6 +39,13 @@ test("release: increments the previous patch and ignores unrelated tags", (t) =>
   assert.equal(JSON.parse(result.stdout).previous, "v0.0.15");
 });
 
+test("release: accepts dash highlight bullets", (t) => {
+  const dashed = highlights.replaceAll("* **", "- **");
+  const result = fixture(t, "0.0.1", [], `## [0.0.1]\n\n### Highlights\n\n${dashed}`)();
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout).highlights, dashed.split("\n"));
+});
+
 test("release: cannot roll over early", (t) => {
   assert.match(fixture(t, "0.1.0", ["v0.0.998"])().stderr, /Expected v0.0.999/);
 });

@@ -35,10 +35,10 @@ project adheres to
 
 ### Highlights
 
-* **Golden-ratio scale**: Core, UI and Starter share one fluid scale.
-* **Starter stylesheet**: Themes and controls in under 1,000 bytes gzipped.
-* **Sequential tags**: Each historical release advances the patch number.
-* **Release checks**: CI checks the next tag and runs an npm dry run.
+- **Golden-ratio scale**: Core, UI and Starter share one fluid scale.
+- **Starter stylesheet**: Themes and controls in under 1,000 bytes gzipped.
+- **Sequential tags**: Each historical release advances the patch number.
+- **Release checks**: CI checks the next tag and runs an npm dry run.
 
 Historical release links use the new Git tags. Published npm archives retain
 the version recorded in their original manifests.
