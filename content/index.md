@@ -1,16 +1,16 @@
 ---
 layout: index
 title: Skeletonic Stylus – 2026 Modern CSS Engine & Design System
-description: "A lightweight, accessible, zero-JS Stylus component suite built for 2026. 40 modern primitives, Motion UI transitions, and OKLCH color engine."
+description: "A lightweight, accessible, zero-JS Stylus component suite built for 2026. 44 components, Motion UI transitions, and OKLCH color engine."
 eyebrow: "Modern CSS Engine & Primitives"
 author: "Sebastien Rousseau"
 name: Skeletonic
 headline: The Modern CSS Engine for High-Velocity Web Apps
-lead: "Hyper-optimized, accessible Stylus component suite built for 2026. Featuring 40 modern primitives inspired by shadcn/ui, Foundation Motion UI transitions, fluid typography, and OKLCH color engine with zero runtime JavaScript."
+lead: "Hyper-optimized, accessible Stylus component suite built for 2026. Featuring 44 components inspired by shadcn/ui, Foundation Motion UI transitions, fluid typography, and OKLCH color engine with zero runtime JavaScript."
 language: en-GB
 atom_link: https://docs.skeletonic.com/rss.xml
 item_title: Skeletonic Stylus – 2026 Modern CSS Engine & Design System
-item_description: "A lightweight, accessible, zero-JS Stylus component suite built for 2026. 40 modern primitives, Motion UI transitions, and OKLCH color engine."
+item_description: "A lightweight, accessible, zero-JS Stylus component suite built for 2026. 44 components, Motion UI transitions, and OKLCH color engine."
 item_link: https://docs.skeletonic.com/
 item_guid: https://docs.skeletonic.com/
 item_pub_date: "Mon, 14 Sep 2026 00:00:00 +0000"
@@ -273,7 +273,7 @@ npx @sebastienrousseau/skeletonic-stylus add button select input-otp
             <a href="#" class="btn btn-outline btn-sm">@skeletonic-css</a>
             <div class="hover-card-content">
               <div class="bold mb-xs text-xs">Skeletonic Stylus</div>
-              <p class="text-xs opacity-70 mb-none">Ultra-responsive CSS engine with 40 primitives and OKLCH color spaces.</p>
+              <p class="text-xs opacity-70 mb-none">Ultra-responsive CSS engine with 44 components and OKLCH color spaces.</p>
             </div>
           </div>
           <span class="tooltip tooltip-top" data-tooltip="Verified accessibility standard">

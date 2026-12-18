@@ -915,17 +915,6 @@ td {
   margin-bottom: 0.75rem;
 }
 
-.version-tag {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  font-size: 0.8125rem;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  padding: 0.2rem 0.6rem;
-  border-radius: 1rem;
-  color: var(--primary);
-}
-
 .footer-desc {
   color: var(--fg-muted);
   font-size: 0.9375rem;
