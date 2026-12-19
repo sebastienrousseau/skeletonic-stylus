@@ -135,6 +135,7 @@ jobs:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
+      attestations: write
       contents: write
       id-token: write
     steps:
@@ -189,9 +190,26 @@ jobs:
           export PKG_VERSION
           node scripts/verify-cdn.mjs
 
+      - name: Collect the release assets
+        run: cp dist/sbom.json skeletonic-stylus-sbom.cdx.json
+
+      # Signs a SLSA build provenance statement for the tarball and the SBOM
+      # with the workflow's OIDC identity (Sigstore). The bundle is attached
+      # to the release, so `gh attestation verify` or `cosign verify-blob`
+      # can check either asset, and OpenSSF Scorecard counts the release
+      # as signed.
+      - name: Attest the release assets
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4.2.2
+        with:
+          subject-path: |
+            ./*.tgz
+            skeletonic-stylus-sbom.cdx.json
+
       - name: Publish and verify the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
         run: |
           export GH_REPO="$GITHUB_REPOSITORY"
           tag=$(jq -r .tag release-plan.json)
@@ -200,8 +218,9 @@ jobs:
           title="skeletonic-stylus $version"
           gh api --method POST "repos/$GH_REPO/releases/generate-notes" \
             -f tag_name="$tag" -f previous_tag_name="$previous" --jq .body > generated-notes.md
-          cp dist/sbom.json skeletonic-stylus-sbom.cdx.json
-          sha256sum ./*.tgz skeletonic-stylus-sbom.cdx.json | sed 's|  ./|  |' > SHA256SUMS
+          bundle="skeletonic-stylus-$version.sigstore.json"
+          cp "$BUNDLE" "$bundle"
+          sha256sum ./*.tgz skeletonic-stylus-sbom.cdx.json "$bundle" | sed 's|  ./|  |' > SHA256SUMS
           {
             printf '## Highlights ⭐️\n\n'
             jq -r '.highlights[]' release-plan.json
@@ -212,22 +231,28 @@ jobs:
             sed -e '/^\*\*Full Changelog\*\*:/d' -e 's/\xe2\x80\x94/ - /g' generated-notes.md
             printf '\n## Checksums\n\nSHA-256 of every asset attached to this release:\n\n```text\n'
             cat SHA256SUMS
-            printf '```\n\n**Full Changelog**: https://github.com/%s/compare/%s...%s\n' \
+            printf '```\n\n## Verify\n\n'
+            # \x60 is a backtick: Markdown code around the asset name and command.
+            printf '\x60%s\x60 is the Sigstore bundle of the build provenance for the package and the SBOM:\n\n' "$bundle"
+            printf '\x60\x60\x60sh\ngh attestation verify sebastienrousseau-skeletonic-stylus-%s.tgz -R %s\n\x60\x60\x60\n\n' \
+              "$version" "$GH_REPO"
+            printf '**Full Changelog**: https://github.com/%s/compare/%s...%s\n' \
               "$GH_REPO" "$previous" "$tag"
           } > release-notes.md
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --draft --verify-tag --title "$title" \
-              --notes-file release-notes.md ./*.tgz skeletonic-stylus-sbom.cdx.json
+              --notes-file release-notes.md ./*.tgz skeletonic-stylus-sbom.cdx.json "$bundle"
           fi
 
           verify_release() {
             gh release view "$tag" --json name,body,assets,isDraft |
               jq -e --arg title "$title" --rawfile notes release-notes.md \
                 --arg tarball "sebastienrousseau-skeletonic-stylus-$version.tgz" \
+                --arg bundle "$bundle" \
                 --argjson draft "$1" \
                 '.name == $title and (.body | rtrimstr("\n")) == ($notes | rtrimstr("\n")) and
                  .isDraft == $draft and
-                 ([.assets[].name] | sort) == ([$tarball, "skeletonic-stylus-sbom.cdx.json"] | sort)'
+                 ([.assets[].name] | sort) == ([$tarball, "skeletonic-stylus-sbom.cdx.json", $bundle] | sort)'
           }
           if [[ "$(gh release view "$tag" --json isDraft --jq .isDraft)" == true ]]; then
             verify_release true
