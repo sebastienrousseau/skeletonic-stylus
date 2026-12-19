@@ -14,6 +14,8 @@ project adheres to
 
 ## [Unreleased]
 
+## [0.0.17] - 2026-12-19
+
 ### Changes
 
 - Publish the UI add-on split as well as whole: `css/core/skeletonic-ui-base.min.css`
@@ -27,6 +29,15 @@ project adheres to
   holds an image or names one at another address. The docs favicon had been
   an empty file, and the stylesheet READMEs linked a logo that no longer
   existed; both now show the logo.
+- Serve the component reference at docs.skeletonic.com from Cloudflare
+  Workers instead of GitHub Pages. Each deploy notifies IndexNow of the pages
+  that changed, and every reference page has a full description and valid
+  structured data.
+
+### Highlights
+
+- **Per-component stylesheets**: Load the UI base and only the components used.
+- **Docs on Cloudflare**: The reference deploys to Workers and notifies IndexNow.
 
 ## [0.0.16] - 2026-12-18
 
@@ -608,7 +619,8 @@ original v1.0.0 release (2018).
 
 ---
 
-[Unreleased]: https://github.com/sebastienrousseau/skeletonic-stylus/compare/v0.0.16...HEAD
+[Unreleased]: https://github.com/sebastienrousseau/skeletonic-stylus/compare/v0.0.17...HEAD
+[0.0.17]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v0.0.17
 [0.0.16]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v0.0.16
 [0.0.15]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v0.0.15
 [0.0.14]: https://github.com/sebastienrousseau/skeletonic-stylus/releases/tag/v0.0.14
