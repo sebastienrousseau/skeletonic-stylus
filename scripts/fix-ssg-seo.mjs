@@ -37,6 +37,8 @@ import {
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { cdnPluginLogo } from "./check-images.mjs";
+
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
 
@@ -227,4 +229,19 @@ if (existingCname !== host) {
       ? `fix-ssg-seo: rewrote CNAME from "${existingCname}" to "${host}".`
       : `fix-ssg-seo: wrote CNAME for ${host}.`,
   );
+}
+
+// cargo-ssg points ai-plugin.json's logo at the site's own /favicon.ico, but
+// images are served only from cloudcdn.pro (check-images.mjs). Read it
+// rather than test-then-read, as for CNAME above.
+const pluginPath = join(outputDir, ".well-known", "ai-plugin.json");
+let plugin = "";
+try {
+  plugin = readFileSync(pluginPath, "utf8");
+} catch {
+  // Absent when [agents] ai_plugin is off in ssg.toml.
+}
+if (plugin) {
+  writeFileSync(pluginPath, cdnPluginLogo(plugin), "utf8");
+  console.log("fix-ssg-seo: pointed the ai-plugin.json logo at cloudcdn.pro.");
 }

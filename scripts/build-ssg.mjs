@@ -82,7 +82,6 @@ if (ssgInstalled) {
     stdio: "inherit",
     cwd: root,
   });
-  cpSync(resolve(root, "assets"), resolve(root, "public/assets"), { recursive: true, force: true });
   // The IndexNow key file must sit at the site root (see indexnow.mjs).
   cpSync(resolve(root, "indexnow"), resolve(root, "public"), { recursive: true, force: true });
   // indexnow.mjs submits the manifest's pages, not the sitemap: stop if the
@@ -92,10 +91,6 @@ if (ssgInstalled) {
     console.error("build-ssg: the sitemap and indexnow.mjs list different pages", drift);
     process.exit(1);
   }
-  // The social card is referenced absolutely by base.html (og:image and
-  // twitter:image), so it has to exist at the published path, not only in
-  // the repo. It is a checked-in artefact regenerated when the hero changes.
-  cpSync(resolve(root, "images"), resolve(root, "public/images"), { recursive: true, force: true });
   cpSync(resolve(root, "_layouts/styles.css"), resolve(root, "public/styles.css"), { force: true });
   cpSync(resolve(root, "_layouts/showcase.css"), resolve(root, "public/showcase.css"), { force: true });
   cpSync(resolve(root, "_layouts/docs.css"), resolve(root, "public/docs.css"), { force: true });
@@ -107,12 +102,12 @@ if (ssgInstalled) {
   const pruned = pruneStaleOutput(resolve(root, "public"), resolve(root, "dist"));
   if (pruned > 0) console.log(`build-ssg: pruned ${pruned} stale generated asset(s) from dist.`);
   console.log("build-ssg: successfully compiled SSG site and synchronized dist.");
+  // Images are served only from cloudcdn.pro: stop if dist holds one or
+  // anything in it names one at another address.
+  execSync("node ./scripts/check-images-cli.mjs dist", { stdio: "inherit", cwd: root });
 } else {
   console.log("build-ssg: ssg binary not detected in PATH; falling back to committed index.html and assets.");
   if (existsSync(resolve(root, "index.html"))) {
     cpSync(resolve(root, "index.html"), resolve(root, "dist/index.html"), { force: true });
-  }
-  if (existsSync(resolve(root, "assets"))) {
-    cpSync(resolve(root, "assets"), resolve(root, "dist/assets"), { recursive: true, force: true });
   }
 }

@@ -74,7 +74,7 @@ npx @sebastienrousseau/skeletonic-stylus add button select input-otp
         <div class="card-header">
           <div class="flex flex-middle gap-sm">
             <div class="avatar avatar-md">
-              <img src="/assets/avatar.svg" alt="Portrait of Alex Morgan" width="100" height="100" />
+              <img src="https://cloudcdn.pro/skeletonic/v1/images/avatar.svg" alt="Portrait of Alex Morgan" width="100" height="100" />
               <span class="avatar-presence online" role="status" aria-label="Online"></span>
             </div>
             <div>
@@ -421,7 +421,7 @@ npx @sebastienrousseau/skeletonic-stylus add button select input-otp
         <h3>Aspect Ratio</h3>
         <p class="card-description">Ratio-locked containers that never reflow as media loads.</p>
         <div class="aspect-ratio ratio-16-9">
-          <img src="/assets/logo.svg" alt="Skeletonic logo in a 16:9 container" width="320" height="180" />
+          <img src="https://cloudcdn.pro/skeletonic/v1/logos/skeletonic.svg" alt="Skeletonic logo in a 16:9 container" width="320" height="180" />
         </div>
         <p class="text-xs card-description">.ratio-16-9 &middot; also 1:1, 4:3, 21:9, 9:16</p>
       </div>
