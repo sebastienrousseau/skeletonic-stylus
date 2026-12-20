@@ -89,7 +89,9 @@ export function ruleList(css) {
   return list;
 }
 
-const inLayer = (entry) => entry.includes(`@layer ${COMPONENTS_LAYER}`);
+// Built files wrap the sources in `@layer skeletonic`, where the layer is
+// named relatively: `@layer skeletonic > @layer components`.
+const inLayer = (entry) => /@layer (skeletonic\.)?components( |$)/.test(entry.split(" | ")[0]);
 
 /** Entries inside the components layer. */
 export function rulesInside(list) {

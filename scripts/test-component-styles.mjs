@@ -49,19 +49,23 @@ test("stripPrefix removes the configuration output or refuses", () => {
 test("ruleList normalises rules and childless at-rules with their context", () => {
   const css = `@charset "UTF-8";
 @layer a, b;
-@layer skeletonic { @layer skeletonic.components {
+@layer skeletonic { @layer components {
   .x  >  .y { color : red ; margin: 0 !important; /* note */ }
 } }
+@layer skeletonic.components { .z { color: blue } }
+@layer skeletonic { @layer componentsx { .w { color: green } } }
 @keyframes spin { to { rotate: 1turn } }`;
   assert.deepEqual(ruleList(css), [
     ' | @charset "UTF-8"',
     " | @layer a, b",
-    "@layer skeletonic > @layer skeletonic.components | .x > .y { color:red; margin:0!important }",
+    "@layer skeletonic > @layer components | .x > .y { color:red; margin:0!important }",
+    "@layer skeletonic.components | .z { color:blue }",
+    "@layer skeletonic > @layer componentsx | .w { color:green }",
     "@keyframes spin | to { rotate:1turn }",
   ]);
   const list = ruleList(css);
-  assert.equal(rulesInside(list).length, 1);
-  assert.equal(rulesOutside(list).length, 3);
+  assert.equal(rulesInside(list).length, 2);
+  assert.equal(rulesOutside(list).length, 4);
 });
 
 test("reduceSelector keeps what static markup shows", () => {
