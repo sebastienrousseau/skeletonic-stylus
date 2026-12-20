@@ -104,19 +104,19 @@
           </div>
           <div class="pane-content ai-content font-mono text-left" tabindex="0" role="region" aria-label="Live UI Preview Panel">
             <div class="ai-prompt"><span class="ai-sym">&gt;</span> Preview: Account Settings</div>
-            <div class="ai-tool" style="margin-top: .5rem;">
-              <input type="email" value="alex@company.io" aria-label="Preview Email Input" style="height: 30px; background: var(--bg-card); color: var(--fg); border: 1px solid var(--border); border-radius: .25rem; padding: .25rem .5rem; font-size: .75rem; width: 100%; margin-bottom: .5rem; display: block; box-sizing: border-box;" readonly />
-              <span class="select-field" style="margin-bottom: .5rem;">
-                <select class="select sm" aria-label="Preview Framework Select" style="height: 30px; background: var(--bg-card); color: var(--fg); border: 1px solid var(--border); border-radius: .25rem; font-size: .75rem; width: 100%; display: block; box-sizing: border-box;">
+            <div class="ai-tool ai-tool-preview">
+              <input type="email" value="alex@company.io" aria-label="Preview Email Input" class="preview-control" readonly />
+              <span class="select-field">
+                <select class="select sm preview-control" aria-label="Preview Framework Select">
                   <option>Skeletonic 2.0</option>
                 </select>
               </span>
-              <div class="flex flex-between flex-middle" style="font-size: .6875rem;">
+              <div class="flex flex-between flex-middle preview-meta">
                 <span>2FA Shield:</span>
                 <span class="badge-status">&bull; ACTIVE</span>
               </div>
             </div>
-            <div class="ai-res" style="margin-top: .5rem;">&check; Visible 1px border rendered</div>
+            <div class="ai-res ai-res-preview">&check; Visible 1px border rendered</div>
           </div>
         </div>
       </div>
