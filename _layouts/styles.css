@@ -719,6 +719,38 @@ body {
   margin-bottom: 0.6rem;
 }
 
+/* The live preview card. These were inline style attributes, which the
+   site's CSP (style-src 'self') blocks, so the card rendered unstyled. */
+.ai-tool-preview,
+.ai-res-preview {
+  margin-top: 0.5rem;
+}
+
+.ai-tool-preview .select-field {
+  margin-bottom: 0.5rem;
+}
+
+.preview-control {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  box-sizing: border-box;
+  color: var(--fg);
+  display: block;
+  font-size: 0.75rem;
+  height: 30px;
+  width: 100%;
+}
+
+input.preview-control {
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.preview-meta {
+  font-size: 0.6875rem;
+}
+
 .cli-line {
   color: #f0f6fc;
   margin-bottom: 0.2rem;

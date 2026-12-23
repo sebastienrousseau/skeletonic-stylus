@@ -14,6 +14,14 @@ project adheres to
 
 ## [Unreleased]
 
+### Changes
+
+- Sign the GitHub release assets. The publish job attests the package
+  tarball and the SBOM with SLSA build provenance and attaches the
+  Sigstore bundle as `skeletonic-stylus-<version>.sigstore.json`, listed
+  in the checksums, so `gh attestation verify` can check either asset and
+  OpenSSF Scorecard counts the release as signed.
+
 ### Fixes
 
 - Fix the cascade layer names in every built stylesheet. The sources name
