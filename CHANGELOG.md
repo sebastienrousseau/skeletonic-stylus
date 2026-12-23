@@ -22,11 +22,24 @@ project adheres to
   in the checksums, so `gh attestation verify` can check either asset and
   OpenSSF Scorecard counts the release as signed.
 
+### Fixes
+
+- Fix the cascade layer names in every built stylesheet. The sources name
+  their layers in full (`@layer skeletonic.components`) and the build then
+  wrapped them in `@layer skeletonic`, so the rules sat in
+  `skeletonic.skeletonic.components`, outside the declared order. An
+  override written in the documented `@layer skeletonic.components` lost
+  to the library; it now wins, as a browser test confirms. The declared
+  order now lists the layers the sources use: `base`, `layout`,
+  `elements`, `components`, `utilities`. The unused `reset` and `tokens`
+  names are gone.
+
 ## [0.0.17] - 2026-12-19
 
 ### Changes
 
-- Publish the UI add-on split as well as whole: `css/core/skeletonic-ui-base.min.css`
+- Publish the UI add-on split as well as whole:
+  `css/core/skeletonic-ui-base.min.css`
   holds the configuration, helpers, grid, elements and utilities, and
   `css/components/<name>.min.css` holds one component each. Base plus every
   component equals the bundle rule for rule, which the build checks. The
@@ -45,7 +58,8 @@ project adheres to
 ### Highlights
 
 - **Per-component stylesheets**: Load the UI base and only the components used.
-- **Docs on Cloudflare**: The reference deploys to Workers and notifies IndexNow.
+- **Docs on Cloudflare**: The reference deploys to Workers and notifies
+  IndexNow.
 
 ## [0.0.16] - 2026-12-18
 
@@ -198,7 +212,8 @@ effect where they previously did nothing.
   shape a CSS library's documentation needs: a category sidebar, and for each
   example prose, the component rendered live, and the exact markup to copy. The
   landing page stays a landing page.
-- **`scripts/components-manifest.mjs` and `scripts/generate-component-docs.mjs`**
+- **`scripts/components-manifest.mjs` and
+  `scripts/generate-component-docs.mjs`**
   generate those pages and check the manifest against
   `src/stylus/components/` in *both* directions: a component with no page
   fails the build, and so does a page for a component that no longer exists.
@@ -272,7 +287,8 @@ effect where they previously did nothing.
   put the first avatar on top of the stack but reversed the rendered order, so
   visual order no longer matched DOM order: what a screen reader announces and
   what the tab sequence follows (WCAG 1.3.2).
-- **Eight custom properties were referenced but never defined.** `--cl-grey-600`,
+- **Eight custom properties were referenced but never defined.**
+  `--cl-grey-600`,
   `--cl-grey-700`, `--cl-grey-900`, `--cl-grey-1000`, `--cl-tertiary`,
   `--bg-tertiary`, `--bg-disable` and `--font` had no declaration anywhere, so
   the 21 rules using them were invalid at computed-value time and fell back to
@@ -328,7 +344,8 @@ effect where they previously did nothing.
   navbar now have live demos in a new *Overlays, States & Layout Primitives*
   section.
 - **`scripts/lint-content.mjs` false-positived inside `<script>`.** CommonMark
-  raw-text blocks (`<script>`, `<style>`, `<textarea>`) end at their closing tag,
+  raw-text blocks (`<script>`, `<style>`, `<textarea>`) end at their closing
+  tag,
   not at a blank line, so blank lines there are harmless.
 - **RSS feed and sitemap entries were skipped entirely.** `content/index.md`
   declared `permalink: /`; cargo-ssg only derives an absolute permalink for a
@@ -383,51 +400,95 @@ effect where they previously did nothing.
 
 **Added**
 
-- **Expanded Modern Component Suite (35 UI Primitives)**: Implemented 25 new modern accessible components inspired by shadcn/ui:
-  - `aspect-ratio`: Responsive aspect-ratio containers (`16/9`, `4/3`, `1/1`, `21/9`, etc.).
-  - `avatar`: Rounded/square avatars, fallbacks, presence status indicators, and stacked avatar groups.
-  - `breadcrumb`: Semantic accessible breadcrumb navigation with slash and chevron separators.
-  - `button-group`: Connected horizontal and vertical button groups with border deduplication.
-  - `carousel`: Pure CSS scroll-snap carousel with responsive item columns, navigation, and indicators.
-  - `checkbox`: Custom accessible checkbox with SVG checkmark and indeterminate state.
+- **Expanded Modern Component Suite (35 UI Primitives)**: Implemented 25 new
+  modern accessible components inspired by shadcn/ui:
+  - `aspect-ratio`: Responsive aspect-ratio containers (`16/9`, `4/3`, `1/1`,
+    `21/9`, etc.).
+  - `avatar`: Rounded/square avatars, fallbacks, presence status indicators, and
+    stacked avatar groups.
+  - `breadcrumb`: Semantic accessible breadcrumb navigation with slash and
+    chevron separators.
+  - `button-group`: Connected horizontal and vertical button groups with border
+    deduplication.
+  - `carousel`: Pure CSS scroll-snap carousel with responsive item columns,
+    navigation, and indicators.
+  - `checkbox`: Custom accessible checkbox with SVG checkmark and indeterminate
+    state.
   - `command`: Modern command palette search modal and quick menu primitives.
   - `empty`: Zero-data placeholders and empty state screens.
   - `hover-card`: Interactive preview card triggered on hover or focus-within.
-  - `input-otp`: PIN and one-time password segmented entry slots with blinking caret animation.
-  - `kbd`: Inline keyboard shortcuts with monospace font stack and tactile borders.
+  - `input-otp`: PIN and one-time password segmented entry slots with blinking
+    caret animation.
+  - `kbd`: Inline keyboard shortcuts with monospace font stack and tactile
+    borders.
   - `pagination`: Semantic pagination controls, active state, and ellipsis.
-  - `popover`: Native HTML5 `[popover]` floating cards with `@starting-style` transitions.
-  - `progress`: Native `progress` and `.progress` bars with color variants and indeterminate state.
+  - `popover`: Native HTML5 `[popover]` floating cards with `@starting-style`
+    transitions.
+  - `progress`: Native `progress` and `.progress` bars with color variants and
+    indeterminate state.
   - `radio-group`: Custom accessible radio controls with row and column layouts.
-  - `scroll-area`: Custom styled lightweight scrollbars with horizontal, vertical, and hidden modes.
-  - `select`: Styled native select element with custom dropdown chevron and floating menus.
-  - `separator`: Accessible horizontal and vertical dividers with optional label text.
-  - `sheet`: Sliding dialog drawers (left, right, top, bottom) with `@starting-style`.
-  - `skeleton`: Content loading placeholder blocks with pulse and shimmer wave animations.
-  - `slider`: Custom styled native range sliders with track, thumb, focus rings, and value display.
-  - `switch`: iOS and shadcn styled toggle switches with smooth sliding thumb animations.
-  - `tabs`: Accessible tab lists, active pill triggers, underline variant, and tab panels.
-  - `toast`: Non-intrusive notification toasts with title, description, actions, and status borders.
+  - `scroll-area`: Custom styled lightweight scrollbars with horizontal,
+    vertical, and hidden modes.
+  - `select`: Styled native select element with custom dropdown chevron and
+    floating menus.
+  - `separator`: Accessible horizontal and vertical dividers with optional label
+    text.
+  - `sheet`: Sliding dialog drawers (left, right, top, bottom) with
+    `@starting-style`.
+  - `skeleton`: Content loading placeholder blocks with pulse and shimmer wave
+    animations.
+  - `slider`: Custom styled native range sliders with track, thumb, focus rings,
+    and value display.
+  - `switch`: iOS and shadcn styled toggle switches with smooth sliding thumb
+    animations.
+  - `tabs`: Accessible tab lists, active pill triggers, underline variant, and
+    tab panels.
+  - `toast`: Non-intrusive notification toasts with title, description, actions,
+    and status borders.
   - `toggle-group`: Single and multi-selection toggle button bars.
-- **Motion UI Animations & Modifiers Suite**: Integrated transition and animation system inspired by Foundation Motion UI:
-  - **Hinge Transitions**: 10 3D perspective hinge animations (`hingeInFromTop`, `hingeInFromBottom`, `hingeInFromLeft`, `hingeInFromRight`, `hingeInFromMiddleX`, `hingeInFromMiddleY`, `hingeOutToTop`, `hingeOutToBottom`, `hingeOutToLeft`, `hingeOutToRight`).
-  - **Rotating Spins**: `spinIn`, `spinOut`, `spinInCCW`, `spinOutCCW` combining rotation with scale and fade.
+- **Motion UI Animations & Modifiers Suite**: Integrated transition and
+  animation system inspired by Foundation Motion UI:
+  - **Hinge Transitions**: 10 3D perspective hinge animations (`hingeInFromTop`,
+    `hingeInFromBottom`, `hingeInFromLeft`, `hingeInFromRight`,
+    `hingeInFromMiddleX`, `hingeInFromMiddleY`, `hingeOutToTop`,
+    `hingeOutToBottom`, `hingeOutToLeft`, `hingeOutToRight`).
+  - **Rotating Spins**: `spinIn`, `spinOut`, `spinInCCW`, `spinOutCCW` combining
+    rotation with scale and fade.
   - **Wiggle**: Classic rotational rocking animation (`.wiggle`).
-  - **Motion Modifiers**: Comprehensive easing classes (`.linear`, `.ease`, `.easeIn`, `.easeOut`, `.easeInOut`, `.bounceIn`, `.bounceOut`, `.bounceInOut`), speed/duration classes (`.fast`, `.slow`, `.duration-100`..`1000`), delay classes (`.delay-100`..`1000`), child stagger sequence (`.stagger`), play states (`.paused`, `.running`, `.is-animating`), and fill modes.
+  - **Motion Modifiers**: Comprehensive easing classes (`.linear`, `.ease`,
+    `.easeIn`, `.easeOut`, `.easeInOut`, `.bounceIn`, `.bounceOut`,
+    `.bounceInOut`), speed/duration classes (`.fast`, `.slow`,
+    `.duration-100`..`1000`), delay classes (`.delay-100`..`1000`), child
+    stagger sequence (`.stagger`), play states (`.paused`, `.running`,
+    `.is-animating`), and fill modes.
 - **Codebase Optimization & Complexity Reduction**:
-  - **Selector Deduplication**: Refactored `form.styl` by flattening repetitive `[type=...]` selectors across all 6 color variants and removing nested `@import "toggle"`.
-  - **Button Refactoring**: Removed redundant `cursor` and `transition` overrides across brand variants in `button.styl`.
-  - **Golden Ratio Scale Loops**: Rewrote `margin.styl` and `padding.styl` using clean dictionary iteration, cutting file lengths by over 50% and removing curly-brace syntax.
-  - **Collision Prevention**: Scoped `toggle.styl` to checkbox inputs (`input[type="checkbox"].toggle`, `[role="switch"]`) to eliminate collision with `.toggle` buttons in `toggle-group.styl`.
-  - **Modular Card Primitives**: Added standard `.card-header`, `.card-title`, `.card-description`, `.card-content`, and `.card-footer` subcomponents to `card.styl`.
-  - **Unified Helpers**: Resolved `.center` collision between flex centering in `core-helpers.styl` and text centering in `helpers.styl` by introducing `.text-center`, `.text-left`, `.text-right`.
-  - **Utilities Cleanup**: Enhanced `mixins.styl` with `flex-center()` and `text-truncate()`; removed redundant `.skeleton` duplicate definition from `utilities/animations.styl`.
-
+  - **Selector Deduplication**: Refactored `form.styl` by flattening repetitive
+    `[type=...]` selectors across all 6 color variants and removing nested
+    `@import "toggle"`.
+  - **Button Refactoring**: Removed redundant `cursor` and `transition`
+    overrides across brand variants in `button.styl`.
+  - **Golden Ratio Scale Loops**: Rewrote `margin.styl` and `padding.styl` using
+    clean dictionary iteration, cutting file lengths by over 50% and removing
+    curly-brace syntax.
+  - **Collision Prevention**: Scoped `toggle.styl` to checkbox inputs
+    (`input[type="checkbox"].toggle`, `[role="switch"]`) to eliminate collision
+    with `.toggle` buttons in `toggle-group.styl`.
+  - **Modular Card Primitives**: Added standard `.card-header`, `.card-title`,
+    `.card-description`, `.card-content`, and `.card-footer` subcomponents to
+    `card.styl`.
+  - **Unified Helpers**: Resolved `.center` collision between flex centering in
+    `core-helpers.styl` and text centering in `helpers.styl` by introducing
+    `.text-center`, `.text-left`, `.text-right`.
+  - **Utilities Cleanup**: Enhanced `mixins.styl` with `flex-center()` and
+    `text-truncate()`; removed redundant `.skeleton` duplicate definition from
+    `utilities/animations.styl`.
 
 **Security**
 
-- Bump `postcss` to `8.5.23` to address sourceMappingURL resolution advisory (GHSA-fxqj-rqcc-2cmp).
-- Harden dependency override bounds across `brace-expansion`, `fast-uri`, and `js-yaml`.
+- Bump `postcss` to `8.5.23` to address sourceMappingURL resolution advisory
+  (GHSA-fxqj-rqcc-2cmp).
+- Harden dependency override bounds across `brace-expansion`, `fast-uri`, and
+  `js-yaml`.
 
 ---
 
@@ -435,7 +496,8 @@ effect where they previously did nothing.
 
 **Changed**
 
-- Consolidate open Dependabot dependency updates and bump GitHub Actions workflows to Node 24 runtime.
+- Consolidate open Dependabot dependency updates and bump GitHub Actions
+  workflows to Node 24 runtime.
 
 ---
 
@@ -621,7 +683,8 @@ The "release-readiness" pass: a11y, supply chain, repo hygiene.
 **[1.1.6] and earlier**
 
 Internal cleanup, dependency bumps, and palette additions. See the
-[GitHub Releases page](https://github.com/sebastienrousseau/skeletonic-stylus/releases)
+[GitHub Releases
+page](https://github.com/sebastienrousseau/skeletonic-stylus/releases)
 for commit-level history of v1.1.6, v1.1.5, v1.1.0, v1.0.5, and the
 original v1.0.0 release (2018).
 
