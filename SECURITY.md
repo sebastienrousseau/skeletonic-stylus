@@ -92,5 +92,9 @@ regressions in any of these are in-scope:
 - Releases are published to npm via OIDC Trusted Publishing with
   Sigstore provenance: no long-lived `NPM_TOKEN`.
 - A CycloneDX SBOM ships in every release tarball at `sbom.json`.
+- Each GitHub release attaches a Sigstore bundle of the SLSA build
+  provenance for the tarball and the SBOM
+  (`skeletonic-stylus-<version>.sigstore.json`). Check an asset with
+  `gh attestation verify <file> -R sebastienrousseau/skeletonic-stylus`.
 - CodeQL (`security-extended` queries) and OpenSSF Scorecard run on
   every push to `main` and weekly.
